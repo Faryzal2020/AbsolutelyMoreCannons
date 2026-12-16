@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+									
+	<!--=============== Karl-Gerät 040 ===============-->
+
+<!-- INDIRECT -->
+	<ThingDef ParentName="AMCArtilleryBase">
+		<defName>Turret_600mmKarlGerat_indirect_Base</defName>
+		<label>Karl-Gerät 040 (indirect)</label>
+    <description>Manned indirect-fire howitzer. Uses 60cm Karl Gerat ammo.\nRange: Indirect 40+, World 20 tiles | Single-shot (40s reload) | Traverse: 4.8°/s\nCrew: Exposed</description>
+		<constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+		<graphicData>
+			<texPath>Things/Building/M600mmKarlGerat</texPath>
+			<drawSize>(10,10)</drawSize>
+			<shadowData>
+				<volume>(0.27,0.25,0.4)</volume>
+				<offset>(0,0,-0.1)</offset>
+			</shadowData>
+		</graphicData>
+		<uiIconPath>Things/Icons/M600mmKarlGerat_MenuIcon</uiIconPath>
+		<statBases>
+			<MaxHitPoints>6400</MaxHitPoints>
+			<WorkToBuild>87500</WorkToBuild>
+			<Mass>1</Mass>
+			<Bulk>1</Bulk>
+		</statBases>
+		<costList>
+			<Steel>1600</Steel>
+      <ComponentIndustrial>10</ComponentIndustrial>
+			<Plasteel>50</Plasteel>
+		</costList>
+		<building>
+			<turretGunDef>Turret_600mmKarlGerat_indirect_Weapon</turretGunDef>
+			<ai_combatDangerous>true</ai_combatDangerous>
+			<turretBurstCooldownTime>0</turretBurstCooldownTime>
+			<spawnedConceptLearnOpportunity>CE_MortarDirectFire</spawnedConceptLearnOpportunity>
+      		<turretTopDrawSize>9</turretTopDrawSize>
+		</building>
+		<comps>
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretBarrel" />
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretSmoker">
+				<!-- Muzzle Smoke -->
+				<muzzleEnabled>true</muzzleEnabled>
+				<muzzleFleckDef>AMC_MuzzleSmokeHeavy</muzzleFleckDef>
+				<muzzleParticleCount>4</muzzleParticleCount>
+				<muzzleSpawnDuration>6</muzzleSpawnDuration> <!-- ticks to spread out particle spawning -->
+				<muzzleOffset>(0, 0, 3.8)</muzzleOffset> <!-- offset in cells (x, y, z) from turret center -->
+				<muzzleVelocity>40</muzzleVelocity> <!-- cells per second initial velocity -->
+				<muzzleVelDuration>40~50</muzzleVelDuration> <!-- ticks for directional motion before transitioning to wind -->
+				<directionCone>5</directionCone>
+				<muzzleSmokeGrowth>8</muzzleSmokeGrowth> <!-- ticks required -->
+				<muzzleParticleSizeStart>2</muzzleParticleSizeStart>
+				<muzzleParticleSize>6~7</muzzleParticleSize> <!-- size multiplier (1.0 = default) -->
+				<muzzleSpawnDelay>1</muzzleSpawnDelay> <!-- ticks to delay spawn after firing -->
+				<indirectMode>true</indirectMode>
+				
+				<!-- Heat Smoke -->
+				<heatEnabled>true</heatEnabled>
+				<heatFleckDef>AMC_HeatSmoke</heatFleckDef>
+				<heatThreshold>1</heatThreshold> <!-- shots required to start emitting heat smoke -->
+				<heatDecayRate>0.02</heatDecayRate> <!-- heat loss per second -->
+				<decayIncrease>0.08</decayIncrease>
+
+				<heatOffset>(0, 0, 3.2)</heatOffset> <!-- offset in cells (x, y, z) from turret center -->
+
+				<heatEmissionRate>5</heatEmissionRate> <!-- particles per second while above threshold -->
+				<emissionIncrease>1</emissionIncrease>
+
+				<heatParticleSize>2</heatParticleSize> <!-- size multiplier (1.0 = default) -->
+				<heatEmissionPoints>1</heatEmissionPoints> <!-- number of emission points along barrel -->
+				<heatEmissionSpacing>0.3</heatEmissionSpacing> <!-- distance between points in cells -->
+				
+				<!-- Shockwave Smoke -->
+				<shockwaveEnabled>true</shockwaveEnabled>
+				<shockwaveFleckDef>AMC_ShockwaveSmoke</shockwaveFleckDef>
+				<shockwaveRadius>8</shockwaveRadius> <!-- radius in cells -->
+				<shockwaveDensity>80</shockwaveDensity> <!-- number of particles in the ring -->
+				<shockwaveOffset>(0, 0, 3.5)</shockwaveOffset> <!-- offset in cells (x, y, z) from turret center -->
+				<shockwaveParticleSize>2.5</shockwaveParticleSize> <!-- size multiplier (1.0 = default) -->
+				<shockwaveFadeOutSpeed>0.4</shockwaveFadeOutSpeed> <!-- fade out speed multiplier (1.0 = default) -->
+				<shockwaveGradientDensity>false</shockwaveGradientDensity> <!-- gradient density (1.0 = 100% at center, 0.1 = 10% at edge) -->
+				<shockwaveGradientParticleSize>true</shockwaveGradientParticleSize> <!-- gradient particle size (1.0 = 100% at center, 0.1 = 10% at edge) -->
+			</li>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>500</basePowerConsumption>
+			</li>
+		</comps>
+    	<size>(8,8)</size>
+		<terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+		<researchPrerequisites>
+			<li>Research_600mmKarlGerat</li>
+		</researchPrerequisites>
+    	<interactionCellOffset>(3,0,-4)</interactionCellOffset>
+		<modExtensions>
+			<li Class="AbsolutelyMoreCannons.TurretBarrelExtension">
+				<barrelHeight>3.0</barrelHeight>
+				<barrelGraphic>
+					<texPath>Things/Building/M600mmKarlGerat_Barrel_Indirect</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>(3,3)</drawSize>
+				</barrelGraphic>
+				<underBarrelGraphic>
+					<texPath>Things/Building/M600mmKarlGerat_UnderBarrel_Indirect</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>(3,3)</drawSize>
+				</underBarrelGraphic>
+				<barrelOffset>(0,0,0.0)</barrelOffset>
+				<barrelDrawSize>9.0</barrelDrawSize>
+				<drawOnTop>false</drawOnTop>
+				<barrelAmount>1</barrelAmount>
+				<recoilAnimation>
+					<maxDistance>0.7</maxDistance>
+					<recoilDuration>15</recoilDuration>
+					<returnDuration>120</returnDuration>
+					<useRecoilCurve>true</useRecoilCurve>
+					<useReturnCurve>false</useReturnCurve>
+					<affectsRotation>false</affectsRotation>
+				</recoilAnimation>
+				<firingAnimation>
+					<enabled>true</enabled>
+					<projectileSpawnOffset>3</projectileSpawnOffset>
+					<durationTicks>10</durationTicks>
+					<drawFlash>true</drawFlash>
+					<flashColor>(1,0.7,0.3,1)</flashColor>
+					<flashSize>45</flashSize>
+					<flashBrightness>5.0</flashBrightness>
+					<flashOffset>-2</flashOffset>
+					<muzzleFlashEffect>AMC_MuzzleFlashLight</muzzleFlashEffect>
+					<flashIntensityCurve>
+						<points>
+						<li>(0, 1)</li>
+						<li>(0.3, 0.9)</li>
+						<li>(0.6, 0.6)</li>
+						<li>(1, 0)</li>
+						</points>
+					</flashIntensityCurve>
+				</firingAnimation>
+			</li>
+			<li Class="CombatExtended.NonSnapTurretExtension">
+				<speed>0.08</speed>
+				<preferedAngleRange>15</preferedAngleRange>
+				<minAngleWeight>0.1</minAngleWeight>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+	<ThingDef ParentName="BaseArtilleryWeapon">
+		<defName>Turret_600mmKarlGerat_indirect_Weapon</defName>
+		<label>Karl-Gerät 040 Gun</label>
+		<graphicData>
+			<texPath>Things/Building/M600mmKarlGerat_Top_Indirect</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<description>Gun part of the Karl-Gerät 040 turret, using the 60cm Karl Gerat ammunition set.</description>
+		<statBases>
+			<SightsEfficiency>1</SightsEfficiency>
+			<ShotSpread>0.01</ShotSpread>
+			<SwayFactor>0.9</SwayFactor>
+			<RangedWeapon_Cooldown>0</RangedWeapon_Cooldown>
+			<Mass>1</Mass>
+		</statBases>
+		<weaponTags>
+			<li>TurretGun</li>
+			<li>Artillery_BaseDestroyer</li>
+		</weaponTags>
+		<soundInteract>AMC_Large_Reload</soundInteract>
+		<verbs>
+			<li Class="CombatExtended.VerbPropertiesCE">
+				<verbClass>CombatExtended.Verb_ShootMortarCE</verbClass>
+				<forceNormalTimeSpeed>false</forceNormalTimeSpeed>
+				<recoilAmount>0.1</recoilAmount>
+				<hasStandardCommand>true</hasStandardCommand>
+				<defaultProjectile>Bullet_600mmKarlGerat_indirect_HE</defaultProjectile>
+				<warmupTime>0.5</warmupTime>
+        		<minRange>40</minRange>
+				<range>4500</range>
+				<soundCast>Sound_600mm</soundCast>
+				<soundCastTail>GunTail_Heavy</soundCastTail>
+				<muzzleFlashScale>150</muzzleFlashScale>
+				<targetParams>
+					<canTargetLocations>true</canTargetLocations>
+				</targetParams>
+				<ticksBetweenBurstShots>0</ticksBetweenBurstShots>
+				<burstShotCount>1</burstShotCount>
+				<recoilPattern>Mounted</recoilPattern>
+				<requireLineOfSight>false</requireLineOfSight>
+				<circularError>1</circularError>
+				<indirectFirePenalty>0.125</indirectFirePenalty>
+				<stopBurstWithoutLos>false</stopBurstWithoutLos>
+			</li>
+		</verbs>
+		<comps>
+			<li Class="CombatExtended.CompProperties_Charges">
+				<chargeSpeeds>
+					<li>30</li>
+					<li>40</li>
+					<li>50</li>
+					<li>60</li>
+				</chargeSpeeds>
+			</li>
+			<li Class="CombatExtended.CompProperties_AmmoUser">
+				<magazineSize>1</magazineSize>
+				<reloadTime>40</reloadTime>
+				<reloadOneAtATime>true</reloadOneAtATime>
+				<ammoSet>AmmoSet_600mmKarlGerat_indirect_Shells</ammoSet>
+			</li>
+		</comps>
+	</ThingDef>
+	
+</Defs>

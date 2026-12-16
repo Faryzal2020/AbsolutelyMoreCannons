@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+    <!-- Base fleck definition for all AMC smoke effects -->
+    <FleckDef Name="AMC_SmokeBase" ParentName="FleckBase_Thrown" Abstract="True">
+        <graphicData>
+            <texPath>Things/Mote/Smoke</texPath>
+            <renderInstanced>true</renderInstanced>
+        </graphicData>
+        <fadeInTime>0.1</fadeInTime>
+        <growthRate>0.015</growthRate>
+        <altitudeLayer>MoteOverhead</altitudeLayer>
+    </FleckDef>
+
+    <!-- Muzzle Smoke: Quick puff from barrel when firing -->
+    <FleckDef ParentName="AMC_SmokeBase">
+        <defName>AMC_MuzzleSmoke</defName>
+        <solidTime>1.5</solidTime>
+        <fadeOutTime>3</fadeOutTime>
+        <growthRate>0.5</growthRate>
+    </FleckDef>
+
+    <!-- Heat Smoke: Continuous smoke from hot barrel -->
+    <FleckDef ParentName="AMC_SmokeBase">
+        <defName>AMC_HeatSmoke</defName>
+        <solidTime>1.0</solidTime>
+        <fadeOutTime>2.5</fadeOutTime>
+        <growthRate>0.2</growthRate>
+    </FleckDef>
+
+    <!-- Shockwave Smoke: Ground burst from firing shockwave -->
+    <FleckDef ParentName="AMC_SmokeBase">
+        <defName>AMC_ShockwaveSmoke</defName>
+        <solidTime>0.1</solidTime>
+        <fadeOutTime>2.5</fadeOutTime>
+        <growthRate>0.1</growthRate>
+    </FleckDef>
+
+    <!-- Heavy variants for large caliber cannons -->
+    <FleckDef ParentName="AMC_SmokeBase">
+        <defName>AMC_MuzzleSmokeHeavy</defName>
+        <solidTime>1.5</solidTime>
+        <fadeOutTime>4.0</fadeOutTime>
+        <growthRate>0.7</growthRate>
+    </FleckDef>
+
+    <FleckDef ParentName="AMC_SmokeBase">
+        <defName>AMC_HeatSmokeHeavy</defName>
+        <solidTime>4.0</solidTime>
+        <fadeOutTime>4.5</fadeOutTime>
+        <growthRate>0.012</growthRate>
+    </FleckDef>
+
+    <!-- Airburst Main Detonation Smoke: Lingers at airborne explosion then slowly fades -->
+    <FleckDef ParentName="AMC_SmokeBase">
+        <defName>AMC_AirburstSmoke</defName>
+        <fadeInTime>0.08</fadeInTime>
+        <solidTime>2</solidTime>
+        <fadeOutTime>3.8</fadeOutTime>
+        <growthRate>0.06</growthRate>
+    </FleckDef>
+
+    <!-- Airburst Shrapnel Ground Impact Smoke: Lingers with the wind before slowly fading out -->
+    <FleckDef ParentName="AMC_SmokeBase">
+        <defName>AMC_ShrapnelSmoke</defName>
+        <fadeInTime>0.08</fadeInTime>
+        <solidTime>1.4</solidTime>
+        <fadeOutTime>3.5</fadeOutTime>
+        <growthRate>0.05</growthRate>
+    </FleckDef>
+</Defs>

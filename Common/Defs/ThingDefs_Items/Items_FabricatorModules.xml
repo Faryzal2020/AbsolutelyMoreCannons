@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ==================== BASE FABRICATOR MODULE ITEM ==================== -->
+  <!-- No recipe makes a module: they come from traders only (trade tag ExoticMisc, the base game's exotic goods stock). -->
+  <ThingDef Name="AMC_FabricatorModuleBase" ParentName="ResourceBase" Abstract="True">
+    <techLevel>Industrial</techLevel>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <resourceReadoutPriority>Middle</resourceReadoutPriority>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <altitudeLayer>Item</altitudeLayer>
+    <stackLimit>10</stackLimit>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <DeteriorationRate>1.0</DeteriorationRate>
+    </statBases>
+    <tradeTags>
+      <li>ExoticMisc</li>
+      <li>ComponentIndustrial</li>
+    </tradeTags>
+    <thingCategories>
+      <li>AMCMaterials</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- ==================== CANNON FOCUS MOD (MEDIUM CALIBER 20mm~130mm) ==================== -->
+  <ThingDef ParentName="AMC_FabricatorModuleBase">
+    <defName>AMC_Module_CannonFocus</defName>
+    <label>Cannon Focus Mod</label>
+    <description>A specialized rotary tooling die and ballistic calibration module for the Automated Ammo Fabricator. Optimizes the assembly line for medium-caliber shells (20mm to 130mm), increasing their crafting speed by +50%, while reducing crafting speed for all other ammunition calibers by -20%.</description>
+    <graphicData>
+      <texPath>Things/Item/Module/Mod_Cannon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <techLevel>Industrial</techLevel>
+    <statBases>
+      <MarketValue>3000</MarketValue>
+      <Mass>2.5</Mass>
+    </statBases>
+    <modExtensions>
+      <li Class="AbsolutelyMoreCannons.FabricatorModuleExtension">
+        <targetCaliberTier>Medium</targetCaliberTier>
+        <minCaliberMm>20</minCaliberMm>
+        <maxCaliberMm>130</maxCaliberMm>
+        <matchedSpeedMultiplier>1.5</matchedSpeedMultiplier>
+        <otherSpeedMultiplier>0.8</otherSpeedMultiplier>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- ==================== SPACE OPTIMIZER MOD (+50% CAPACITOR STORAGE) ==================== -->
+  <ThingDef ParentName="AMC_FabricatorModuleBase">
+    <defName>AMC_Module_SpaceOptimizer</defName>
+    <label>Space Optimizer Mod</label>
+    <description>A high-density magnetic hopper and automated material compaction module for the Automated Ammo Fabricator. Expands total internal material capacitor storage capacity by +50%.</description>
+    <graphicData>
+      <texPath>Things/Item/Module/Mod_Storage</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <techLevel>Industrial</techLevel>
+    <statBases>
+      <MarketValue>3000</MarketValue>
+      <Mass>2.5</Mass>
+    </statBases>
+    <modExtensions>
+      <li Class="AbsolutelyMoreCannons.FabricatorModuleExtension">
+        <matchedSpeedMultiplier>1.0</matchedSpeedMultiplier>
+        <otherSpeedMultiplier>1.0</otherSpeedMultiplier>
+        <storageMultiplier>1.50</storageMultiplier>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- ==================== PROCESSING SPEED MOD (+50% CRAFTING SPEED FOR ALL AMMO, -20% CAPACITOR STORAGE) ==================== -->
+  <ThingDef ParentName="AMC_FabricatorModuleBase">
+    <defName>AMC_Module_ProcessingSpeed</defName>
+    <label>Processing Speed Mod</label>
+    <description>An overclocked feed drive and high-throughput press module for the Automated Ammo Fabricator. Increases crafting speed for all ammunition by +50%. Its oversized drive takes up hopper space, reducing total internal material capacitor storage capacity by -20%.</description>
+    <graphicData>
+      <texPath>Things/Item/Module/Mod_Speed</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <techLevel>Industrial</techLevel>
+    <statBases>
+      <MarketValue>3000</MarketValue>
+      <Mass>2.5</Mass>
+    </statBases>
+    <modExtensions>
+      <li Class="AbsolutelyMoreCannons.FabricatorModuleExtension">
+        <!-- The same multiplier for matching and other ammunition: every caliber is crafted faster. -->
+        <matchedSpeedMultiplier>1.5</matchedSpeedMultiplier>
+        <otherSpeedMultiplier>1.5</otherSpeedMultiplier>
+        <storageMultiplier>0.80</storageMultiplier>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+</Defs>

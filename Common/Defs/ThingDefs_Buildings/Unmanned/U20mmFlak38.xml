@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+									
+	<!--=============== Auto Flak 38 ===============-->
+
+	<ThingDef ParentName="AMCTurretAutoBase"> 
+		<defName>Turret_U20mmFlak38_Base</defName>
+		<label>Auto Flak 38 (Unmanned)</label>
+    <description>Unmanned direct-fire autocannon. Uses Flak 38 ammo.\nRange: 4–70 | Mag: 160 (150 RPM, burst 3/5/10) | Traverse: 120°/s\nTraits: FCS slot, Cook-off risk</description>
+		<constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+		<graphicData>
+			<texPath>Things/Building/U20mmFlak38</texPath>
+			<drawSize>(9,9)</drawSize>
+			<shadowData>
+				<volume>(0.27,0.25,0.4)</volume>
+				<offset>(0,0,-0.1)</offset>
+			</shadowData>
+		</graphicData>
+		<uiIconPath>Things/Icons/U20mmFlak38_MenuIcon</uiIconPath>
+		<statBases>
+			<MaxHitPoints>740</MaxHitPoints>
+			<WorkToBuild>5625</WorkToBuild>
+			<Mass>1</Mass>
+			<Bulk>1</Bulk>
+      		<AimingAccuracy>0.90</AimingAccuracy>
+      		<ShootingAccuracyTurret>2.2</ShootingAccuracyTurret>
+		</statBases>
+		<costList>
+      <Steel>300</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+      <Plasteel>5</Plasteel>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
+		<building>
+			<turretGunDef>Turret_U20mmFlak38_Weapon</turretGunDef>
+			<ai_combatDangerous>true</ai_combatDangerous>
+      		<turretTopDrawSize>9</turretTopDrawSize>
+			<turretBurstCooldownTime>0.4</turretBurstCooldownTime>
+			<spawnedConceptLearnOpportunity>CE_MortarDirectFire</spawnedConceptLearnOpportunity>
+		</building>
+		<comps>
+      		<li Class="AbsolutelyMoreCannons.CompProperties_TurretBarrel"/>
+			<!-- Smoke Effects -->
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretSmoker">
+				<!-- Muzzle Smoke -->
+				<muzzleEnabled>true</muzzleEnabled>
+				<muzzleFleckDef>AMC_MuzzleSmoke</muzzleFleckDef>
+				<muzzleParticleCount>1</muzzleParticleCount>
+				<muzzleSpawnDuration>-5</muzzleSpawnDuration> <!-- ticks to spread out particle spawning -->
+				<muzzleOffset>(0, 0, 3)</muzzleOffset> <!-- offset in cells (x, y, z) from turret center -->
+				<muzzleVelocity>15</muzzleVelocity> <!-- cells per second initial velocity -->
+				<muzzleVelDuration>30</muzzleVelDuration> <!-- ticks for directional motion before transitioning to wind -->
+				<muzzleParticleSize>1.5</muzzleParticleSize> <!-- size multiplier (1.0 = default) -->
+				<muzzleSpawnDelay>1</muzzleSpawnDelay> <!-- ticks to delay spawn after firing -->
+				
+				<!-- Heat Smoke -->
+				<heatEnabled>true</heatEnabled>
+				<heatFleckDef>AMC_HeatSmoke</heatFleckDef>
+				<heatThreshold>40</heatThreshold> <!-- shots required to start emitting heat smoke -->
+				<heatDecayRate>0.6</heatDecayRate> <!-- heat loss per second -->
+				<decayIncrease>0.1</decayIncrease>
+
+				<heatOffset>(0, 0, 1.5)</heatOffset> <!-- offset in cells (x, y, z) from turret center -->
+
+				<heatEmissionRate>1</heatEmissionRate> <!-- particles per second while above threshold -->
+				<emissionIncrease>0.5</emissionIncrease>
+
+				<heatParticleSize>0.6</heatParticleSize> <!-- size multiplier (1.0 = default) -->
+				<heatEmissionPoints>3</heatEmissionPoints> <!-- number of emission points along barrel -->
+				<heatEmissionSpacing>0.5</heatEmissionSpacing> <!-- distance between points in cells -->
+				
+				<!-- Shockwave Smoke -->
+				<shockwaveEnabled>false</shockwaveEnabled>
+			</li>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>200</basePowerConsumption>
+			</li>
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretFCS" />
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretAmmoCookOff">
+				<maxExplosiveRadius>4.5</maxExplosiveRadius>
+				<maxDamage>130</maxDamage>
+				<minPenForCookOff>10</minPenForCookOff>
+				<highPenForCookOff>35</highPenForCookOff>
+			</li>
+		</comps>
+		<placeWorkers>
+			<li>PlaceWorker_TurretTop</li>
+			<li>PlaceWorker_ShowTurretRadius</li>
+		</placeWorkers>
+    	<size>3,3</size>
+		<terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+		<researchPrerequisites>
+			<li>Research_U20mmFlak38</li>
+		</researchPrerequisites>
+		<modExtensions>
+			<li Class="CombatExtended.NonSnapTurretExtension">
+				<!-- Turn speed in degrees per tick (e.g. 0.5 = 30°/sec, 1.0 = 60°/sec, 2.0 = 120°/sec) -->
+				<speed>2</speed> 
+				<!-- Angle range (in degrees) preferred for target selection -->
+				<preferedAngleRange>30</preferedAngleRange>
+				<!-- Multiplier for angle weighting in target scoring -->
+				<angleWeightMultiplier>1.5</angleWeightMultiplier>
+				<!-- Minimum weight divisor to prevent division by zero -->
+				<minAngleWeight>0.1</minAngleWeight>
+			</li>
+			<li Class="AbsolutelyMoreCannons.TurretTrackingExtension">
+				<enableMidBurstTracking>true</enableMidBurstTracking>
+			</li>
+			<li Class="AbsolutelyMoreCannons.TurretBarrelExtension">
+				<barrelHeight>1.1</barrelHeight>
+				<selectableBurstCounts>
+						<li>3</li>
+						<li>5</li>
+						<li>10</li>
+				</selectableBurstCounts>
+				<barrelGraphic>
+					<texPath>Things/Building/U20mmFlak38_Barrel</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>(3,3)</drawSize>
+				</barrelGraphic>
+				<barrelOffset>(0,0,0.0)</barrelOffset>
+				<barrelDrawSize>9.0</barrelDrawSize>
+				<drawOnTop>false</drawOnTop>
+				<barrelAmount>1</barrelAmount>
+				<recoilAnimation>
+					<maxDistance>0.4</maxDistance>
+					<recoilDuration>6</recoilDuration>
+					<returnDuration>8</returnDuration>
+					<useRecoilCurve>true</useRecoilCurve>
+					<useReturnCurve>false</useReturnCurve>
+					<affectsRotation>false</affectsRotation>
+				</recoilAnimation>
+				<firingAnimation>
+					<enabled>true</enabled>
+					<durationTicks>8</durationTicks>  
+					<drawFlash>true</drawFlash>
+					<flashColor>(1,0.7,0.3,1)</flashColor>  
+					<flashSize>8</flashSize>
+					<flashBrightness>0.8</flashBrightness>
+					<flashOffset>-1</flashOffset>  
+					<muzzleFlashEffect>AMC_MuzzleFlashLight</muzzleFlashEffect>  
+					<flashIntensityCurve>
+						<points>
+						<li>(0, 1)</li>      
+						<li>(0.3, 0.9)</li>  
+						<li>(0.6, 0.6)</li>  
+						<li>(1, 0)</li>      
+						</points>
+					</flashIntensityCurve>
+					<projectileSpawnOffset>3</projectileSpawnOffset>
+				</firingAnimation>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+	<ThingDef ParentName="BaseWeaponTurret">
+		<defName>Turret_U20mmFlak38_Weapon</defName>
+		<label>Auto Flak 38 Gun</label>
+		<graphicData>
+			<texPath>Things/Building/U20mmFlak38_Top</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<description>Gun part of the Auto Flak 38 (Unmanned) turret, using the Flak 38 ammunition set.</description>
+		<statBases>
+			<SightsEfficiency>3.5</SightsEfficiency>
+			<ShotSpread>0.04</ShotSpread>
+			<SwayFactor>0.18</SwayFactor>
+			<RangedWeapon_Cooldown>0.4</RangedWeapon_Cooldown>
+      		<NightVisionEfficiency_Weapon>1</NightVisionEfficiency_Weapon>
+			<Mass>1</Mass>
+		</statBases>
+		<soundInteract>AMC_Small_Interact</soundInteract>
+		<verbs>
+			<li Class="CombatExtended.VerbPropertiesCE">
+				<recoilAmount>1</recoilAmount>
+				<verbClass>CombatExtended.Verb_ShootCE</verbClass>
+				<hasStandardCommand>true</hasStandardCommand>
+				<defaultProjectile>Bullet_20x138mm_AP</defaultProjectile>
+				<warmupTime>3</warmupTime>
+        		<minRange>4</minRange>
+				<range>70</range>
+				<soundCast>Sound_Flak38</soundCast>
+				<soundCastTail>GunTail_Heavy</soundCastTail>
+				<muzzleFlashScale>20</muzzleFlashScale>
+				<ticksBetweenBurstShots>24</ticksBetweenBurstShots>
+				<burstShotCount>8</burstShotCount>
+				<recoilPattern>Mounted</recoilPattern>
+		    	<ignorePartialLoSBlocker>true</ignorePartialLoSBlocker>
+		    	<targetParams>
+		    		<canTargetLocations>true</canTargetLocations>
+		    	</targetParams>
+			</li>
+		</verbs>
+		<comps>
+			<li Class="CombatExtended.CompProperties_AmmoUser">
+				<magazineSize>160</magazineSize>
+				<reloadTime>2</reloadTime>
+				<ammoSet>AmmoSet_20x138mm_Shells</ammoSet>
+			</li>
+			<li Class="CombatExtended.CompProperties_FireModes">
+				<aiUseBurstMode>TRUE</aiUseBurstMode>
+				<aiAimMode>AimedShot</aiAimMode>
+				<aimedBurstShotCount>2</aimedBurstShotCount>
+			</li>
+		</comps>
+		<modExtensions>
+			<li Class="AbsolutelyMoreCannons.TurretFireModesExtension">
+				<allowFullAuto>true</allowFullAuto>
+			</li>
+			<li Class="CombatExtended.GunDrawExtension">
+				<CasingOffset>-0.5,0</CasingOffset>
+				<CasingAngleOffset>0</CasingAngleOffset>
+				<AdvancedCasingVariables>true</AdvancedCasingVariables>
+				<CasingRotationRandomRange>0</CasingRotationRandomRange>
+			</li>
+			<li Class="AbsolutelyMoreCannons.TurretLightPenaltyExtension">
+				<pitchDarkGlowThreshold>0.20</pitchDarkGlowThreshold>
+				<litPenaltyMultiplier>0.15</litPenaltyMultiplier>
+				<darkPenaltyMultiplier>1</darkPenaltyMultiplier>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+</Defs>

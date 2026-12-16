@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!--
+    Behaviours of the vehicles in AMC's vehicle raids (VehicleBehaviorDef, docs/xml_reference_guide.md). They do
+    nothing without Vehicle Framework, and only AMC's vehicle raids use them.
+    Both numbers below are first guesses, to be tuned by playing:
+    - distance (close assault): how many cells from its target the vehicle aims to stand.
+    - rangeShare (stand off): the share of its longest working gun's range the vehicle keeps between itself and its
+      target (0.8: four fifths of that range).
+  -->
+
+  <AbsolutelyMoreCannons.VehicleBehaviorDef>
+    <defName>AMC_VehicleBehavior_CloseAssault</defName>
+    <label>close assault</label>
+    <workerClass>AbsolutelyMoreCannons.VehicleBehavior_CloseAssault</workerClass>
+    <distance>12</distance>
+  </AbsolutelyMoreCannons.VehicleBehaviorDef>
+
+  <AbsolutelyMoreCannons.VehicleBehaviorDef>
+    <defName>AMC_VehicleBehavior_StandOff</defName>
+    <label>stand off</label>
+    <workerClass>AbsolutelyMoreCannons.VehicleBehavior_StandOff</workerClass>
+    <rangeShare>0.8</rangeShare>
+  </AbsolutelyMoreCannons.VehicleBehaviorDef>
+
+</Defs>

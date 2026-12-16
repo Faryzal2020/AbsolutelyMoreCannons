@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+									
+	<!--=============== 15cm Tbts KC/36 ===============-->
+
+	<ThingDef ParentName="AMCTurretMannedBase">
+		<defName>Turret_150mmKC36_Base</defName>
+		<label>15cm Tbts KC/36</label>
+		<description>Manned direct-fire naval gun. Uses 150mm/48 ammo.\nRange: 8–220 | Single-shot (10s reload) | Traverse: 24°/s\nCrew: Open-top shield (100°, 30mm RHA, suppression-immune)</description>
+		<constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+		<graphicData>
+			<texPath>Things/Building/M150mmKC36</texPath>
+			<drawSize>(17,17)</drawSize>
+			<shadowData>
+				<volume>(0.27,0.25,0.4)</volume>
+				<offset>(0,0,-0.1)</offset>
+			</shadowData>
+		</graphicData>
+		<uiIconPath>Things/Icons/M150mmKC36_MenuIcon</uiIconPath>
+		<statBases>
+			<MaxHitPoints>2640</MaxHitPoints>
+			<WorkToBuild>60000</WorkToBuild>
+			<Mass>1</Mass>
+			<Bulk>1</Bulk>
+		</statBases>
+		<costList>
+			<Steel>1100</Steel>
+			<ComponentIndustrial>15</ComponentIndustrial>
+			<Plasteel>40</Plasteel>
+			<ComponentSpacer>5</ComponentSpacer>
+		</costList>
+		<building>
+			<turretGunDef>Turret_150mmKC36_Weapon</turretGunDef>
+			<turretTopDrawSize>15</turretTopDrawSize>
+			<turretBurstCooldownTime>0.5</turretBurstCooldownTime>
+		</building>
+		<fillPercent>2.0</fillPercent>
+		<comps>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>300</basePowerConsumption>
+			</li>
+			<li Class="AbsolutelyMoreCannons.CompProperties_EnclosedTurret">
+				<explosiveProtection>0.6</explosiveProtection>   <!-- blast damage reduction (fragments go through the shield check instead) -->
+				<flameProtection>0.5</flameProtection>             <!-- open top: no fire protection -->
+				<meleeProtection>0.5</meleeProtection>             <!-- open top: no melee protection -->
+				<generalProtection>0.5</generalProtection>           <!-- open top: no protection from unclassified damage -->
+				<temperatureProtection>0</temperatureProtection> <!-- open top: no climate protection -->
+				<hidePawnGraphics>false</hidePawnGraphics>
+				<!-- Open-top seat & gun shield (placeholder values, tune in game) -->
+				<seatOffset>(0.5,0,-2.5)</seatOffset>    <!-- turret-top frame: +Z along barrel, +X barrel's right -->
+				<shieldArc>100</shieldArc>             <!-- front shield only -->
+				<shieldHeight>1.5</shieldHeight>      <!-- shield top above ground (barrelHeight 1.0 - 0.25) -->
+				<shieldArmor>30</shieldArmor>          <!-- mm RHA: stops 5.56 FMJ (CE 6) and 7.62 FMJ (7), not AP -->
+			</li>
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretBarrel" />
+			<li Class="AbsolutelyMoreCannons.CompProperties_AccuracyOverride">
+				<swayReduction>0.1</swayReduction>
+				<recoilReduction>0.1</recoilReduction>
+				<spreadReduction>0.1</spreadReduction>
+			</li>
+			<!-- Smoke Effects -->
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretSmoker">
+				<!-- Muzzle Smoke -->
+				<muzzleEnabled>true</muzzleEnabled>
+				<muzzleFleckDef>AMC_MuzzleSmoke</muzzleFleckDef>
+				<muzzleParticleCount>3</muzzleParticleCount>
+				<muzzleSpawnDuration>8</muzzleSpawnDuration>
+				<muzzleOffset>(0, 0, 5.5)</muzzleOffset>
+				<muzzleVelocity>25</muzzleVelocity>
+				<muzzleVelDuration>35</muzzleVelDuration>
+				<directionCone>5</directionCone>
+				<muzzleSmokeGrowth>10</muzzleSmokeGrowth> <!-- ticks required -->
+				<muzzleParticleSizeStart>1</muzzleParticleSizeStart>
+				<muzzleParticleSize>4~5.5</muzzleParticleSize>
+				<muzzleSpawnDelay>1</muzzleSpawnDelay>
+				
+				<!-- Heat Smoke -->
+				<heatEnabled>true</heatEnabled>
+				<heatFleckDef>AMC_HeatSmoke</heatFleckDef>
+				<heatThreshold>1</heatThreshold>
+				<heatDecayRate>0.2</heatDecayRate>
+				<decayIncrease>0.08</decayIncrease>
+				<heatOffset>(0, 0, 5.5)</heatOffset>
+				<heatEmissionRate>3.5</heatEmissionRate>
+				<emissionIncrease>0.9</emissionIncrease>
+				<heatParticleSize>0.6</heatParticleSize>
+				<heatEmissionPoints>1</heatEmissionPoints>
+				<heatEmissionSpacing>0.5</heatEmissionSpacing>
+				
+				<!-- Shockwave Smoke -->
+				<shockwaveEnabled>true</shockwaveEnabled>
+				<shockwaveFleckDef>AMC_ShockwaveSmoke</shockwaveFleckDef>
+				<shockwaveRadius>5.5</shockwaveRadius> <!-- radius in cells -->
+				<shockwaveDensity>80</shockwaveDensity> <!-- number of particles in the ring -->
+				<shockwaveOffset>(0, 0, 5.9)</shockwaveOffset> <!-- offset in cells (x, y, z) from turret center -->
+				<shockwaveParticleSize>2</shockwaveParticleSize> <!-- size multiplier (1.0 = default) -->
+				<shockwaveFadeOutSpeed>0.4</shockwaveFadeOutSpeed> <!-- fade out speed multiplier (1.0 = default) -->
+				<shockwaveGradientDensity>false</shockwaveGradientDensity> <!-- gradient density (1.0 = 100% at center, 0.1 = 10% at edge) -->
+				<shockwaveGradientParticleSize>true</shockwaveGradientParticleSize> <!-- gradient particle size (1.0 = 100% at center, 0.1 = 10% at edge) -->
+			</li>
+		</comps>
+		<placeWorkers>
+			<li>PlaceWorker_TurretTop</li>
+			<li>PlaceWorker_ShowTurretRadius</li>
+		</placeWorkers>
+		<size>(4,4)</size>
+		<terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+		<researchPrerequisites>
+			<li>Research_150mmKC36</li>
+		</researchPrerequisites>
+		<interactionCellOffset>(2,0,-2)</interactionCellOffset>
+		<modExtensions>
+			<li Class="CombatExtended.NonSnapTurretExtension">
+				<speed>0.4</speed>
+				<preferedAngleRange>30</preferedAngleRange>
+				<angleWeightMultiplier>1.5</angleWeightMultiplier>
+				<minAngleWeight>0.1</minAngleWeight>
+			</li>
+			<li Class="AbsolutelyMoreCannons.TurretBarrelExtension">
+				<barrelHeight>1.85</barrelHeight>
+				<barrelGraphic>
+					<texPath>Things/Building/M150mmKC36_Barrel</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>(3,3)</drawSize>
+				</barrelGraphic>
+				<barrelOffset>(0,0,0.0)</barrelOffset>
+				<barrelDrawSize>15.0</barrelDrawSize>
+				<drawOnTop>false</drawOnTop>
+				<recoilAnimation>
+					<maxDistance>0.3</maxDistance>
+					<recoilDuration>15</recoilDuration>
+					<returnDuration>30</returnDuration>
+					<useRecoilCurve>true</useRecoilCurve>
+					<useReturnCurve>false</useReturnCurve>
+					<affectsRotation>false</affectsRotation>
+				</recoilAnimation>
+				<firingAnimation>
+					<enabled>true</enabled>
+					<projectileSpawnOffset>5.5</projectileSpawnOffset>
+					<durationTicks>10</durationTicks>
+					<drawFlash>true</drawFlash>
+					<flashColor>(1,0.7,0.3,1)</flashColor>
+					<flashSize>30</flashSize>
+					<flashBrightness>2.0</flashBrightness>
+					<flashOffset>-1.5</flashOffset>
+					<muzzleFlashEffect>AMC_MuzzleFlashLight</muzzleFlashEffect>
+					<flashIntensityCurve>
+						<points>
+							<li>(0, 1)</li>
+							<li>(0.3, 0.9)</li>
+							<li>(0.6, 0.6)</li>
+							<li>(1, 0)</li>
+						</points>
+					</flashIntensityCurve>
+				</firingAnimation>
+			</li>
+			<li Class="AbsolutelyMoreCannons.TurretSuppressionImmunityExtension">
+				<preventOperatorSuppression>true</preventOperatorSuppression>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+	<ThingDef ParentName="BaseTurretGun">
+		<defName>Turret_150mmKC36_Weapon</defName>
+		<label>15cm Tbts KC/36 Gun</label>
+		<graphicData>
+			<texPath>Things/Building/M150mmKC36_Top</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<description>Gun part of the 15cm Tbts KC/36 turret, using the 150mm/48 ammunition set.</description>
+		<statBases>
+			<SightsEfficiency>4</SightsEfficiency>
+			<ShotSpread>0.07</ShotSpread>
+			<SwayFactor>0.18</SwayFactor>
+			<RangedWeapon_Cooldown>0.5</RangedWeapon_Cooldown>
+			<Mass>1</Mass>
+		</statBases>
+		<soundInteract>AMC_Large_Reload</soundInteract>
+		<verbs>
+			<li Class="CombatExtended.VerbPropertiesCE">
+				<recoilAmount>0.25</recoilAmount>
+				<verbClass>CombatExtended.Verb_ShootCE</verbClass>
+				<hasStandardCommand>true</hasStandardCommand>
+				<defaultProjectile>Bullet_150mmKC36_HE</defaultProjectile>
+				<warmupTime>0.5</warmupTime>
+				<minRange>8</minRange>
+				<range>220</range>
+				<soundCast>Sound_Naval150mm</soundCast>
+				<soundCastTail>GunTail_Heavy</soundCastTail>
+				<muzzleFlashScale>120</muzzleFlashScale>
+				<targetParams>
+					<canTargetLocations>true</canTargetLocations>
+				</targetParams>
+				<ticksBetweenBurstShots>0</ticksBetweenBurstShots>
+				<burstShotCount>1</burstShotCount>
+				<recoilPattern>Mounted</recoilPattern>
+				<ignorePartialLoSBlocker>true</ignorePartialLoSBlocker>
+			</li>
+		</verbs>
+		<comps>
+			<li Class="CombatExtended.CompProperties_AmmoUser">
+				<magazineSize>1</magazineSize>
+				<reloadTime>10</reloadTime>
+				<ammoSet>AmmoSet_150mmKC36_Shells</ammoSet>
+			</li>
+		</comps>
+		<modExtensions>
+			<li Class="AbsolutelyMoreCannons.TurretClampingExtension">
+				<maxVerticalDeviation>2</maxVerticalDeviation>
+				<maxRotationDeviation>2</maxRotationDeviation>
+			</li>
+			<li Class="AbsolutelyMoreCannons.TurretLightPenaltyExtension">
+				<pitchDarkGlowThreshold>0.20</pitchDarkGlowThreshold>
+				<litPenaltyMultiplier>0.15</litPenaltyMultiplier>
+				<darkPenaltyMultiplier>1</darkPenaltyMultiplier>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+</Defs>

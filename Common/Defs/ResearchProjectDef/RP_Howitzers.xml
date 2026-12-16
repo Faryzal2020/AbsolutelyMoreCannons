@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <ResearchProjectDef>
+    <defName>Research_75mmLEIG18</defName>
+    <label>75mm leIG 18</label>
+    <description>Entry-level dual-mode infantry support gun. Quick-firing, unpowered, and very cheap to build and feed, but lightly armored with a modest blast radius and range.</description> 
+    <baseCost>500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>Howitzers</li>
+    </prerequisites>
+    <researchViewX>3</researchViewX>
+    <researchViewY>1</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>Research_150mmSIG33</defName>
+    <label>15cm sIG 33</label>
+    <description>Heavy infantry howitzer offering substantially more explosive punch, blast radius, and range than the leIG 18 while remaining unpowered and relatively cheap, at the cost of a long single-shot reload.</description> 
+    <baseCost>700</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>Howitzers</li>
+    </prerequisites>
+    <researchViewX>3</researchViewX>
+    <researchViewY>1.5</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+  <!-- <ResearchProjectDef>
+    <defName>Research_233mmBLMK1</defName>
+    <label>9.2in BL Howitzer Mk.1</label>
+      <description>Allows you to build 9.2in BL Howitzer Mk.1</description> 
+    <baseCost>1200</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>Howitzers</li>
+    </prerequisites>
+    <researchViewX>3</researchViewX>
+    <researchViewY>2</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef> -->
+  <ResearchProjectDef>
+    <defName>Research_600mmKarlGerat</defName>
+    <label>Karl-Gerät 040</label>
+    <description>Super-heavy siege mortar built to obliterate heavily fortified bases in a single massive conventional blast. Indirect-fire only with a shorter range than modern self-propelled howitzers and a very slow reload.</description> 
+    <baseCost>2500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>Howitzers</li>
+    </prerequisites>
+    <researchViewX>3</researchViewX>
+    <researchViewY>2.5</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>Research_406mm2A3</defName>
+    <label>406mm 2A3 Kondensator 2P</label>
+    <description>Experimental nuclear siege artillery capable of map-wiping thermonuclear strikes and long-range world bombardment. Demands a colossal footprint, heavy resource investment, and an extremely long firing cycle.</description> 
+    <baseCost>2500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>Howitzers</li>
+    </prerequisites>
+    <researchViewX>3</researchViewX>
+    <researchViewY>3</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>Research_122mmGvozdika</defName>
+    <label>2S1 Gvozdika</label>
+    <description>Entry-level modern self-propelled howitzer featuring an enclosed turret, an internal magazine, and high long-range accuracy. Trades the sIG 33's raw shell size for airburst capability, crew protection, and vastly superior bombardment range, though with a slow firing cycle between shots.</description> 
+    <baseCost>700</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>Howitzers</li>
+    </prerequisites>
+    <researchViewX>3</researchViewX>
+    <researchViewY>3.5</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+  <!-- <ResearchProjectDef>
+    <defName>Research_152mmAkatsiya</defName>
+    <label>2S3 Akatsiya</label>
+      <description>Allows you to build 2S3 Akatsiya Howitzer Turret</description> 
+    <baseCost>1000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>Howitzers</li>
+    </prerequisites>
+    <researchViewX>3</researchViewX>
+    <researchViewY>4</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef> -->
+  <ResearchProjectDef>
+    <defName>Research_152mmMsta</defName>
+    <label>2S19 Msta</label>
+    <description>Heavy self-propelled artillery upgrade over the Gvozdika. Boasts much thicker turret armor, tighter dispersion, a larger internal magazine, and heavier high-explosive and airburst shells.</description> 
+    <baseCost>1500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>Howitzers</li>
+    </prerequisites>
+    <researchViewX>3</researchViewX>
+    <researchViewY>4.5</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>Research_155mmGCT</defName>
+    <label>155mm GCT AUF1</label>
+    <description>Apex rapid-fire autoloading howitzer that fires multi-round salvos of high-yield high-explosive shells. Less durable than the Msta and lacks airburst ammunition, but delivers unmatched burst bombardment firepower.</description> 
+    <baseCost>2000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>Howitzers</li>
+    </prerequisites>
+    <researchViewX>3</researchViewX>
+    <researchViewY>5</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>UnmannedHowitzers</defName>
+    <label>Unmanned Artillery Cannons</label>
+    <description>Unlocks automated self-propelled artillery turrets capable of crewless direct and indirect bombardment with FCS module integration.</description>
+    <baseCost>3000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>Howitzers</li>
+    </prerequisites>
+    <researchViewX>9</researchViewX>
+    <researchViewY>2</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>Research_U152mmMsta</defName>
+    <label>Unmanned 2S19 Msta</label>
+    <description>Automated variant of the 2S19 Msta with reinforced armor and a much deeper internal magazine. Draws more power and has slightly wider base indirect dispersion without FCS upgrades, but operates without a crewman.</description> 
+    <baseCost>700</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>UnmannedHowitzers</li>
+      <li>Research_152mmMsta</li>
+    </prerequisites>
+    <researchViewX>10</researchViewX>
+    <researchViewY>2</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+</Defs>
+

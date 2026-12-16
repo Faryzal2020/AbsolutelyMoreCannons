@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!--
+    The artillery exception zone's two tools (expand, clear) go into the game's own Zone menu, beside the Home area's
+    tools. The zone is a painted area of AMC's (MapComponent_ArtilleryException), in both modes.
+  -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/DesignationCategoryDef[defName="Zone"]/specialDesignatorClasses</xpath>
+    <value>
+      <li>AbsolutelyMoreCannons.Designator_ArtilleryExceptionExpand</li>
+      <li>AbsolutelyMoreCannons.Designator_ArtilleryExceptionClear</li>
+    </value>
+  </Operation>
+</Patch>

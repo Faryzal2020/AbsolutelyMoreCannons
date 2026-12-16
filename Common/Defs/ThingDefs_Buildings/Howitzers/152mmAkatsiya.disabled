@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+									
+	<!--=============== 2S3 Akatsiya ===============-->
+
+	<DesignatorDropdownGroupDef>
+		<defName>Group_AMC_152mmAkatsiya</defName>
+		<label>2S3 Akatsiya</label>
+	</DesignatorDropdownGroupDef>
+
+	<ThingDef ParentName="AMCTurretMannedBase"> <!-- AMCTurretAutoBase -->
+		<defName>Turret_152mmAkatsiya_Base</defName>
+		<label>2S3 Akatsiya</label>
+    	<description>The 2S3 Akatsiya was a Soviet self-propelled howitzer designed to provide heavy indirect fire support. It has an indirect fire variant, features an internal magazine of 46 rounds, and is capable of settlement bombardment. Power: 200, HP: 1280, Cooldown: 10.0s, Range: 18500, Shelling Range: 24. Ammunition: 152mm OF-540 (HE, Damage: 386, Explosion Radius: 4.5), 152mm OF-540 (Airburst, fragmentation, anti-infantry).</description>
+		<constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+		<graphicData>
+			<texPath>Things/Building/4x4Base/M152mmAkatsiya</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(6,6)</drawSize>
+			<shadowData>
+				<volume>(0.27,0.25,0.4)</volume>
+				<offset>(0,0,-0.1)</offset>
+			</shadowData>
+		</graphicData>
+		<uiIconPath>Things/Icons/M152mmAkatsiya_MenuIcon</uiIconPath>
+		<statBases>
+			<MaxHitPoints>1280</MaxHitPoints>
+			<WorkToBuild>32500</WorkToBuild>
+			<Mass>1</Mass>
+			<Bulk>1</Bulk>
+		</statBases>
+		<costList>
+			<Steel>600</Steel>
+      		<ComponentIndustrial>8</ComponentIndustrial>
+			<Plasteel>5</Plasteel>
+		</costList>
+		<building>
+			<turretGunDef>Turret_152mmAkatsiya_Weapon</turretGunDef>
+      		<turretTopDrawSize>13</turretTopDrawSize>
+			<turretBurstCooldownTime>10</turretBurstCooldownTime>
+			<spawnedConceptLearnOpportunity>CE_MortarDirectFire</spawnedConceptLearnOpportunity>
+		</building>
+		<designatorDropdown>Group_AMC_152mmAkatsiya</designatorDropdown>
+		<comps>
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretBarrel" />
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretSmoker"> <!-- PLACEHOLDER: copied unadjusted, needs visual tuning (values from 75mmPak40) -->
+				<muzzleEnabled>true</muzzleEnabled>
+				<muzzleFleckDef>AMC_MuzzleSmoke</muzzleFleckDef>
+				<muzzleParticleCount>2</muzzleParticleCount>
+				<muzzleSpawnDuration>5</muzzleSpawnDuration>
+				<muzzleOffset>(0, 0, 3)</muzzleOffset>
+				<muzzleVelocity>15</muzzleVelocity>
+				<muzzleVelDuration>30</muzzleVelDuration>
+				<muzzleParticleSize>1.5</muzzleParticleSize>
+				<muzzleSpawnDelay>1</muzzleSpawnDelay>
+				<heatEnabled>true</heatEnabled>
+				<heatFleckDef>AMC_HeatSmoke</heatFleckDef>
+				<heatThreshold>4</heatThreshold>
+				<heatDecayRate>0.9</heatDecayRate>
+				<decayIncrease>0.12</decayIncrease>
+				<heatOffset>(0, 0, 1.5)</heatOffset>
+				<heatEmissionRate>2</heatEmissionRate>
+				<emissionIncrease>0.4</emissionIncrease>
+				<heatParticleSize>0.6</heatParticleSize>
+				<heatEmissionPoints>3</heatEmissionPoints>
+				<heatEmissionSpacing>0.5</heatEmissionSpacing>
+				<shockwaveEnabled>true</shockwaveEnabled>
+				<shockwaveFleckDef>AMC_ShockwaveSmoke</shockwaveFleckDef>
+				<shockwaveRadius>4</shockwaveRadius>
+				<shockwaveDensity>40</shockwaveDensity>
+				<shockwaveOffset>(0, 0, 4)</shockwaveOffset>
+				<shockwaveParticleSize>1.5</shockwaveParticleSize>
+			</li>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>200</basePowerConsumption>
+			</li>
+			<li Class="AbsolutelyMoreCannons.CompProperties_EnclosedTurret">
+				<bulletProtection>1.0</bulletProtection>     <!-- 100% immunity to bullets -->
+				<explosiveProtection>0.8</explosiveProtection>  <!-- 80% reduced explosive/bomb damage -->
+				<temperatureProtection>0.5</temperatureProtection> <!-- Safe even inside burning/freezing rooms -->
+				<hidePawnGraphics>true</hidePawnGraphics>
+			</li>
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretModeSwap">
+				<alternateDef>Turret_152mmAkatsiya_indirect_Base</alternateDef>
+				<gizmoLabel>Switch to Indirect Fire</gizmoLabel>
+				<gizmoDesc>Change this turret into indirect fire mode (artillery arc)\nRequires 25+ cell range, fires over obstacles</gizmoDesc>
+				<gizmoIcon>UI/Buttons/ArtyMode</gizmoIcon>
+			</li>
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretAmmoCookOff">
+				<maxExplosiveRadius>9.0</maxExplosiveRadius>
+				<maxDamage>380</maxDamage>
+				<minPenForCookOff>16</minPenForCookOff>
+				<highPenForCookOff>55</highPenForCookOff>
+			</li>
+		</comps>
+		<placeWorkers>
+			<li>PlaceWorker_TurretTop</li>
+			<li>PlaceWorker_ShowTurretRadius</li>
+		</placeWorkers>
+    <size>4,4</size>
+		<terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+		<researchPrerequisites>
+			<li>Research_152mmAkatsiya</li>
+		</researchPrerequisites>
+    <interactionCellOffset>(0,0,-2)</interactionCellOffset>
+    <modExtensions>
+		<li Class="AbsolutelyMoreCannons.TurretBarrelExtension"> <!-- PLACEHOLDER: copied unadjusted, needs visual tuning (values from 152mmMsta) -->
+			<barrelHeight>1.75</barrelHeight>
+			<barrelGraphic>
+				<texPath>Things/Building/M152mmAkatsiya_Barrel</texPath>
+				<graphicClass>Graphic_Single</graphicClass>
+				<drawSize>(3,3)</drawSize>
+			</barrelGraphic>
+			<barrelOffset>(0,0,0.0)</barrelOffset>
+			<barrelDrawSize>14.0</barrelDrawSize>
+			<drawOnTop>false</drawOnTop>
+			<barrelAmount>1</barrelAmount>
+			<recoilAnimation>
+				<maxDistance>2</maxDistance>
+				<recoilDuration>30</recoilDuration>
+				<returnDuration>100</returnDuration>
+				<useRecoilCurve>true</useRecoilCurve>
+				<useReturnCurve>false</useReturnCurve>
+				<affectsRotation>false</affectsRotation>
+			</recoilAnimation>
+			<firingAnimation>
+				<enabled>true</enabled>
+				<durationTicks>10</durationTicks>
+				<drawFlash>true</drawFlash>
+				<flashColor>(1,0.7,0.3,1)</flashColor>
+				<flashSize>30</flashSize>
+				<flashBrightness>3.0</flashBrightness>
+				<flashOffset>-1</flashOffset>
+				<muzzleFlashEffect>AMC_MuzzleFlashLight</muzzleFlashEffect>
+				<flashIntensityCurve>
+					<points>
+					<li>(0, 1)</li>
+					<li>(0.3, 0.9)</li>
+					<li>(0.6, 0.6)</li>
+					<li>(1, 0)</li>
+					</points>
+				</flashIntensityCurve>
+			</firingAnimation>
+		</li>
+    	<li Class="CombatExtended.NonSnapTurretExtension">
+    		<speed>0.35</speed>
+    		<preferedAngleRange>15</preferedAngleRange>
+    		<minAngleWeight>0.1</minAngleWeight>
+    	</li>
+    </modExtensions>
+	</ThingDef>
+	
+	<ThingDef ParentName="BaseTurretGun">
+		<defName>Turret_152mmAkatsiya_Weapon</defName>
+		<label>2S3 Akatsiya Gun</label>
+		<graphicData>
+			<texPath>Things/Building/M152mmAkatsiya_Top</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<description>The 2S3 Akatsiya was a Soviet self-propelled howitzer designed to provide heavy indirect fire support. It has an indirect fire variant, features an internal magazine of 46 rounds, and is capable of settlement bombardment. Power: 200, HP: 1280, Cooldown: 10.0s, Range: 18500, Shelling Range: 24. Ammunition: 152mm OF-540 (HE, Damage: 386, Explosion Radius: 4.5), 152mm OF-540 (Airburst, fragmentation, anti-infantry).</description>
+		<statBases>
+			<SightsEfficiency>5</SightsEfficiency>
+			<ShotSpread>0.25</ShotSpread>
+			<SwayFactor>0.18</SwayFactor>
+			<RangedWeapon_Cooldown>10</RangedWeapon_Cooldown>
+			<Mass>1</Mass>
+		</statBases>
+		<soundInteract>AMC_Large_Interact</soundInteract>
+		<verbs>
+			<li Class="CombatExtended.VerbPropertiesCE">
+				<recoilAmount>0.25</recoilAmount>
+				<verbClass>CombatExtended.Verb_ShootCE</verbClass>
+				<hasStandardCommand>true</hasStandardCommand>
+				<defaultProjectile>Bullet_152mm2A65_HE</defaultProjectile>
+				<warmupTime>0.5</warmupTime>
+        <minRange>6</minRange>
+				<range>250</range>
+				<soundCast>Sound_152mm</soundCast>
+				<soundCastTail>GunTail_Heavy</soundCastTail>
+				<muzzleFlashScale>22</muzzleFlashScale>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+				<ticksBetweenBurstShots>0</ticksBetweenBurstShots>
+				<burstShotCount>1</burstShotCount>
+				<recoilPattern>Mounted</recoilPattern>
+			</li>
+		</verbs>
+		<comps>
+			<li Class="CombatExtended.CompProperties_AmmoUser">
+				<magazineSize>46</magazineSize>
+				<reloadTime>5</reloadTime>
+				<ammoSet>AmmoSet_152mm2A65_Shells</ammoSet>
+			</li>
+		</comps>
+		<modExtensions>
+			<li Class="AbsolutelyMoreCannons.TurretLightPenaltyExtension" />
+		</modExtensions>
+	</ThingDef>
+
+<!-- INDIRECT -->
+	<ThingDef ParentName="AMCArtilleryBase">
+		<defName>Turret_152mmAkatsiya_indirect_Base</defName>
+		<label>2S3 Akatsiya (indirect)</label>
+    <description>The 2S3 Akatsiya was a Soviet self-propelled howitzer designed to provide heavy indirect fire support. It has an indirect fire variant, features an internal magazine of 46 rounds, and is capable of settlement bombardment. Power: 200, HP: 1280, Cooldown: 10.0s, Range: 18500, Shelling Range: 24. Ammunition: 152mm OF-540 (HE, Damage: 386, Explosion Radius: 4.5), 152mm OF-540 (Airburst, fragmentation, anti-infantry).</description>
+		<constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+		<graphicData>
+			<texPath>Things/Building/4x4Base/M152mmAkatsiya</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(6,6)</drawSize>
+			<shadowData>
+				<volume>(0.27,0.25,0.4)</volume>
+				<offset>(0,0,-0.1)</offset>
+			</shadowData>
+		</graphicData>
+		<uiIconPath>Things/Icons/M152mmAkatsiya_MenuIcon</uiIconPath>
+		<statBases>
+			<MaxHitPoints>1280</MaxHitPoints>
+			<WorkToBuild>32500</WorkToBuild>
+			<Mass>1</Mass>
+			<Bulk>1</Bulk>
+		</statBases>
+		<costList>
+			<Steel>600</Steel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+			<Plasteel>5</Plasteel>
+		</costList>
+		<building>
+			<turretGunDef>Turret_152mmAkatsiya_indirect_Weapon</turretGunDef>
+			<ai_combatDangerous>true</ai_combatDangerous>
+			<turretBurstCooldownTime>10</turretBurstCooldownTime>
+			<spawnedConceptLearnOpportunity>CE_MortarDirectFire</spawnedConceptLearnOpportunity>
+      		<turretTopDrawSize>13</turretTopDrawSize>
+		</building>
+		<designatorDropdown>Group_AMC_152mmAkatsiya</designatorDropdown>
+		<comps>
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretBarrel" />
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretSmoker"> <!-- PLACEHOLDER: copied unadjusted, needs visual tuning (values from 75mmPak40) -->
+				<muzzleEnabled>true</muzzleEnabled>
+				<muzzleFleckDef>AMC_MuzzleSmoke</muzzleFleckDef>
+				<muzzleParticleCount>2</muzzleParticleCount>
+				<muzzleSpawnDuration>5</muzzleSpawnDuration>
+				<muzzleOffset>(0, 0, 3)</muzzleOffset>
+				<muzzleVelocity>15</muzzleVelocity>
+				<muzzleVelDuration>30</muzzleVelDuration>
+				<muzzleParticleSize>1.5</muzzleParticleSize>
+				<muzzleSpawnDelay>1</muzzleSpawnDelay>
+				<heatEnabled>true</heatEnabled>
+				<heatFleckDef>AMC_HeatSmoke</heatFleckDef>
+				<heatThreshold>4</heatThreshold>
+				<heatDecayRate>0.9</heatDecayRate>
+				<decayIncrease>0.12</decayIncrease>
+				<heatOffset>(0, 0, 1.5)</heatOffset>
+				<heatEmissionRate>2</heatEmissionRate>
+				<emissionIncrease>0.4</emissionIncrease>
+				<heatParticleSize>0.6</heatParticleSize>
+				<heatEmissionPoints>3</heatEmissionPoints>
+				<heatEmissionSpacing>0.5</heatEmissionSpacing>
+				<shockwaveEnabled>true</shockwaveEnabled>
+				<shockwaveFleckDef>AMC_ShockwaveSmoke</shockwaveFleckDef>
+				<shockwaveRadius>4</shockwaveRadius>
+				<shockwaveDensity>40</shockwaveDensity>
+				<shockwaveOffset>(0, 0, 4)</shockwaveOffset>
+				<shockwaveParticleSize>1.5</shockwaveParticleSize>
+			</li>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>200</basePowerConsumption>
+			</li>
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretModeSwap">
+				<alternateDef>Turret_152mmAkatsiya_Base</alternateDef>
+				<gizmoLabel>Switch to Direct Fire</gizmoLabel>
+				<gizmoDesc>Change this turret into direct fire mode (flat trajectory)\nRequires line of sight, higher accuracy</gizmoDesc>
+				<gizmoIcon>UI/Buttons/ArtyMode</gizmoIcon>
+			</li>
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretAmmoCookOff">
+				<maxExplosiveRadius>9.0</maxExplosiveRadius>
+				<maxDamage>380</maxDamage>
+				<minPenForCookOff>16</minPenForCookOff>
+				<highPenForCookOff>55</highPenForCookOff>
+			</li>
+		</comps>
+    	<size>(4,4)</size>
+		<terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+		<researchPrerequisites>
+			<li>Research_152mmAkatsiya</li>
+		</researchPrerequisites>
+    	<interactionCellOffset>(0,0,-2)</interactionCellOffset>
+		<modExtensions>
+			<li Class="AbsolutelyMoreCannons.TurretBarrelExtension"> <!-- PLACEHOLDER: copied unadjusted, needs visual tuning (values from 152mmMsta) -->
+				<barrelHeight>1.75</barrelHeight>
+				<barrelGraphic>
+					<texPath>Things/Building/M152mmAkatsiya_Barrel_Indirect</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>(3,3)</drawSize>
+				</barrelGraphic>
+				<barrelOffset>(0,0,0.0)</barrelOffset>
+				<barrelDrawSize>14.0</barrelDrawSize>
+				<drawOnTop>false</drawOnTop>
+				<barrelAmount>1</barrelAmount>
+				<recoilAnimation>
+					<maxDistance>1</maxDistance>
+					<recoilDuration>30</recoilDuration>
+					<returnDuration>100</returnDuration>
+					<useRecoilCurve>true</useRecoilCurve>
+					<useReturnCurve>false</useReturnCurve>
+					<affectsRotation>false</affectsRotation>
+				</recoilAnimation>
+				<firingAnimation>
+					<enabled>true</enabled>
+					<durationTicks>10</durationTicks>
+					<drawFlash>true</drawFlash>
+					<flashColor>(1,0.7,0.3,1)</flashColor>
+					<flashSize>35</flashSize>
+					<flashBrightness>3.0</flashBrightness>
+					<flashOffset>-4</flashOffset>
+					<muzzleFlashEffect>AMC_MuzzleFlashLight</muzzleFlashEffect>
+					<flashIntensityCurve>
+						<points>
+						<li>(0, 1)</li>
+						<li>(0.3, 0.9)</li>
+						<li>(0.6, 0.6)</li>
+						<li>(1, 0)</li>
+						</points>
+					</flashIntensityCurve>
+				</firingAnimation>
+			</li>
+			<li Class="CombatExtended.NonSnapTurretExtension">
+				<speed>0.35</speed>
+				<preferedAngleRange>15</preferedAngleRange>
+				<minAngleWeight>0.1</minAngleWeight>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+	<ThingDef ParentName="BaseArtilleryWeapon">
+		<defName>Turret_152mmAkatsiya_indirect_Weapon</defName>
+		<label>2S3 Akatsiya Gun</label>
+		<graphicData>
+			<texPath>Things/Building/M152mmAkatsiya_Top_Indirect</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<description>The 2S3 Akatsiya was a Soviet self-propelled howitzer designed to provide heavy indirect fire support. It has an indirect fire variant, features an internal magazine of 46 rounds, and is capable of settlement bombardment. Power: 200, HP: 1280, Cooldown: 10.0s, Range: 18500, Shelling Range: 24. Ammunition: 152mm OF-540 (HE, Damage: 386, Explosion Radius: 4.5), 152mm OF-540 (Airburst, fragmentation, anti-infantry).</description>
+		<statBases>
+			<SightsEfficiency>1.5</SightsEfficiency>
+			<ShotSpread>0.01</ShotSpread>
+			<SwayFactor>0.5</SwayFactor>
+			<RangedWeapon_Cooldown>10</RangedWeapon_Cooldown>
+			<Mass>1</Mass>
+		</statBases>
+		<weaponTags>
+			<li>TurretGun</li>
+			<li>Artillery_BaseDestroyer</li>
+		</weaponTags>
+		<soundInteract>AMC_Large_Interact</soundInteract>
+		<verbs>
+			<li Class="CombatExtended.VerbPropertiesCE">
+				<verbClass>CombatExtended.Verb_ShootMortarCE</verbClass>
+				<forceNormalTimeSpeed>false</forceNormalTimeSpeed>
+				<recoilAmount>1.5</recoilAmount>
+				<hasStandardCommand>true</hasStandardCommand>
+				<defaultProjectile>Bullet_152mm2A65_indirect_HE</defaultProjectile>
+				<warmupTime>0.5</warmupTime>
+        <minRange>25</minRange>
+				<range>18500</range>
+				<soundCast>Sound_152mm</soundCast>
+				<soundCastTail>GunTail_Heavy</soundCastTail>
+				<muzzleFlashScale>22</muzzleFlashScale>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+				<ticksBetweenBurstShots>0</ticksBetweenBurstShots>
+				<burstShotCount>1</burstShotCount>
+				<recoilPattern>Mounted</recoilPattern>
+				<requireLineOfSight>false</requireLineOfSight>
+				<circularError>0.6</circularError>
+				<indirectFirePenalty>0.09</indirectFirePenalty>
+				<stopBurstWithoutLos>false</stopBurstWithoutLos>
+			</li>
+		</verbs>
+		<comps>
+			<li Class="CombatExtended.CompProperties_Charges">
+				<chargeSpeeds>
+					<li>50</li>
+					<li>75</li>
+					<li>100</li>
+					<li>125</li>
+					<li>150</li>
+				</chargeSpeeds>
+			</li>
+			<li Class="CombatExtended.CompProperties_AmmoUser">
+				<magazineSize>46</magazineSize>
+				<reloadTime>5</reloadTime>
+				<ammoSet>AmmoSet_152mm2A65_indirect_Shells</ammoSet>
+			</li>
+		</comps>
+		<modExtensions>
+			<li Class="AbsolutelyMoreCannons.TurretClampingExtension">
+				<maxVerticalDeviation>2</maxVerticalDeviation>
+				<maxRotationDeviation>2</maxRotationDeviation>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+</Defs>

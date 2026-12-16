@@ -1,0 +1,470 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+									
+	<!--=============== Auto 2S19 Msta ===============-->
+
+	<DesignatorDropdownGroupDef>
+		<defName>Group_AMC_U152mmMsta</defName>
+		<label>Auto 2S19 Msta</label>
+	</DesignatorDropdownGroupDef>
+
+	<ThingDef ParentName="AMCTurretAutoBase"> 
+		<defName>Turret_U152mmMsta_Base</defName>
+		<label>Auto 2S19 Msta (Auto)</label>
+    <description>Unmanned dual-mode (Direct / Indirect) howitzer. Uses 152.4mm 2A65 ammo.\nRange: 7–250 (Indirect 25+, World 60 tiles) | Mag: 100 (9s cooldown) | Traverse: 21°/s\nTraits: FCS slot, Cook-off risk</description>
+		<constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+		<graphicData>
+			<texPath>Things/Building/5x5Base/M152mmMsta</texPath> <!-- Same base tex as manned -->
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(7,7)</drawSize>
+			<shadowData>
+				<volume>(0.27,0.25,0.4)</volume>
+				<offset>(0,0,-0.1)</offset>
+			</shadowData>
+		</graphicData>
+		<uiIconPath>Things/Icons/U152mmMsta_MenuIcon</uiIconPath>
+		<statBases>
+			<MaxHitPoints>3420</MaxHitPoints>
+			<WorkToBuild>56250</WorkToBuild>
+			<Mass>1</Mass>
+			<Bulk>1</Bulk>
+      <AimingAccuracy>1.00</AimingAccuracy>
+      <ShootingAccuracyTurret>2.5</ShootingAccuracyTurret>
+		</statBases>
+		<costList>
+      <Steel>1000</Steel>
+      <ComponentIndustrial>15</ComponentIndustrial>
+      <Plasteel>10</Plasteel>
+      <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+		<building>
+			<turretGunDef>Turret_U152mmMsta_Weapon</turretGunDef>
+			<ai_combatDangerous>true</ai_combatDangerous>
+      		<turretTopDrawSize>20</turretTopDrawSize>
+			<turretBurstCooldownTime>9</turretBurstCooldownTime>
+			<spawnedConceptLearnOpportunity>CE_MortarDirectFire</spawnedConceptLearnOpportunity>
+		</building>
+		<designatorDropdown>Group_AMC_U152mmMsta</designatorDropdown>
+		<comps>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>800</basePowerConsumption>
+			</li>
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretBarrel" />
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretModeSwap">
+				<alternateDef>Turret_U152mmMsta_indirect_Base</alternateDef>
+				<gizmoLabel>Switch to Indirect Fire</gizmoLabel>
+				<gizmoDesc>Change this turret into indirect fire mode (artillery arc)\nRequires 25+ cell range, fires over obstacles</gizmoDesc>
+				<gizmoIcon>UI/Buttons/ArtyMode</gizmoIcon>
+			</li>
+			<li Class="AbsolutelyMoreCannons.CompProperties_AccuracyOverride">
+				<swayReduction>0.8</swayReduction>
+				<recoilReduction>0.8</recoilReduction>
+				<spreadReduction>0.8</spreadReduction>
+			</li>
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretFCS" />
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretSmoker">
+				<!-- Muzzle Smoke -->
+				<muzzleEnabled>true</muzzleEnabled>
+				<muzzleFleckDef>AMC_MuzzleSmoke</muzzleFleckDef>
+				<muzzleParticleCount>4</muzzleParticleCount>
+				<muzzleSpawnDuration>5</muzzleSpawnDuration> <!-- ticks to spread out particle spawning -->
+				<muzzleOffset>(0, 0, 8)</muzzleOffset> <!-- offset in cells (x, y, z) from turret center -->
+				<muzzleVelocity>20</muzzleVelocity> <!-- cells per second initial velocity -->
+				<muzzleVelDuration>20~30</muzzleVelDuration> <!-- ticks for directional motion before transitioning to wind -->
+				<directionCone>4</directionCone>
+				<muzzleParticleSize>3~4</muzzleParticleSize> <!-- size multiplier (1.0 = default) -->
+				<muzzleSpawnDelay>1</muzzleSpawnDelay> <!-- ticks to delay spawn after firing -->
+				<muzzleBrakeType>true</muzzleBrakeType>
+				
+				<!-- Heat Smoke -->
+				<heatEnabled>true</heatEnabled>
+				<heatFleckDef>AMC_HeatSmoke</heatFleckDef>
+				<heatThreshold>12</heatThreshold> <!-- shots required to start emitting heat smoke -->
+				<heatDecayRate>0.24</heatDecayRate> <!-- heat loss per second -->
+				<decayIncrease>0.08</decayIncrease>
+
+				<heatOffset>(0, 0, 3)</heatOffset> <!-- offset in cells (x, y, z) from turret center -->
+
+				<heatEmissionRate>3.5</heatEmissionRate> <!-- particles per second while above threshold -->
+				<emissionIncrease>0.9</emissionIncrease>
+
+				<heatParticleSize>0.6</heatParticleSize> <!-- size multiplier (1.0 = default) -->
+				<heatEmissionPoints>4</heatEmissionPoints> <!-- number of emission points along barrel -->
+				<heatEmissionSpacing>0.5</heatEmissionSpacing> <!-- distance between points in cells -->
+				
+				<!-- Shockwave Smoke -->
+				<shockwaveEnabled>true</shockwaveEnabled>
+				<shockwaveFleckDef>AMC_ShockwaveSmoke</shockwaveFleckDef>
+				<shockwaveRadius>5</shockwaveRadius> <!-- radius in cells -->
+				<shockwaveDensity>50</shockwaveDensity> <!-- number of particles in the ring -->
+				<shockwaveOffset>(0, 0, 7.5)</shockwaveOffset> <!-- offset in cells (x, y, z) from turret center -->
+				<shockwaveParticleSize>2.5</shockwaveParticleSize> <!-- size multiplier (1.0 = default) -->
+				<shockwaveFadeOutSpeed>0.4</shockwaveFadeOutSpeed> <!-- fade out speed multiplier (1.0 = default) -->
+				<shockwaveGradientDensity>false</shockwaveGradientDensity> <!-- gradient density (1.0 = 100% at center, 0.1 = 10% at edge) -->
+				<shockwaveGradientParticleSize>true</shockwaveGradientParticleSize> <!-- gradient particle size (1.0 = 100% at center, 0.1 = 10% at edge) -->
+			</li>
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretAmmoCookOff">
+				<maxExplosiveRadius>10.0</maxExplosiveRadius>
+				<maxDamage>440</maxDamage>
+				<minPenForCookOff>16</minPenForCookOff>
+				<highPenForCookOff>55</highPenForCookOff>
+			</li>
+		</comps>
+		<placeWorkers>
+			<li>PlaceWorker_TurretTop</li>
+			<li>PlaceWorker_ShowTurretRadius</li>
+		</placeWorkers>
+    <size>(5,5)</size>
+		<terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+		<researchPrerequisites>
+			<li>Research_U152mmMsta</li>
+		</researchPrerequisites>
+    <modExtensions>
+      <li Class="AbsolutelyMoreCannons.TurretBarrelExtension">
+        <barrelHeight>2.1</barrelHeight>
+        <barrelGraphic>
+          <texPath>Things/Building/U152mmMsta_Barrel</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>(3,3)</drawSize>
+        </barrelGraphic>
+        <barrelOffset>(0,0,0.0)</barrelOffset>
+        <barrelDrawSize>20.0</barrelDrawSize>
+        <drawOnTop>false</drawOnTop>
+        <recoilAnimation>
+          <maxDistance>1</maxDistance>
+          <recoilDuration>30</recoilDuration>
+          <returnDuration>35</returnDuration>
+          <useRecoilCurve>true</useRecoilCurve>
+          <useReturnCurve>false</useReturnCurve>
+          <affectsRotation>false</affectsRotation>
+        </recoilAnimation>
+        <firingAnimation>
+          <enabled>true</enabled>
+          <durationTicks>10</durationTicks>  
+		  <drawFlash>true</drawFlash>
+		  <flashColor>(1,0.7,0.3,1)</flashColor>  
+		  <flashSize>30</flashSize>
+		  <flashBrightness>3.0</flashBrightness>
+		  <flashOffset>-1</flashOffset>  
+		  <muzzleFlashEffect>AMC_MuzzleFlashLight</muzzleFlashEffect>  
+		  <flashIntensityCurve>
+			<points>
+			<li>(0, 1)</li>      
+			<li>(0.3, 0.9)</li>  
+			<li>(0.6, 0.6)</li>  
+			<li>(1, 0)</li>      
+			</points>
+		  </flashIntensityCurve>
+		  <projectileSpawnOffset>8.5</projectileSpawnOffset>
+        </firingAnimation>
+        <turretHeadWeight>5</turretHeadWeight>
+        <actuatorStrength>2</actuatorStrength>
+        <controlMode>MachineActuated</controlMode>
+      </li>
+      <li Class="CombatExtended.NonSnapTurretExtension">
+      	<speed>0.35</speed>
+      	<preferedAngleRange>15</preferedAngleRange>
+      	<minAngleWeight>0.1</minAngleWeight>
+      </li>
+      <li Class="AbsolutelyMoreCannons.TurretTrackingExtension">
+      	<enableMidBurstTracking>true</enableMidBurstTracking>
+      </li>
+    </modExtensions>
+	</ThingDef>
+	
+	<ThingDef ParentName="BaseWeaponTurret">
+		<defName>Turret_U152mmMsta_Weapon</defName>
+		<label>Auto 2S19 Msta Gun</label>
+		<graphicData>
+			<texPath>Things/Building/U152mmMsta_Top</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<description>Gun part of the Auto 2S19 Msta (Auto) turret, using the 152.4mm 2A65 ammunition set.</description>
+		<statBases>
+			<SightsEfficiency>5</SightsEfficiency>
+			<ShotSpread>0.25</ShotSpread>
+			<SwayFactor>0.15</SwayFactor>
+			<RangedWeapon_Cooldown>9</RangedWeapon_Cooldown>
+      		<NightVisionEfficiency_Weapon>1</NightVisionEfficiency_Weapon>
+			<Mass>1</Mass>
+		</statBases>
+		<soundInteract>AMC_Large_Interact</soundInteract>
+		<verbs>
+			<li Class="CombatExtended.VerbPropertiesCE">
+				<recoilAmount>0.25</recoilAmount>
+				<verbClass>CombatExtended.Verb_ShootCE</verbClass>
+				<hasStandardCommand>true</hasStandardCommand>
+				<defaultProjectile>Bullet_152mm2A65_HE</defaultProjectile>
+				<warmupTime>2</warmupTime>
+        		<minRange>7</minRange>
+				<range>250</range>
+				<soundCast>Sound_152mm</soundCast>
+				<soundCastTail>GunTail_Heavy</soundCastTail>
+				<muzzleFlashScale>22</muzzleFlashScale>
+				<targetParams>
+					<canTargetLocations>true</canTargetLocations>
+				</targetParams>
+				<ticksBetweenBurstShots>0</ticksBetweenBurstShots>
+				<burstShotCount>1</burstShotCount>
+				<recoilPattern>Mounted</recoilPattern>
+		    	<ignorePartialLoSBlocker>true</ignorePartialLoSBlocker>
+			</li>
+		</verbs>
+		<comps>
+			<li Class="CombatExtended.CompProperties_AmmoUser">
+				<magazineSize>100</magazineSize>
+				<reloadTime>3.5</reloadTime>
+				<reloadOneAtATime>true</reloadOneAtATime>
+				<ammoSet>AmmoSet_152mm2A65_Shells</ammoSet>
+			</li>
+			<li Class="CombatExtended.CompProperties_FireModes">
+				<aiUseBurstMode>true</aiUseBurstMode>
+				<aiAimMode>AimedShot</aiAimMode>
+			</li>
+		</comps>
+		<modExtensions>
+			<li Class="AbsolutelyMoreCannons.TurretLightPenaltyExtension">
+				<pitchDarkGlowThreshold>0.15</pitchDarkGlowThreshold>
+				<litPenaltyMultiplier>0</litPenaltyMultiplier>
+				<darkPenaltyMultiplier>0.75</darkPenaltyMultiplier>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+<!-- INDIRECT -->
+	<ThingDef ParentName="AMCArtilleryAutoBase">
+		<defName>Turret_U152mmMsta_indirect_Base</defName>
+		<label>Auto 2S19 Msta (indirect)</label>
+    <description>Unmanned dual-mode (Direct / Indirect) howitzer. Uses 152.4mm 2A65 ammo.\nRange: 7–250 (Indirect 25+, World 60 tiles) | Mag: 100 (9s cooldown) | Traverse: 21°/s\nTraits: FCS slot, Cook-off risk</description>
+		<constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+		<graphicData>
+			<texPath>Things/Building/5x5Base/M152mmMsta</texPath> <!-- Same base tex as manned -->
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(7,7)</drawSize>
+			<shadowData>
+				<volume>(0.27,0.25,0.4)</volume>
+				<offset>(0,0,-0.1)</offset>
+			</shadowData>
+		</graphicData>
+		<uiIconPath>Things/Icons/U152mmMsta_MenuIcon</uiIconPath>
+		<statBases>
+			<MaxHitPoints>3420</MaxHitPoints>
+			<WorkToBuild>56250</WorkToBuild>
+			<Mass>1</Mass>
+			<Bulk>1</Bulk>
+      		<AimingAccuracy>1</AimingAccuracy>
+      		<ShootingAccuracyTurret>2.5</ShootingAccuracyTurret>
+      		<Beauty>-10</Beauty>
+		</statBases>
+		<costList>
+      <Steel>1000</Steel>
+      <ComponentIndustrial>15</ComponentIndustrial>
+      <Plasteel>10</Plasteel>
+      <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+		<tradeTags>
+			<li>CE_Turret</li>
+		</tradeTags>
+		<building>
+			<turretGunDef>Turret_U152mmMsta_indirect_Weapon</turretGunDef>
+			<ai_combatDangerous>true</ai_combatDangerous>
+			<turretBurstCooldownTime>9</turretBurstCooldownTime>
+      		<turretTopDrawSize>20</turretTopDrawSize>
+      		<turretBurstWarmupTime>4</turretBurstWarmupTime>
+      		<spawnedConceptLearnOpportunity>CE_MortarDirectFire</spawnedConceptLearnOpportunity>
+      		<buildingTags>
+      			<li>Artillery</li>
+      		</buildingTags>
+		</building>
+		<designatorDropdown>Group_AMC_U152mmMsta</designatorDropdown>
+		<comps>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>800</basePowerConsumption>
+			</li>
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretBarrel" />
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretSmoker">
+				<!-- Muzzle Smoke -->
+				<muzzleEnabled>true</muzzleEnabled>
+				<muzzleFleckDef>AMC_MuzzleSmoke</muzzleFleckDef>
+				<muzzleParticleCount>4</muzzleParticleCount>
+				<muzzleSpawnDuration>5</muzzleSpawnDuration> <!-- ticks to spread out particle spawning -->
+				<muzzleOffset>(0, 0, 4.2)</muzzleOffset> <!-- offset in cells (x, y, z) from turret center -->
+				<muzzleVelocity>20</muzzleVelocity> <!-- cells per second initial velocity -->
+				<muzzleVelDuration>20~30</muzzleVelDuration> <!-- ticks for directional motion before transitioning to wind -->
+				<directionCone>4</directionCone>
+				<muzzleParticleSize>3~4</muzzleParticleSize> <!-- size multiplier (1.0 = default) -->
+				<muzzleSpawnDelay>1</muzzleSpawnDelay> <!-- ticks to delay spawn after firing -->
+				<muzzleBrakeType>true</muzzleBrakeType>
+				
+				<!-- Heat Smoke -->
+				<heatEnabled>true</heatEnabled>
+				<heatFleckDef>AMC_HeatSmoke</heatFleckDef>
+				<heatThreshold>12</heatThreshold> <!-- shots required to start emitting heat smoke -->
+				<heatDecayRate>0.24</heatDecayRate> <!-- heat loss per second -->
+				<decayIncrease>0.08</decayIncrease>
+
+				<heatOffset>(0, 0, 2.1)</heatOffset> <!-- offset in cells (x, y, z) from turret center -->
+
+				<heatEmissionRate>3.5</heatEmissionRate> <!-- particles per second while above threshold -->
+				<emissionIncrease>0.9</emissionIncrease>
+
+				<heatParticleSize>0.6</heatParticleSize> <!-- size multiplier (1.0 = default) -->
+				<heatEmissionPoints>4</heatEmissionPoints> <!-- number of emission points along barrel -->
+				<heatEmissionSpacing>0.5</heatEmissionSpacing> <!-- distance between points in cells -->
+				
+				<!-- Shockwave Smoke -->
+				<shockwaveEnabled>true</shockwaveEnabled>
+				<shockwaveFleckDef>AMC_ShockwaveSmoke</shockwaveFleckDef>
+				<shockwaveRadius>5</shockwaveRadius> <!-- radius in cells -->
+				<shockwaveDensity>50</shockwaveDensity> <!-- number of particles in the ring -->
+				<shockwaveOffset>(0, 0, 4)</shockwaveOffset> <!-- offset in cells (x, y, z) from turret center -->
+				<shockwaveParticleSize>2.5</shockwaveParticleSize> <!-- size multiplier (1.0 = default) -->
+				<shockwaveFadeOutSpeed>0.4</shockwaveFadeOutSpeed> <!-- fade out speed multiplier (1.0 = default) -->
+				<shockwaveGradientDensity>false</shockwaveGradientDensity> <!-- gradient density (1.0 = 100% at center, 0.1 = 10% at edge) -->
+				<shockwaveGradientParticleSize>true</shockwaveGradientParticleSize> <!-- gradient particle size (1.0 = 100% at center, 0.1 = 10% at edge) -->
+				<indirectMode>true</indirectMode>
+			</li>
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretModeSwap">
+				<alternateDef>Turret_U152mmMsta_Base</alternateDef>
+				<gizmoLabel>Switch to Direct Fire</gizmoLabel>
+				<gizmoDesc>Change this turret into direct fire mode (flat trajectory)\nRequires line of sight, higher accuracy</gizmoDesc>
+				<gizmoIcon>UI/Buttons/DirectMode</gizmoIcon>
+			</li>
+			<li Class="AbsolutelyMoreCannons.CompProperties_AccuracyOverride">
+				<swayReduction>0.8</swayReduction>
+				<recoilReduction>0.8</recoilReduction>
+				<spreadReduction>0.8</spreadReduction>
+			</li>
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretFCS" />
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretAmmoCookOff">
+				<maxExplosiveRadius>10.0</maxExplosiveRadius>
+				<maxDamage>440</maxDamage>
+				<minPenForCookOff>16</minPenForCookOff>
+				<highPenForCookOff>55</highPenForCookOff>
+			</li>
+		</comps>
+    	<size>(5,5)</size>
+		<terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+		<researchPrerequisites>
+			<li>Research_U152mmMsta</li>
+		</researchPrerequisites>
+		<modExtensions>
+			<li Class="AbsolutelyMoreCannons.TurretBarrelExtension">
+				<barrelHeight>2.1</barrelHeight>
+				<barrelGraphic>
+				<texPath>Things/Building/U152mmMsta_Barrel_Indirect</texPath>
+				<graphicClass>Graphic_Single</graphicClass>
+				<drawSize>(3,3)</drawSize>
+				</barrelGraphic>
+				<barrelOffset>(0,0,0.0)</barrelOffset>
+				<barrelDrawSize>20.0</barrelDrawSize>
+				<drawOnTop>false</drawOnTop>
+				<recoilAnimation>
+					<maxDistance>0.6</maxDistance>
+					<recoilDuration>30</recoilDuration>
+					<returnDuration>35</returnDuration>
+					<useRecoilCurve>true</useRecoilCurve>
+					<useReturnCurve>false</useReturnCurve>
+					<affectsRotation>false</affectsRotation>
+				</recoilAnimation>
+				<firingAnimation>
+					<enabled>true</enabled>
+					<durationTicks>10</durationTicks>  
+					<drawFlash>true</drawFlash>
+					<flashColor>(1,0.7,0.3,1)</flashColor>  
+					<flashSize>35</flashSize>
+					<flashBrightness>3.0</flashBrightness>
+					<flashOffset>-5</flashOffset>  
+					<muzzleFlashEffect>AMC_MuzzleFlashLight</muzzleFlashEffect>  
+					<flashIntensityCurve>
+						<points>
+						<li>(0, 1)</li>      
+						<li>(0.3, 0.9)</li>  
+						<li>(0.6, 0.6)</li>  
+						<li>(1, 0)</li>      
+						</points>
+					</flashIntensityCurve>
+					<projectileSpawnOffset>4.1</projectileSpawnOffset>
+				</firingAnimation>
+				<turretHeadWeight>5</turretHeadWeight>
+				<actuatorStrength>2</actuatorStrength>
+				<controlMode>MachineActuated</controlMode>
+			</li>
+			<li Class="CombatExtended.NonSnapTurretExtension">
+				<speed>0.35</speed>
+				<preferedAngleRange>15</preferedAngleRange>
+				<minAngleWeight>0.1</minAngleWeight>
+			</li>
+			<li Class="AbsolutelyMoreCannons.TurretTrackingExtension">
+				<enableMidBurstTracking>true</enableMidBurstTracking>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+	<ThingDef ParentName="BaseArtilleryWeapon">
+		<defName>Turret_U152mmMsta_indirect_Weapon</defName>
+		<label>Auto 2S19 Msta Gun</label>
+		<graphicData>
+			<texPath>Things/Building/U152mmMsta_Top_Indirect</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<description>Gun part of the Auto 2S19 Msta (Auto) turret, using the 152.4mm 2A65 ammunition set.</description>
+		<statBases>
+			<SightsEfficiency>2.9</SightsEfficiency>
+			<ShotSpread>0.01</ShotSpread>
+			<SwayFactor>0.4</SwayFactor>
+			<RangedWeapon_Cooldown>9</RangedWeapon_Cooldown>
+			<Mass>1</Mass>
+		</statBases>
+		<weaponTags>
+			<li>TurretGun</li>
+			<li>Artillery_BaseDestroyer</li>
+		</weaponTags>
+		<soundInteract>AMC_Large_Interact</soundInteract>
+		<verbs>
+			<li Class="CombatExtended.VerbPropertiesCE">
+				<verbClass>CombatExtended.Verb_ShootMortarCE</verbClass>
+				<forceNormalTimeSpeed>false</forceNormalTimeSpeed>
+				<recoilAmount>0.5</recoilAmount>
+				<hasStandardCommand>true</hasStandardCommand>
+				<defaultProjectile>Bullet_152mm2A65_indirect_HE</defaultProjectile>
+				<warmupTime>2</warmupTime>
+        <minRange>25</minRange>
+				<range>24700</range>
+				<soundCast>Sound_152mm</soundCast>
+				<soundCastTail>GunTail_Heavy</soundCastTail>
+				<muzzleFlashScale>22</muzzleFlashScale>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+				<ticksBetweenBurstShots>0</ticksBetweenBurstShots>
+				<burstShotCount>1</burstShotCount>
+				<recoilPattern>Mounted</recoilPattern>
+				<requireLineOfSight>false</requireLineOfSight>
+				<circularError>0.5</circularError>
+				<indirectFirePenalty>0.075</indirectFirePenalty>
+				<stopBurstWithoutLos>false</stopBurstWithoutLos>
+			</li>
+		</verbs>
+		<comps>
+			<li Class="CombatExtended.CompProperties_Charges">
+				<chargeSpeeds>
+					<li>50</li>
+					<li>75</li>
+					<li>100</li>
+					<li>125</li>
+					<li>150</li>
+				</chargeSpeeds>
+			</li>
+			<li Class="CombatExtended.CompProperties_AmmoUser">
+				<magazineSize>100</magazineSize>
+				<reloadTime>3.5</reloadTime>
+				<reloadOneAtATime>true</reloadOneAtATime>
+				<ammoSet>AmmoSet_152mm2A65_indirect_Shells</ammoSet>
+			</li>
+		</comps>
+	</ThingDef>
+	
+</Defs>

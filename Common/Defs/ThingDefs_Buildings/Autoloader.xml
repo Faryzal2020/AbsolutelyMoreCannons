@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<ThingDef ParentName="BuildingBase" Name="AMC_AutoloaderBase" Abstract="True">
+		<description>Allows storing and automatically feeding designated ammunitions to nearby turrets.</description>
+		<thingClass>CombatExtended.Building_AutoloaderCE</thingClass>
+		<tickerType>Normal</tickerType>
+		<drawerType>MapMeshAndRealTime</drawerType>
+		<altitudeLayer>Building</altitudeLayer>
+		<passability>PassThroughOnly</passability>
+		<castEdgeShadows>true</castEdgeShadows>
+		<staticSunShadowHeight>0.35</staticSunShadowHeight>
+		<fillPercent>0.5</fillPercent>
+		<canOverlapZones>false</canOverlapZones>
+		<pathCost>42</pathCost>
+		<building>
+			<destroySound>BuildingDestroyed_Metal_Small</destroySound>
+		</building>
+		<statBases>
+			<MaxHitPoints>300</MaxHitPoints>
+			<WorkToBuild>1800</WorkToBuild>
+			<Mass>20</Mass>
+			<Flammability>0.5</Flammability>
+			<ReloadSpeed>5</ReloadSpeed>
+		</statBases>
+		<designationCategory>Security</designationCategory>
+		<thingCategories Inherit="false"/>
+	</ThingDef>
+
+	<!-- Small Autoloader (20mm - 75mm) -->
+	<ThingDef ParentName="AMC_AutoloaderBase">
+		<defName>AMC_Autoloader_Small</defName>
+		<label>Small Autoloader</label>
+		<description>Allows storing and automatically feeding small-caliber ammunition (20mm - 75mm) to nearby turrets.</description>
+		<size>(2,2)</size>
+		<costList>
+			<Steel>200</Steel>
+			<ComponentIndustrial>5</ComponentIndustrial>
+		</costList>
+		<statBases>
+			<MaxHitPoints>300</MaxHitPoints>
+			<WorkToBuild>1800</WorkToBuild>
+			<Mass>20</Mass>
+			<Flammability>0.5</Flammability>
+			<ReloadSpeed>2</ReloadSpeed>
+		</statBases>
+		<researchPrerequisites>
+			<li>HeavyCannons</li>
+			<li>Fabrication</li>
+		</researchPrerequisites>
+		
+		<graphicData>
+			<texPath>Things/Building/Autoloader/AutoloaderS</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(6,6)</drawSize>
+		</graphicData>
+		<designatorDropdown>Group_AMC_autoloaders</designatorDropdown>
+
+		<comps>
+			<li Class="CombatExtended.CompProperties_AmmoListUser">
+				<magazineSize>6000</magazineSize>
+				<reloadTime>9.2</reloadTime>
+				<ammoSet>AmmoSet_20x138mm_Shells</ammoSet>
+				<additionalAmmoSets>
+					<li>AmmoSet_20x102mmVulcan</li>
+					<li>AmmoSet_20x139mm_Shells</li>
+					<li>AmmoSet_25x137mm_Shells</li>
+					<li>AmmoSet_30x165mm_Shells</li>
+					<li>AmmoSet_30x170mm_Shells</li>
+					<li>AmmoSet_30x173mmNATO</li>
+					<li>AmmoSet_30x184mm_Shells</li>
+					<li>AmmoSet_37x249mm_Shells</li>
+					<li>AmmoSet_40x365mm_Shells</li>
+					<li>AmmoSet_57mmOQF_Shells</li>
+					<li>AmmoSet_75mmLEIG18_Shells</li>
+					<li>AmmoSet_75mmPAK40_Shells</li>
+				</additionalAmmoSets>
+			</li>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>300</basePowerConsumption>
+			</li>
+		</comps>
+
+		<modExtensions>
+			<li Class="CombatExtended.ModExtension_AutoLoaderGraphics">
+				<fullGraphic>
+					<texPath>Things/Building/Autoloader/AutoloaderS</texPath>
+					<graphicClass>Graphic_Multi</graphicClass>
+					<drawSize>(6,6)</drawSize>
+				</fullGraphic>
+		
+				<halfFullGraphic>
+					<texPath>Things/Building/Autoloader/AutoloaderS</texPath>
+					<graphicClass>Graphic_Multi</graphicClass>
+					<drawSize>(6,6)</drawSize>
+				</halfFullGraphic>
+		
+				<emptyGraphic>
+					<texPath>Things/Building/Autoloader/AutoloaderS</texPath>
+					<graphicClass>Graphic_Multi</graphicClass>
+					<drawSize>(6,6)</drawSize>
+				</emptyGraphic>
+
+				<reloadingSustainer>AMC_AutoloaderS_loading</reloadingSustainer>
+				<reloadCompleteSound>AMC_Turret_Small_Reload</reloadCompleteSound>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<!-- Medium Autoloader (76mm - 128mm) -->
+	<ThingDef ParentName="AMC_AutoloaderBase">
+		<defName>AMC_Autoloader_Medium</defName>
+		<label>Medium Autoloader</label>
+		<description>Allows storing and automatically feeding medium-caliber ammunition (76mm - 128mm) to nearby turrets.</description>
+		<size>(3,2)</size>
+		<costList>
+			<Steel>300</Steel>
+			<ComponentIndustrial>6</ComponentIndustrial>
+		</costList>
+		<statBases>
+			<MaxHitPoints>450</MaxHitPoints>
+			<WorkToBuild>2700</WorkToBuild>
+			<Mass>35</Mass>
+			<Flammability>0.5</Flammability>
+			<ReloadSpeed>1.5</ReloadSpeed>
+		</statBases>
+		<researchPrerequisites>
+			<li>HeavyCannons</li>
+			<li>Fabrication</li>
+		</researchPrerequisites>
+		
+		<graphicData>
+			<texPath>Things/Building/Autoloader/AutoloaderM</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(6,6)</drawSize>
+		</graphicData>
+		<designatorDropdown>Group_AMC_autoloaders</designatorDropdown>
+
+		<comps>
+			<li Class="CombatExtended.CompProperties_AmmoListUser">
+				<magazineSize>800</magazineSize>
+				<reloadTime>9.8</reloadTime>
+				<ammoSet>AmmoSet_88mmFLAK41_Shells</ammoSet>
+				<additionalAmmoSets>
+					<li>AmmoSet_76mmOtomelaraC_Shells</li>
+					<li>AmmoSet_90mmM26_Shells</li>
+					<li>AmmoSet_100mmBS3_Shells</li>
+					<li>AmmoSet_100mmModel1953_Shells</li>
+					<li>AmmoSet_105mmL7A3_Shells</li>
+					<li>AmmoSet_106mmM40_Shells</li>
+					<li>AmmoSet_120mmTAK120_Shells</li>
+					<li>AmmoSet_122mm2A12_Shells</li>
+					<li>AmmoSet_127mmMark16_Shells</li>
+					<li>AmmoSet_127mmSKC34_Shells</li>
+					<li>AmmoSet_127mmTypeC_Shells</li>
+					<li>AmmoSet_128mmPAK44_Shells</li>
+				</additionalAmmoSets>
+			</li>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>600</basePowerConsumption>
+			</li>
+		</comps>
+
+		<modExtensions>
+			<li Class="CombatExtended.ModExtension_AutoLoaderGraphics">
+				<fullGraphic>
+					<texPath>Things/Building/Autoloader/AutoloaderM</texPath>
+					<graphicClass>Graphic_Multi</graphicClass>
+					<drawSize>(6,6)</drawSize>
+				</fullGraphic>
+		
+				<halfFullGraphic>
+					<texPath>Things/Building/Autoloader/AutoloaderM</texPath>
+					<graphicClass>Graphic_Multi</graphicClass>
+					<drawSize>(6,6)</drawSize>
+				</halfFullGraphic>
+		
+				<emptyGraphic>
+					<texPath>Things/Building/Autoloader/AutoloaderM</texPath>
+					<graphicClass>Graphic_Multi</graphicClass>
+					<drawSize>(6,6)</drawSize>
+				</emptyGraphic>
+
+				<reloadingSustainer>AMC_AutoloaderM_loading</reloadingSustainer>
+				<reloadCompleteSound>AMC_AutoloaderM_Complete</reloadCompleteSound>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<!-- Large Autoloader (150mm naval - 600mm siege) -->
+	<ThingDef ParentName="AMC_AutoloaderBase">
+		<defName>AMC_Autoloader_Large</defName>
+		<label>Large Autoloader</label>
+		<description>Allows storing and automatically feeding heavy and siege-caliber ammunition (150mm naval - 600mm siege) to nearby turrets.</description>
+		<size>(4,3)</size>
+		<costList>
+			<Steel>400</Steel>
+			<ComponentIndustrial>10</ComponentIndustrial>
+		</costList>
+		<statBases>
+			<MaxHitPoints>600</MaxHitPoints>
+			<WorkToBuild>3600</WorkToBuild>
+			<Mass>60</Mass>
+			<Flammability>0.5</Flammability>
+			<ReloadSpeed>2.5</ReloadSpeed>
+		</statBases>
+		<researchPrerequisites>
+			<li>Howitzers</li>
+		</researchPrerequisites>
+		
+		<graphicData>
+			<texPath>Things/Building/Autoloader/AutoloaderL</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(6,6)</drawSize>
+		</graphicData>
+		<designatorDropdown>Group_AMC_autoloaders</designatorDropdown>
+
+		<comps>
+			<li Class="CombatExtended.CompProperties_AmmoListUser">
+				<magazineSize>300</magazineSize>
+				<reloadTime>9.8</reloadTime>
+				<ammoSet>AmmoSet_150mmKC36_Shells</ammoSet>
+				<additionalAmmoSets>
+					<li>AmmoSet_150mmSIG33_Shells</li>
+					<li>AmmoSet_152mm2A65_Shells</li>
+					<li>AmmoSet_155mmGCT_Shells</li>
+					<li>AmmoSet_203mmSKC34_Shells</li>
+					<!-- <li>AmmoSet_233mmBLMK1_Shells</li>
+					<li>AmmoSet_233mmBLMK1_indirect_Shells</li> -->
+					<li>AmmoSet_406mm2A3_indirect_Shells</li>
+					<li>AmmoSet_600mmKarlGerat_indirect_Shells</li>
+				</additionalAmmoSets>
+			</li>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>1000</basePowerConsumption>
+			</li>
+		</comps>
+
+		<modExtensions>
+			<li Class="CombatExtended.ModExtension_AutoLoaderGraphics">
+				<fullGraphic>
+					<texPath>Things/Building/Autoloader/AutoloaderL</texPath>
+					<graphicClass>Graphic_Multi</graphicClass>
+					<drawSize>(6,6)</drawSize>
+				</fullGraphic>
+		
+				<halfFullGraphic>
+					<texPath>Things/Building/Autoloader/AutoloaderL</texPath>
+					<graphicClass>Graphic_Multi</graphicClass>
+					<drawSize>(6,6)</drawSize>
+				</halfFullGraphic>
+		
+				<emptyGraphic>
+					<texPath>Things/Building/Autoloader/AutoloaderL</texPath>
+					<graphicClass>Graphic_Multi</graphicClass>
+					<drawSize>(6,6)</drawSize>
+				</emptyGraphic>
+
+				<reloadingSustainer>AMC_AutoloaderL_loading</reloadingSustainer>
+				<reloadCompleteSound>AMC_AutoloaderL_Complete</reloadCompleteSound>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+</Defs>

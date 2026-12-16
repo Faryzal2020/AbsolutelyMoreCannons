@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <ResearchProjectDef>
+    <defName>Research_20mmFlak38</defName>
+    <label>20mm Flak 38</label>
+    <description>Entry-level unpowered light autocannon. Cheap and quick to reload, but limited to shorter range, armor-piercing-only ammunition, and a basic frontal gun shield.</description>
+    <baseCost>200</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>HeavyAutocannons</li>
+    </prerequisites>
+    <researchViewX>2</researchViewX>
+    <researchViewY>1</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>Research_40mmDCA40</defName>
+    <label>40mm DCA 40</label>
+    <description>Unpowered heavy Bofors mount with an all-around gun shield. Trades the Flak M42's deep ammo capacity for heavier per-shot damage, high-explosive and armor-piercing shells, and full-circle crew protection.</description>
+    <baseCost>500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>HeavyAutocannons</li>
+    </prerequisites>
+    <researchViewX>2</researchViewX>
+    <researchViewY>1.5</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>Research_30mmFV510</defName>
+    <label>30mm FV 510 Warrior</label>
+    <description>Precision-oriented enclosed IFV turret. Fires much slower than the SPz Marder or BMP-2, but delivers pinpoint accuracy and the highest armor penetration of any autocannon without requiring spacer components.</description>
+    <baseCost>800</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>HeavyAutocannons</li>
+    </prerequisites>
+    <researchViewX>2</researchViewX>
+    <researchViewY>2</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>Research_30mmKugelblitz</defName>
+    <label>30mm FlakPz IV Kugelblitz</label>
+    <description>Heavily armored twin-barrel autocannon turret built for frontline brawling. More durable and faster-cycling between bursts than the BMP-2, though with wider dispersion and a smaller internal magazine.</description>
+    <baseCost>1000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>HeavyAutocannons</li>
+    </prerequisites>
+    <researchViewX>2</researchViewX>
+    <researchViewY>2.5</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>Research_40mmM247</defName>
+    <label>40mm M247</label>
+    <description>Heavily armored twin Bofors turret and direct enclosed upgrade to the DCA 40. Unleashes devastating heavy bursts at long range from a deep internal magazine.</description>
+    <baseCost>1200</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>HeavyAutocannons</li>
+    </prerequisites>
+    <researchViewX>2</researchViewX>
+    <researchViewY>3</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>Research_37mmFlakM42</defName>
+    <label>37mm Flak M42</label>
+    <description>Unpowered medium autocannon with a large magazine and tight dispersion. Sustains fire much longer and more accurately than the DCA 40, but hits slightly softer per shell and only shields the gunner from the front.</description>
+    <baseCost>500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>HeavyAutocannons</li>
+    </prerequisites>
+    <researchViewX>2</researchViewX>
+    <researchViewY>3.5</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>Research_20mmSPzMarder</defName>
+    <label>20mm SPz Marder</label>
+    <description>High-velocity enclosed IFV turret with an enormous internal magazine and blistering burst fire rate. Ideal for saturating soft targets compared to the slower, anti-armor-focused FV 510 Warrior.</description>
+    <baseCost>800</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>HeavyAutocannons</li>
+    </prerequisites>
+    <researchViewX>2</researchViewX>
+    <researchViewY>4</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>Research_30mmBMP2</defName>
+    <label>30mm BMP-2</label>
+    <description>Versatile enclosed IFV turret balancing a high cyclic fire rate with a deep internal magazine. Holds more ammunition than the Kugelblitz with better optics, at the cost of lighter turret armor.</description>
+    <baseCost>1000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>HeavyAutocannons</li>
+    </prerequisites>
+    <researchViewX>2</researchViewX>
+    <researchViewY>4.5</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>Research_25mmSIDAM</defName>
+    <label>25mm SIDAM 25</label>
+    <description>Quad-barrel rapid-fire saturation turret with a near-continuous burst cycle and long engagement range. Trades the M247's heavy blast radius for a relentless stream of high-velocity rounds. Has varied range of ammo type choices for different uses.</description>
+    <baseCost>1200</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>HeavyAutocannons</li>
+    </prerequisites>
+    <researchViewX>2</researchViewX>
+    <researchViewY>5</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+
+
+  <ResearchProjectDef>
+    <defName>UnmannedLargeAutocannons</defName>
+    <label>Unmanned Autocannon Turrets</label>
+    <description>Unlocks automated weapon stations based on autocannon turrets. Operates without a crewman, reloads rapidly, and supports FCS hardware upgrades in exchange for continuous power draw.</description>
+    <baseCost>2000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>HeavyAutocannons</li>
+    </prerequisites>
+    <researchViewX>9</researchViewX>
+    <researchViewY>1</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>Research_U20mmFlak38</defName>
+    <label>Unmanned 20mm Flak 38</label>
+    <description>Compact automated Flak 38 turret. Upgrades the manned version with a much larger internal magazine, longer range, and selectable bursts, at the cost of power draw and wider base dispersion.</description>
+    <baseCost>500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>UnmannedLargeAutocannons</li>
+      <li>Research_20mmFlak38</li>
+    </prerequisites>
+    <researchViewX>10</researchViewX>
+    <researchViewY>1</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>Research_U20mmSPzMarder</defName>
+    <label>Unmanned Spz Marder</label>
+    <description>Remote weapon station variant of the SPz Marder. Extends effective range with faster traverse and rapid magazine reloads while freeing up a colonist gunner.</description> 
+    <baseCost>500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>UnmannedLargeAutocannons</li>
+      <li>Research_20mmSPzMarder</li>
+    </prerequisites>
+    <researchViewX>11</researchViewX>
+    <researchViewY>1</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>Research_U40mmDCA40</defName>
+    <label>Unmanned DCA 40</label>
+    <description>Automated twin Bofors turret in a more compact footprint. Doubles the manned DCA 40's internal magazine capacity and extends engagement range with selectable burst fire.</description> 
+    <baseCost>500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>UnmannedLargeAutocannons</li>
+      <li>Research_40mmDCA40</li>
+    </prerequisites>
+    <researchViewX>10</researchViewX>
+    <researchViewY>1.5</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+</Defs>

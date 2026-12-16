@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Defs>
+
+	<ThingCategoryDef>
+		<defName>Ammo406mm2A3Shells</defName>
+		<label>406mm SM-54 shells</label>
+		<parent>AMCShells</parent>
+		<iconPath>Things/Projectile/406mm2A3Nuclear</iconPath>
+	</ThingCategoryDef>
+
+	<!-- ==================== AmmoSet ========================== -->
+
+	<CombatExtended.AmmoSetDef>
+		<defName>AmmoSet_406mm2A3_indirect_Shells</defName>
+		<label>406mm SM-54 ammunitions</label>
+		<ammoTypes>
+			<Ammo_406mm2A3_Nuclear>Bullet_406mm2A3_indirect_Nuclear</Ammo_406mm2A3_Nuclear>
+		</ammoTypes>
+		<isMortarAmmoSet>true</isMortarAmmoSet>
+	</CombatExtended.AmmoSetDef>
+
+	<!-- ==================== Ammo ========================== -->
+
+	<ThingDef Class="CombatExtended.AmmoDef" Name="Ammo406mm2A3Base" ParentName="HeavyAmmoBase" Abstract="True">
+		<description>Ammunitions for 406mm SM-54 weapon type</description>
+		<tradeTags>
+			<li>CE_AutoEnableTrade</li>
+			<li>CE_AutoEnableCrafting_CNCmachine</li>
+			<li>CE_AutoEnableCrafting_TableMachining</li>
+			<li MayRequire="AMandRP10.ND">CE_AutoEnableCrafting_ArtilleryMachining</li>
+		</tradeTags>
+		<thingCategories>
+			<li>Ammo406mm2A3Shells</li>
+		</thingCategories>
+		<stackLimit>10</stackLimit>
+		<cookOffFlashScale>25</cookOffFlashScale>
+		<cookOffSound>MortarBomb_Explode</cookOffSound>
+	</ThingDef>
+
+	<ThingDef Class="CombatExtended.AmmoDef" ParentName="Ammo406mm2A3Base">
+		<defName>Ammo_406mm2A3_Nuclear</defName>
+		<label>406mm W23 (Nuclear)</label>
+		<graphicData>
+			<texPath>Things/Projectile/406mm2A3Nuclear</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<statBases>
+			<MarketValue>5788.56</MarketValue>
+			<Mass>720</Mass>
+			<Bulk>621.42</Bulk>
+		</statBases>
+		<ammoClass>Antigrain</ammoClass>
+	  	<!-- ammo class choices:
+	  	ArmorPiercing, Sabot, IncendiaryAP, ExplosiveAP, IncendiaryFuel, GrenadeHE, GrenadeIncendiary, RocketHEAT, Antigrain, RadiationIonising -->
+		<isMortarAmmo>true</isMortarAmmo>
+		<detonateProjectile>Bullet_406mm2A3_indirect_Nuclear</detonateProjectile>
+		<comps>
+			<li Class="CompProperties_Explosive">
+				<explosiveRadius>50</explosiveRadius>
+				<damageAmountBase>50000</damageAmountBase>
+				<explosiveDamageType>BombSuper</explosiveDamageType>
+				<startWickHitPointsPercent>0.7</startWickHitPointsPercent>
+				<chanceToStartFire>1.0</chanceToStartFire>
+				<damageFalloff>true</damageFalloff>
+				<explosionEffect>AMC_NukeEffect</explosionEffect>
+				<explosionSound>AMC_NukeExplosionSound</explosionSound>
+				<wickTicks>60~120</wickTicks>
+				<explodeOnKilled>True</explodeOnKilled>
+				<applyDamageToExplosionCellsNeighbors>true</applyDamageToExplosionCellsNeighbors>
+			</li>
+		</comps>
+	</ThingDef>
+
+	<!-- ================== Projectiles ================== -->
+
+	<!-- ================== Indirect ================== -->
+	<ThingDef Name="Base406mm2A3IndirectBullet" ParentName="BaseExplosiveBullet" Abstract="true">
+		<graphicData>
+			<shaderType>TransparentPostLight</shaderType>
+			<drawSize>1.1</drawSize>
+		</graphicData>
+		<projectile Class="CombatExtended.ProjectilePropertiesCE">
+			<speed>0</speed>
+			<flyOverhead>true</flyOverhead>
+			<dropsCasings>false</dropsCasings>
+			<casingMoteDefname>Fleck_BigShell</casingMoteDefname>
+			<soundAmbient>MortarRound_Ambient</soundAmbient>
+			<soundImpactAnticipate>AMC_Directfire_PreImpact</soundImpactAnticipate>
+			<soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
+			<gravityFactor>4</gravityFactor>
+			<shellingProps>
+				<tilesPerTick>0.15</tilesPerTick>
+				<range>62</range>
+			</shellingProps>
+		</projectile>
+	</ThingDef>
+
+	<ThingDef ParentName="Base406mm2A3IndirectBullet">
+		<defName>Bullet_406mm2A3_indirect_Nuclear</defName>
+		<label>406mm W23 shell (Nuclear)</label>
+		<thingClass>CombatExtended.ProjectileCE_Explosive</thingClass>
+		<graphicData>
+			<texPath>Things/Projectile/LargeShell</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<projectile Class="CombatExtended.ProjectilePropertiesCE">
+			<damageDef>BombSuper</damageDef>
+			<damageAmountBase>50000</damageAmountBase>
+	        <postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
+	        <postExplosionSpawnChance>0.05</postExplosionSpawnChance>
+	        <postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
+			<explosionRadius>50</explosionRadius>
+			<explosionChanceToStartFire>1</explosionChanceToStartFire>
+        	<explosionDamageFalloff>true</explosionDamageFalloff>
+			<applyDamageToExplosionCellsNeighbors>true</applyDamageToExplosionCellsNeighbors>
+			<explosionEffect>AMC_NukeEffect</explosionEffect>
+			<doExplosionVFX>false</doExplosionVFX>
+			<soundExplode>AMC_NukeExplosionSound</soundExplode>
+			<screenShakeFactor>8.0</screenShakeFactor>
+			<soundImpactAnticipate>AMC_Directfire_PreImpact</soundImpactAnticipate>
+			<soundAmbient>MortarRound_Ambient</soundAmbient>
+			<shellingProps>
+				<damage>2.14</damage>
+			</shellingProps>
+		</projectile>
+		<comps>
+			<li Class="CombatExtended.CompProperties_Fragments">
+				<fragments>
+					<Fragment_Large>40</Fragment_Large>
+					<Fragment_Small>80</Fragment_Small>
+				</fragments>
+			</li>
+		</comps>
+		<modExtensions>
+			<li Class="AbsolutelyMoreCannons.ImpactGroundDecalExtension">
+				<spawnCrater>true</spawnCrater>
+				<spawnSoot>true</spawnSoot>
+				<craterScaleMultiplier>1.6</craterScaleMultiplier>
+				<sootScaleMultiplier>2.4</sootScaleMultiplier>
+				<craterOpacity>0.8</craterOpacity>
+				<sootOpacity>0.7</sootOpacity>
+				<craterSolidTicks>240000</craterSolidTicks>
+				<craterFadeTicks>3600</craterFadeTicks>
+				<sootSolidTicks>120000</sootSolidTicks>
+				<sootFadeTicks>1800</sootFadeTicks>
+			</li>
+			<li Class="AbsolutelyMoreCannons.NuclearDetonationExtension">
+				<!-- Zone 1: Inner Fireball Core (augments native 50-tile BombSuper propagation with roof stripping & ash) -->
+				<zone1CoreRadius>22</zone1CoreRadius>
+				<zone1PropagationSpeed>1.15</zone1PropagationSpeed>
+				<zone1StripRoofs>true</zone1StripRoofs>
+
+				<!-- Zone 2: Expanding Mach Stem Overpressure Shockwave (ring-by-ring beyond GenRadial's 56.4 cap) -->
+				<zone2InnerRadius>22</zone2InnerRadius>
+				<zone2OuterRadius>75</zone2OuterRadius>
+				<zone2WaveSpeed>1.15</zone2WaveSpeed>
+				<zone2MaxDamage>2200</zone2MaxDamage>
+				<zone2MinDamage>500</zone2MinDamage>
+				<zone2BuildingDamageMultiplier>2</zone2BuildingDamageMultiplier>
+				<zone2RoofCollapseRadius>52</zone2RoofCollapseRadius>
+
+				<!-- Zone 3: Instant T+1 Tick Thermal Flash & EMP Pulse (hits distant targets before Zone 1 wave arrives) -->
+				<zone3DelayTicks>1</zone3DelayTicks>
+				<zone3ThermalRadius>95</zone3ThermalRadius>
+				<zone3MaxThermalDamage>95</zone3MaxThermalDamage>
+				<zone3MinThermalDamage>14</zone3MinThermalDamage>
+				<zone3MaxFireChance>0.65</zone3MaxFireChance>
+				<zone3EmpRadius>105</zone3EmpRadius>
+				<zone3EmpDamage>250</zone3EmpDamage>
+
+				<!-- Zone 4: Delayed / Gradual Fallout Cloud & Residual Radiation -->
+				<zone4StartDelayTicks>120</zone4StartDelayTicks>
+				<zone4DurationTicks>18000</zone4DurationTicks>
+				<zone4TickInterval>60</zone4TickInterval>
+				<zone4FalloutRadius>60</zone4FalloutRadius>
+				<zone4BaseToxicSeverityPerPulse>0.035</zone4BaseToxicSeverityPerPulse>
+				<zone4InnerRadBurnChance>0.25</zone4InnerRadBurnChance>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<!-- ==================== Recipes ========================== -->
+
+	<RecipeDef ParentName="AdvancedAmmoRecipeBase">
+		<defName>MakeAmmo_406mm2A3_Nuclear</defName>
+		<label>make 406mm W23 (Nuclear) ammo x1</label>
+		<description>Craft 1 406mm W23 (Nuclear).</description>
+		<jobString>Making 406mm W23 (Nuclear).</jobString>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Steel</li>
+					</thingDefs>
+				</filter>
+				<count>440</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentIndustrial</li>
+					</thingDefs>
+				</filter>
+				<count>5</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>FSX</li>
+					</thingDefs>
+				</filter>
+				<count>20</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Shell_AntigrainWarhead</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Steel</li>
+				<li>ComponentIndustrial</li>
+				<li>FSX</li>
+				<li>Shell_AntigrainWarhead</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<Ammo_406mm2A3_Nuclear>1</Ammo_406mm2A3_Nuclear>
+		</products>
+		<workAmount>144600</workAmount>
+	</RecipeDef>
+
+</Defs>

@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+									
+	<!--=============== Auto Spz Marder ===============-->
+
+	<ThingDef ParentName="AMCTurretAutoBase"> 
+		<defName>Turret_U20mmSPzMarder_Base</defName>
+		<label>Auto Spz Marder (Auto)</label>
+    <description>Unmanned direct-fire autocannon. Uses Mk 20 Rh-202 ammo.\nRange: 3–80 | Mag: 1250 (720 RPM, burst 6/10/15) | Traverse: 132°/s\nTraits: FCS slot, Cook-off risk</description>
+		<constructionSkillPrerequisite>7</constructionSkillPrerequisite>
+		<graphicData>
+			<texPath>Things/Building/U20mmSPzMarder</texPath>
+			<drawSize>(6,6)</drawSize>
+			<shadowData>
+				<volume>(0.27,0.25,0.4)</volume>
+				<offset>(0,0,-0.1)</offset>
+			</shadowData>
+		</graphicData>
+		<uiIconPath>Things/Icons/U20mmSPzMarder_MenuIcon</uiIconPath>
+		<statBases>
+			<MaxHitPoints>875</MaxHitPoints>
+			<WorkToBuild>7500</WorkToBuild>
+			<Mass>1</Mass>
+			<Bulk>1</Bulk>
+      <AimingAccuracy>1.05</AimingAccuracy>
+      <ShootingAccuracyTurret>2.8</ShootingAccuracyTurret>
+		</statBases>
+		<costList>
+      <Steel>300</Steel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+      <Plasteel>7</Plasteel>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+		<building>
+			<turretGunDef>Turret_U20mmSPzMarder_Weapon</turretGunDef>
+			<ai_combatDangerous>true</ai_combatDangerous>
+      		<turretTopDrawSize>14</turretTopDrawSize>
+			<turretBurstCooldownTime>1.5</turretBurstCooldownTime>
+			<spawnedConceptLearnOpportunity>CE_MortarDirectFire</spawnedConceptLearnOpportunity>
+		</building>
+		<comps>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>300</basePowerConsumption>
+			</li>
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretFCS" />
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretPreserveAmmo" />
+
+      		<li Class="AbsolutelyMoreCannons.CompProperties_TurretBarrel" />
+			<!-- Smoke Effects -->
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretSmoker">
+				<!-- Muzzle Smoke -->
+				<muzzleEnabled>true</muzzleEnabled>
+				<muzzleFleckDef>AMC_MuzzleSmoke</muzzleFleckDef>
+				<muzzleParticleCount>1</muzzleParticleCount>
+				<muzzleSpawnDuration>-20</muzzleSpawnDuration> <!-- ticks to spread out particle spawning -->
+				<muzzleOffset>(0, 0, 2)</muzzleOffset> <!-- offset in cells (x, y, z) from turret center -->
+				<muzzleVelocity>15</muzzleVelocity> <!-- cells per second initial velocity -->
+				<muzzleVelDuration>30</muzzleVelDuration> <!-- ticks for directional motion before transitioning to wind -->
+				<directionCone>4</directionCone>
+				<muzzleParticleSize>1~2.5</muzzleParticleSize> <!-- size multiplier (1.0 = default) -->
+				<muzzleSpawnDelay>1</muzzleSpawnDelay> <!-- ticks to delay spawn after firing -->
+				
+				<!-- Heat Smoke -->
+				<heatEnabled>true</heatEnabled>
+				<heatFleckDef>AMC_HeatSmoke</heatFleckDef>
+				<heatThreshold>100</heatThreshold> <!-- shots required to start emitting heat smoke -->
+				<heatDecayRate>0.6</heatDecayRate> <!-- heat loss per second -->
+				<decayIncrease>0.1</decayIncrease>
+
+				<heatOffset>(0, 0, 0.2)</heatOffset> <!-- offset in cells (x, y, z) from turret center -->
+
+				<heatEmissionRate>1</heatEmissionRate> <!-- particles per second while above threshold -->
+				<emissionIncrease>0.5</emissionIncrease>
+
+				<heatParticleSize>0.6</heatParticleSize> <!-- size multiplier (1.0 = default) -->
+				<heatEmissionPoints>3</heatEmissionPoints> <!-- number of emission points along barrel -->
+				<heatEmissionSpacing>0.5</heatEmissionSpacing> <!-- distance between points in cells -->
+				
+				<!-- Shockwave Smoke -->
+				<shockwaveEnabled>false</shockwaveEnabled>
+			</li>
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretAmmoCookOff">
+				<maxExplosiveRadius>5.5</maxExplosiveRadius>
+				<maxDamage>160</maxDamage>
+				<minPenForCookOff>12</minPenForCookOff>
+				<highPenForCookOff>40</highPenForCookOff>
+			</li>
+		</comps>
+		<placeWorkers>
+			<li>PlaceWorker_TurretTop</li>
+			<li>PlaceWorker_ShowTurretRadius</li>
+		</placeWorkers>
+    	<size>3,3</size>
+		<terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+		<researchPrerequisites>
+			<li>Research_U20mmSPzMarder</li>
+		</researchPrerequisites>
+		<modExtensions>
+			<li Class="CombatExtended.NonSnapTurretExtension">
+				<!-- Turn speed in degrees per tick (e.g. 0.5 = 30°/sec, 1.0 = 60°/sec, 2.0 = 120°/sec) -->
+				<speed>2.2</speed> 
+				<!-- Angle range (in degrees) preferred for target selection -->
+				<preferedAngleRange>30</preferedAngleRange>
+				<!-- Multiplier for angle weighting in target scoring -->
+				<angleWeightMultiplier>1.5</angleWeightMultiplier>
+				<!-- Minimum weight divisor to prevent division by zero -->
+				<minAngleWeight>0.1</minAngleWeight>
+			</li>
+			<li Class="AbsolutelyMoreCannons.TurretSuppressionImmunityExtension">
+				<preventOperatorSuppression>true</preventOperatorSuppression>
+			</li>
+			<li Class="AbsolutelyMoreCannons.TurretTrackingExtension">
+				<enableMidBurstTracking>true</enableMidBurstTracking>
+			</li>
+			<li Class="AbsolutelyMoreCannons.TurretBarrelExtension">
+				<barrelHeight>2</barrelHeight>
+				<controlMode>MachineActuated</controlMode>
+				<actuatorStrength>2.5</actuatorStrength>
+				<turretHeadWeight>1.7</turretHeadWeight>
+				<barrelGraphic>
+					<texPath>Things/Building/U20mmSPzMarder_Barrel</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>(3,3)</drawSize>
+				</barrelGraphic>
+				<underBarrelGraphic>
+					<texPath>Things/Building/U20mmSPzMarder_UnderBarrel</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>(3,3)</drawSize>
+				</underBarrelGraphic>
+				<barrelOffset>(0,0,0.0)</barrelOffset>
+				<barrelDrawSize>14.0</barrelDrawSize>
+				<drawOnTop>false</drawOnTop>
+				<barrelAmount>1</barrelAmount>
+				<selectableBurstCounts>
+					<li>6</li>
+					<li>10</li>
+					<li>15</li>
+				</selectableBurstCounts>
+				<recoilAnimation>
+					<maxDistance>0.2</maxDistance>
+					<recoilDuration>1</recoilDuration>
+					<returnDuration>2</returnDuration>
+					<useRecoilCurve>true</useRecoilCurve>
+					<useReturnCurve>false</useReturnCurve>
+					<affectsRotation>false</affectsRotation>
+				</recoilAnimation>
+				<firingAnimation>
+					<enabled>true</enabled>
+					<projectileSpawnOffset>2</projectileSpawnOffset>
+					<durationTicks>4</durationTicks>  <!-- 2 seconds (120 ticks) for debugging -->
+					<drawFlash>true</drawFlash>
+					<flashColor>(1,0.7,0.3,1)</flashColor>  <!-- Orange/yellow -->
+					<flashSize>10</flashSize>
+					<flashBrightness>1</flashBrightness>
+					<flashOffset>-5</flashOffset>  <!-- Offset from barrel tip -->
+					<muzzleFlashEffect>AMC_MuzzleFlashLight</muzzleFlashEffect>  <!-- Optional EffecterDef for muzzle flash -->
+					<flashIntensityCurve>
+						<points>
+						<li>(0, 1)</li>      <!-- Full brightness at start -->
+						<li>(0.3, 0.9)</li>  <!-- Still bright -->
+						<li>(0.6, 0.6)</li>  <!-- Fading -->
+						<li>(1, 0)</li>      <!-- Faded out -->
+						</points>
+					</flashIntensityCurve>
+				</firingAnimation>
+			</li>
+		</modExtensions>
+</ThingDef>
+	
+	<ThingDef ParentName="BaseWeaponTurret">
+		<defName>Turret_U20mmSPzMarder_Weapon</defName>
+		<label>Auto Spz Marder Gun</label>
+		<graphicData>
+			<texPath>Things/Building/U20mmSPzMarder_Top</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<description>Gun part of the Auto Spz Marder (Auto) turret, using the Mk 20 Rh-202 ammunition set.</description>
+		<statBases>
+			<SightsEfficiency>4</SightsEfficiency>
+			<ShotSpread>0.01</ShotSpread>
+			<SwayFactor>0.12</SwayFactor>
+			<RangedWeapon_Cooldown>1.5</RangedWeapon_Cooldown>
+      		<NightVisionEfficiency_Weapon>1</NightVisionEfficiency_Weapon>
+			<Mass>1</Mass>
+		</statBases>
+		<soundInteract>AMC_Small_Interact</soundInteract>
+		<verbs>
+			<li Class="CombatExtended.VerbPropertiesCE">
+				<recoilAmount>1</recoilAmount>
+				<verbClass>CombatExtended.Verb_ShootCE</verbClass>
+				<hasStandardCommand>true</hasStandardCommand>
+				<defaultProjectile>Bullet_20x139mm_HE</defaultProjectile>
+				<warmupTime>3</warmupTime>
+        		<minRange>3</minRange>
+				<range>80</range>
+				<soundCast>Sound_RH202</soundCast>
+				<soundCastTail>GunTail_Heavy</soundCastTail>
+				<muzzleFlashScale>25</muzzleFlashScale>
+				<ticksBetweenBurstShots>5</ticksBetweenBurstShots>
+				<burstShotCount>15</burstShotCount>
+				<recoilPattern>Mounted</recoilPattern>
+		    <ignorePartialLoSBlocker>true</ignorePartialLoSBlocker>
+		    <targetParams>
+		    	<canTargetLocations>true</canTargetLocations>
+		    </targetParams>
+			</li>
+		</verbs>
+		<comps>
+			<li Class="CombatExtended.CompProperties_AmmoUser">
+				<magazineSize>1250</magazineSize>
+				<reloadTime>3</reloadTime>
+				<ammoSet>AmmoSet_20x139mm_Shells</ammoSet>
+			</li>
+			<li Class="CombatExtended.CompProperties_FireModes">
+				<aiUseBurstMode>TRUE</aiUseBurstMode>
+				<aiAimMode>AimedShot</aiAimMode>
+				<aimedBurstShotCount>4</aimedBurstShotCount>
+				<noSingleShot>true</noSingleShot>
+			</li>
+		</comps>
+		<modExtensions>
+			<li Class="AbsolutelyMoreCannons.TurretFireModesExtension">
+				<allowFullAuto>true</allowFullAuto>
+			</li>
+			<li Class="CombatExtended.GunDrawExtension">
+				<CasingOffset>0,-0.5</CasingOffset>
+				<CasingAngleOffset>0</CasingAngleOffset>
+			</li>
+			<li Class="AbsolutelyMoreCannons.TurretLightPenaltyExtension">
+				<pitchDarkGlowThreshold>0.10</pitchDarkGlowThreshold>
+				<litPenaltyMultiplier>0</litPenaltyMultiplier>
+				<darkPenaltyMultiplier>0.50</darkPenaltyMultiplier>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+</Defs>

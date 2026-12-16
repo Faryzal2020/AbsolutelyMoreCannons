@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <ResearchProjectDef>
+    <defName>Research_57mmDeacon</defName>
+    <label>AEC Deacon</label>
+    <description>Entry-level anti-armor cannon with an all-around gun shield and an internal ready rack. Fires faster and sustains engagement longer than the Pak 40, but lacks high-explosive shells and heavy caliber punch.</description> 
+    <baseCost>500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>HeavyCannons</li>
+    </prerequisites>
+    <researchViewX>1</researchViewX>
+    <researchViewY>1</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>Research_75mmPak40</defName>
+    <label>Pak 40</label>
+    <description>Cheap, unpowered towed anti-tank gun that trades the Deacon's magazine for heavier armor-piercing and high-explosive shells. Must reload after every shot and only shields the gunner from frontal fire.</description> 
+    <baseCost>500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>HeavyCannons</li>
+    </prerequisites>
+    <researchViewX>1</researchViewX>
+    <researchViewY>1.5</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>Research_88mmFlak41</defName>
+    <label>Flak 41</label>
+    <description>High-velocity anti-tank and anti-air cannon offering a major leap in armor penetration over the Pak 40 at a modest cost. Single-shot loader with a slower firing cycle and frontal-only shield protection.</description> 
+    <baseCost>700</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>HeavyCannons</li>
+    </prerequisites>
+    <researchViewX>1</researchViewX>
+    <researchViewY>2</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>Research_100mmBS3</defName>
+    <label>M1944 BS-3</label>
+    <description>Heavy field cannon that improves on the Flak 41 with longer range and a much wider high-explosive blast radius, at the cost of a slower firing cycle. Shares ammunition with the armored T-54 turret.</description> 
+    <baseCost>1000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>HeavyCannons</li>
+    </prerequisites>
+    <researchViewX>1</researchViewX>
+    <researchViewY>2.5</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>Research_128mmPak44</defName>
+    <label>Pak 44</label>
+    <description>Apex unpowered anti-tank cannon delivering massive single-shot armor-piercing and high-explosive devastation at extreme range. Hits harder per shell than tank turrets, but suffers from a very slow reload and exposed crew rear.</description> 
+    <baseCost>1200</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>HeavyCannons</li>
+    </prerequisites>
+    <researchViewX>1</researchViewX>
+    <researchViewY>3</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>Research_90mmM26</defName>
+    <label>M26</label>
+    <description>Entry-level enclosed tank turret providing complete bullet immunity for the operator and a deep internal magazine. Lower penetration than the Flak 41, but vastly more durable and capable of sustained fire without manual reloading.</description> 
+    <baseCost>500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>HeavyCannons</li>
+    </prerequisites>
+    <researchViewX>1</researchViewX>
+    <researchViewY>3.5</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>Research_100mmT54</defName>
+    <label>T-54</label>
+    <description>Mid-tier armored tank turret firing heavy BS-3 shells from a fully enclosed mount. Hits harder and cycles faster than the M26, though with a smaller internal magazine and slower turret traverse.</description> 
+    <baseCost>800</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>HeavyCannons</li>
+    </prerequisites>
+    <researchViewX>1</researchViewX>
+    <researchViewY>4</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>Research_106mmM40</defName>
+    <label>R3-T106</label>
+    <description>Compact, unpowered twin recoilless rifle mount that fires rapid two-shot salvos of high-penetration HEAT rounds. Cracks end-game armor cheaply, but is very fragile and offers zero crew protection.</description> 
+    <baseCost>1000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>HeavyCannons</li>
+    </prerequisites>
+    <researchViewX>1</researchViewX>
+    <researchViewY>4.5</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>Research_105mmLeo1A5</defName>
+    <label>Leopard 1A5</label>
+    <description>Top-tier main battle tank turret combining heavy enclosed armor, fast traverse, and a large magazine with pinpoint long-range accuracy. Fires ultra-high-velocity APFSDS and HEAT shells that outclass all earlier direct-fire cannons.</description> 
+    <baseCost>1200</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>HeavyCannons</li>
+    </prerequisites>
+    <researchViewX>1</researchViewX>
+    <researchViewY>5</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>UnmannedLargeCannons</defName>
+    <label>Unmanned Cannon Turrets</label>
+    <description>Unlocks automated, remote-controlled variants of direct-fire anti-tank cannons. Eliminates the need for a colonist gunner and accepts FCS upgrade modules at the cost of power consumption and spacer components.</description>
+    <baseCost>3000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>HeavyCannons</li>
+    </prerequisites>
+    <researchViewX>9</researchViewX>
+    <researchViewY>0</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>Research_U57mmDeacon</defName>
+    <label>Unmanned AEC Deacon</label>
+    <description>Automated variant of the AEC Deacon with an expanded internal magazine, longer effective range, and FCS module support. Requires continuous power and spacer components, but operates without risking a colonist.</description> 
+    <baseCost>500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>UnmannedLargeCannons</li>
+      <li>Research_57mmDeacon</li>
+    </prerequisites>
+    <researchViewX>10</researchViewX>
+    <researchViewY>0</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+</Defs>

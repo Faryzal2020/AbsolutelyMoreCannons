@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ==================== BASE FCS ITEM ==================== -->
+  <ThingDef Name="AMC_FCSTerminalBase" ParentName="ResourceBase" Abstract="True">
+    <techLevel>Industrial</techLevel>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <resourceReadoutPriority>Middle</resourceReadoutPriority>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <altitudeLayer>Item</altitudeLayer>
+    <stackLimit>10</stackLimit>
+
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <DeteriorationRate>1.0</DeteriorationRate>
+    </statBases>
+    <tradeTags>
+      <li>ExoticMisc</li>
+      <li>ComponentIndustrial</li>
+    </tradeTags>
+    <thingCategories>
+      <li>AMCMaterials</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- ==================== BASIC FCS ==================== -->
+  <ThingDef ParentName="AMC_FCSTerminalBase">
+    <defName>AMC_FCS_Basic</defName>
+    <label>Basic Fire Control System</label>
+    <description>A basic automated computer module that provides core targeting calculations for unmanned turrets. Required for automatic turret operation.</description>
+    <graphicData>
+      <texPath>Things/Item/FCS/FCS_Basic</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <techLevel>Industrial</techLevel>
+    <statBases>
+      <MarketValue>220</MarketValue>
+      <Mass>3.0</Mass>
+    </statBases>
+    <modExtensions>
+      <li Class="AbsolutelyMoreCannons.FCSPropertiesDefExtension">
+        <swayMultiplier>0.85</swayMultiplier>
+        <recoilMultiplier>0.90</recoilMultiplier>
+        <spreadMultiplier>0.85</spreadMultiplier>
+        <aimTimeMultiplier>0.95</aimTimeMultiplier>
+        <cooldownMultiplier>1.00</cooldownMultiplier>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>AMC_Make_FCS_Basic</defName>
+    <label>make basic FCS module</label>
+    <description>Craft a basic Fire Control System module for unmanned turrets.</description>
+    <jobString>Crafting basic FCS module.</jobString>
+    <workAmount>3500</workAmount>
+    <workSpeedStat>WorkSpeedGlobal</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <researchPrerequisite>Automated_FCS</researchPrerequisite>
+    <skillRequirements>
+      <Crafting>6</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>40</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>3</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>ComponentIndustrial</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <AMC_FCS_Basic>1</AMC_FCS_Basic>
+    </products>
+    <recipeUsers>
+      <li>FabricationBench</li>
+      <li>TableMachining</li>
+      <li>CNCmachine</li>
+      <li MayRequire="AMandRP10.ND">ArtilleryMachining</li>
+    </recipeUsers>
+  </RecipeDef>
+
+
+  <!-- ==================== ADVANCED FCS ==================== -->
+  <ThingDef ParentName="AMC_FCSTerminalBase">
+    <defName>AMC_FCS_Advanced</defName>
+    <label>Advanced Fire Control System</label>
+    <description>An advanced fire control module equipped with high-resolution digital optics and real-time ballistic compensation algorithms for unmanned turrets.</description>
+    <graphicData>
+      <texPath>Things/Item/FCS/FCS_Advanced</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <techLevel>Industrial</techLevel>
+    <statBases>
+      <MarketValue>850</MarketValue>
+      <Mass>2.5</Mass>
+    </statBases>
+    <modExtensions>
+      <li Class="AbsolutelyMoreCannons.FCSPropertiesDefExtension">
+        <swayMultiplier>0.50</swayMultiplier>
+        <recoilMultiplier>0.60</recoilMultiplier>
+        <spreadMultiplier>0.50</spreadMultiplier>
+        <aimTimeMultiplier>0.75</aimTimeMultiplier>
+        <cooldownMultiplier>0.90</cooldownMultiplier>
+        <trackingAbility>true</trackingAbility>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>AMC_Make_FCS_Advanced</defName>
+    <label>make advanced FCS module</label>
+    <description>Craft an advanced Fire Control System module for unmanned turrets.</description>
+    <jobString>Crafting advanced FCS module.</jobString>
+    <workAmount>7500</workAmount>
+    <workSpeedStat>WorkSpeedGlobal</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <researchPrerequisite>Automated_FCS_2</researchPrerequisite>
+    <skillRequirements>
+      <Crafting>8</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>100</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Plasteel</li>
+          </thingDefs>
+        </filter>
+        <count>20</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>3</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>AMC_FCS_Basic</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>Plasteel</li>
+        <li>ComponentIndustrial</li>
+        <li>AMC_FCS_Basic</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <AMC_FCS_Advanced>1</AMC_FCS_Advanced>
+    </products>
+    <recipeUsers>
+      <li>FabricationBench</li>
+      <li>CNCmachine</li>
+      <li MayRequire="AMandRP10.ND">ArtilleryMachining</li>
+    </recipeUsers>
+  </RecipeDef>
+
+
+  <!-- ==================== SPACER FCS ==================== -->
+  <ThingDef ParentName="AMC_FCSTerminalBase">
+    <defName>AMC_FCS_Spacer</defName>
+    <label>Spacer Fire Control System</label>
+    <description>An ultra-high-tech AI targeting computer. Predicts target motion and atmospheric drift in real-time, drastically reducing sway, spread, and aim delays.</description>
+    <graphicData>
+      <texPath>Things/Item/FCS/FCS_Spacer</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <techLevel>Spacer</techLevel>
+    <statBases>
+      <MarketValue>2200</MarketValue>
+      <Mass>1.5</Mass>
+    </statBases>
+    <modExtensions>
+      <li Class="AbsolutelyMoreCannons.FCSPropertiesDefExtension">
+        <swayMultiplier>0.15</swayMultiplier>
+        <recoilMultiplier>0.25</recoilMultiplier>
+        <spreadMultiplier>0.15</spreadMultiplier>
+        <aimTimeMultiplier>0.50</aimTimeMultiplier>
+        <cooldownMultiplier>0.75</cooldownMultiplier>
+        <trackingAbility>true</trackingAbility>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>AMC_Make_FCS_Spacer</defName>
+    <label>make spacer FCS module</label>
+    <description>Craft a spacer Fire Control System module for unmanned turrets.</description>
+    <jobString>Crafting spacer FCS module.</jobString>
+    <workAmount>12500</workAmount>
+    <workSpeedStat>WorkSpeedGlobal</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <researchPrerequisite>Automated_FCS_2</researchPrerequisite>
+    <skillRequirements>
+      <Crafting>15</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Plasteel</li>
+          </thingDefs>
+        </filter>
+        <count>40</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentSpacer</li>
+          </thingDefs>
+        </filter>
+        <count>3</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Gold</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>AMC_FCS_Advanced</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Plasteel</li>
+        <li>ComponentSpacer</li>
+        <li>Gold</li>
+        <li>AMC_FCS_Advanced</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <AMC_FCS_Spacer>1</AMC_FCS_Spacer>
+    </products>
+    <recipeUsers>
+      <li>FabricationBench</li>
+    </recipeUsers>
+  </RecipeDef>
+
+</Defs>

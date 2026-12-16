@@ -1,0 +1,359 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Defs>
+									
+	<!--=============== M61 Vulcan ===============-->
+
+	<ThingDef ParentName="AMCTurretMannedBase"> <!-- AMCTurretAutoBase -->
+		<defName>Turret_20mmM61Vulcan_Base</defName>
+		<label>M61 Vulcan</label>
+    	<description>Manned direct-fire rotary cannon. Uses 20x102mm NATO (Vulcan) ammo.\nRange: 4–75 | Mag: 1500 (1500–3000 RPM, burst 20/50/100) | Traverse: 120°/s\nCrew: Open-top shield (360°, 10mm RHA, suppression-immune) | Traits: CIWS (75 tiles), Cook-off risk</description>
+		<constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+		<graphicData>
+			<texPath>Things/Building/M20mmM61Vulcan</texPath>
+			<drawSize>(7,7)</drawSize>
+			<shadowData>
+				<volume>(0.27,0.25,0.4)</volume>
+				<offset>(0,0,-0.1)</offset>
+			</shadowData>
+		</graphicData>
+		<uiIconPath>Things/Icons/M20mmM61Vulcan_MenuIcon</uiIconPath>
+		<thingClass>CombatExtended.Building_CIWS_CE</thingClass> <!-- enableCIWS -->
+		<statBases>
+			<MaxHitPoints>1325</MaxHitPoints>
+			<WorkToBuild>25500</WorkToBuild>
+			<Mass>1</Mass>
+			<Bulk>1</Bulk>
+		</statBases>
+		<costList>
+			<Steel>550</Steel>
+			<ComponentIndustrial>6</ComponentIndustrial>
+			<Plasteel>20</Plasteel>
+			<ComponentSpacer>2</ComponentSpacer>
+		</costList>
+		<building>
+			<turretGunDef>Turret_20mmM61Vulcan_Weapon</turretGunDef>
+        	<turretTopDrawSize>10</turretTopDrawSize>
+			<turretBurstCooldownTime>0.4</turretBurstCooldownTime>
+		</building>
+		<comps>
+			<li Class="AbsolutelyMoreCannons.CompProperties_EnclosedTurret">
+				<explosiveProtection>0.3</explosiveProtection>   <!-- blast damage reduction (fragments go through the shield check instead) -->
+				<flameProtection>0</flameProtection>             <!-- open top: no fire protection -->
+				<meleeProtection>0</meleeProtection>             <!-- open top: no melee protection -->
+				<generalProtection>0</generalProtection>           <!-- open top: no protection from unclassified damage -->
+				<temperatureProtection>0</temperatureProtection> <!-- open top: no climate protection -->
+				<hidePawnGraphics>false</hidePawnGraphics>
+				<!-- Open-top seat & gun shield (placeholder values, tune in game) -->
+				<seatOffset>(0,0,-0.2)</seatOffset>    <!-- turret-top frame: +Z along barrel, +X barrel's right -->
+				<shieldArc>360</shieldArc>             <!-- all-round shield -->
+				<shieldHeight>1.75</shieldHeight>      <!-- shield top above ground (barrelHeight 2 - 0.25) -->
+				<shieldArmor>10</shieldArmor>          <!-- mm RHA: stops rifle FMJ (CE 6-7), not AP / .50 -->
+			</li>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>500</basePowerConsumption>
+			</li>
+      		<li Class="AbsolutelyMoreCannons.CompProperties_TurretBarrel"/>
+			<!-- Smoke Effects -->
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretSmoker">
+				<!-- Muzzle Smoke -->
+				<muzzleEnabled>true</muzzleEnabled>
+				<muzzleFleckDef>AMC_MuzzleSmoke</muzzleFleckDef>
+				<muzzleParticleCount>1</muzzleParticleCount>
+				<muzzleSpawnDuration>-8</muzzleSpawnDuration> <!-- ticks to spread out particle spawning -->
+				<muzzleOffset>(0, 0, 4)</muzzleOffset> <!-- offset in cells (x, y, z) from turret center -->
+				<muzzleVelocity>15</muzzleVelocity> <!-- cells per second initial velocity -->
+				<muzzleVelDuration>20~30</muzzleVelDuration> <!-- ticks for directional motion before transitioning to wind -->
+				<directionCone>4</directionCone>
+				<muzzleParticleSize>3~4</muzzleParticleSize> <!-- size multiplier (1.0 = default) -->
+				<muzzleSpawnDelay>1</muzzleSpawnDelay> <!-- ticks to delay spawn after firing -->
+				
+				<!-- Heat Smoke -->
+				<heatEnabled>true</heatEnabled>
+				<heatFleckDef>AMC_HeatSmoke</heatFleckDef>
+				<heatThreshold>200</heatThreshold> <!-- shots required to start emitting heat smoke -->
+				<heatDecayRate>1.1</heatDecayRate> <!-- heat loss per second -->
+				<decayIncrease>0.3</decayIncrease>
+
+				<heatOffset>(0, 0, 1.9)</heatOffset> <!-- offset in cells (x, y, z) from turret center -->
+
+				<heatEmissionRate>2</heatEmissionRate> <!-- particles per second while above threshold -->
+				<emissionIncrease>4</emissionIncrease>
+
+				<heatParticleSize>0.6</heatParticleSize> <!-- size multiplier (1.0 = default) -->
+				<heatEmissionPoints>4</heatEmissionPoints> <!-- number of emission points along barrel -->
+				<heatEmissionSpacing>0.5</heatEmissionSpacing> <!-- distance between points in cells -->
+				
+				<!-- Shockwave Smoke -->
+				<shockwaveEnabled>true</shockwaveEnabled>
+				<shockwaveFleckDef>AMC_ShockwaveSmoke</shockwaveFleckDef>
+				<shockwaveRadius>4</shockwaveRadius> <!-- radius in cells -->
+				<shockwaveDensity>40</shockwaveDensity> <!-- number of particles in the ring -->
+				<shockwaveOffset>(0, 0, 5)</shockwaveOffset> <!-- offset in cells (x, y, z) from turret center -->
+				<shockwaveParticleSize>1.5</shockwaveParticleSize> <!-- size multiplier (1.0 = default) -->
+				<shockwaveFadeOutSpeed>0.7</shockwaveFadeOutSpeed> <!-- fade out speed multiplier (1.0 = default) -->
+				<shockwaveGradientDensity>false</shockwaveGradientDensity> <!-- gradient density (1.0 = 100% at center, 0.1 = 10% at edge) -->
+				<shockwaveGradientParticleSize>true</shockwaveGradientParticleSize> <!-- gradient particle size (1.0 = 100% at center, 0.1 = 10% at edge) -->
+			</li>
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretPreserveAmmo" />
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretSprayDiscipline" />
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretAmmoCookOff">
+				<maxExplosiveRadius>6.5</maxExplosiveRadius>
+				<maxDamage>200</maxDamage>
+				<minPenForCookOff>12</minPenForCookOff>
+				<highPenForCookOff>40</highPenForCookOff>
+			</li>
+		</comps>
+		<placeWorkers>
+			<li>PlaceWorker_TurretTop</li>
+			<li>PlaceWorker_ShowTurretRadius</li>
+		</placeWorkers>
+    	<size>4,4</size>
+		<terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+		<researchPrerequisites>
+			<li>Research_20mmM61Vulcan</li>
+		</researchPrerequisites>
+		<interactionCellOffset>(0,0,-2)</interactionCellOffset>
+		<modExtensions>
+			<li Class="CombatExtended.NonSnapTurretExtension">
+				<!-- Turn speed in degrees per tick (e.g. 0.5 = 30°/sec, 1.0 = 60°/sec, 2.0 = 120°/sec) -->
+				<speed>2</speed> 
+				<!-- Angle range (in degrees) preferred for target selection -->
+				<preferedAngleRange>30</preferedAngleRange>
+				<!-- Multiplier for angle weighting in target scoring -->
+				<angleWeightMultiplier>1.5</angleWeightMultiplier>
+				<!-- Minimum weight divisor to prevent division by zero -->
+				<minAngleWeight>0.1</minAngleWeight>
+			</li>
+			<li Class="AbsolutelyMoreCannons.TurretSuppressionImmunityExtension">
+				<preventOperatorSuppression>true</preventOperatorSuppression>
+			</li>
+			<li Class="AbsolutelyMoreCannons.TurretTrackingExtension">
+				<enableMidBurstTracking>true</enableMidBurstTracking>
+			</li>
+			<li Class="AbsolutelyMoreCannons.TurretSprayDisciplineExtension">
+				<defaultEnableSprayDiscipline>true</defaultEnableSprayDiscipline>
+				<shotsPerTarget>10</shotsPerTarget>
+				<cycleConeDegrees>10</cycleConeDegrees>
+				<allowToggle>true</allowToggle>
+			</li>
+			<li Class="AbsolutelyMoreCannons.TurretBarrelExtension">
+				<barrelHeight>2</barrelHeight>
+				<controlMode>MachineActuated</controlMode>
+				<actuatorStrength>2.5</actuatorStrength>
+				<turretHeadWeight>5.0</turretHeadWeight>
+				<barrelGraphic>
+					<texPath>Things/Building/M20mmM61Vulcan_Barrel</texPath>
+					<graphicClass>Graphic_Random</graphicClass>
+					<drawSize>(3,3)</drawSize>
+				</barrelGraphic>
+				<barrelOffset>(0,0,0.0)</barrelOffset>
+				<barrelDrawSize>10.0</barrelDrawSize>
+				<drawOnTop>false</drawOnTop>
+				<barrelAmount>1</barrelAmount>
+				<maxRPMs>
+					<li>1500</li>
+					<li>3000</li>
+				</maxRPMs>
+				<selectableBurstCounts>
+					<li>20</li>
+					<li>50</li>
+					<li>100</li>
+				</selectableBurstCounts>
+				<recoilAnimation>
+					<enabled>false</enabled>  <!-- Disable recoil for gatling -->
+				</recoilAnimation>
+				<spinningAnimation>
+					<enabled>true</enabled>
+					<animationMode>RPMBased</animationMode>
+					<preSpinOnWarmup>true</preSpinOnWarmup>
+					<preSpinWarmupMaxSeconds>1.0</preSpinWarmupMaxSeconds>
+					<spindownTime>1.5</spindownTime>
+					<frameCount>4</frameCount>
+					<spinUpSound>AMC_Vulcan_SpinUp</spinUpSound>
+					<spinDownSound>AMC_Vulcan_SpinDown</spinDownSound>
+					<drySpinLoopSound>AMC_Vulcan_DrySpinLoop</drySpinLoopSound>
+					<drySpinDownSound>AMC_Vulcan_DrySpinDown</drySpinDownSound>
+				</spinningAnimation>
+				<firingAnimation>
+					<enabled>true</enabled>
+					<projectileSpawnOffset>5.5</projectileSpawnOffset>
+					<durationTicks>2</durationTicks>  <!-- 2 seconds (120 ticks) for debugging -->
+					<burstSound>AMC_Vulcan_BurstLoop</burstSound>
+					<drawFlash>true</drawFlash>
+					<flashColor>(1,0.8,0.45,1)</flashColor>  <!-- Orange/yellow -->
+					<flashSize>13</flashSize>
+					<flashBrightness>0.8</flashBrightness>
+					<flashOffset>0</flashOffset>  <!-- Offset from barrel tip -->
+					<muzzleFlashEffect>AMC_MuzzleFlashLight</muzzleFlashEffect>  <!-- Optional EffecterDef for muzzle flash -->
+					<flashIntensityCurve>
+						<points>
+						<li>(0, 1)</li>      <!-- Full brightness at start -->
+						<li>(0.3, 0.9)</li>  <!-- Still bright -->
+						<li>(0.6, 0.6)</li>  <!-- Fading -->
+						<li>(1, 0)</li>      <!-- Faded out -->
+						</points>
+					</flashIntensityCurve>
+				</firingAnimation>
+			</li>
+			<li Class="AbsolutelyMoreCannons.TurretCIWSExtension">
+				<burstShotsPerTarget>10</burstShotsPerTarget>
+				<ticksBetweenShots>0</ticksBetweenShots>
+				<ticksBetweenBursts>6</ticksBetweenBursts>
+				<ciwsSlewSpeedMultiplier>1.0</ciwsSlewSpeedMultiplier>
+				<minCiwsSlewDegPerTick>0</minCiwsSlewDegPerTick>
+				<maxEngageAngleDelta>3</maxEngageAngleDelta>
+				<projectileDestroyChancePerHit>0.26</projectileDestroyChancePerHit>
+				<dropPodDestroyChancePerHit>0.13</dropPodDestroyChancePerHit>
+				<heavySkyfallerDestroyChanceFactor>0.35</heavySkyfallerDestroyChanceFactor>
+				<bulletJitterRadius>0.45</bulletJitterRadius>
+				<crashSteelCount>15~30</crashSteelCount>
+				<crashSlagCount>1~2</crashSlagCount>
+				<cargoLootDropChance>0.18</cargoLootDropChance>
+				<crashScatterRadius>3.2</crashScatterRadius>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+	<ThingDef ParentName="BaseTurretGun">
+		<defName>Turret_20mmM61Vulcan_Weapon</defName>
+		<label>M61 Vulcan Gun</label>
+		<graphicData>
+			<texPath>Things/Building/M20mmM61Vulcan_Top</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<description>Gun part of the M61 Vulcan turret, using the 20x102mm NATO (Vulcan) ammunition set.</description>
+		<statBases>
+			<SightsEfficiency>5</SightsEfficiency>
+			<ShotSpread>0.25</ShotSpread>
+			<SwayFactor>0.12</SwayFactor>
+			<RangedWeapon_Cooldown>0.4</RangedWeapon_Cooldown>
+			<Mass>1</Mass>
+		</statBases>
+		<soundInteract>AMC_Small_Interact</soundInteract>
+		<verbs>
+			<li Class="CombatExtended.VerbPropertiesCE">
+				<recoilAmount>0.08</recoilAmount>
+				<verbClass>CombatExtended.Verb_ShootCE</verbClass>
+				<hasStandardCommand>true</hasStandardCommand>
+				<defaultProjectile>Bullet_20x102mmNATO_AP</defaultProjectile>
+				<warmupTime>0.3</warmupTime>
+        		<minRange>4</minRange>
+				<range>75</range>
+				<!--<soundCast>AMC_Vulcan_Shot</soundCast> Replaced with AMC_Vulcan_BurstLoop -->
+				<soundCastTail>GunTail_Heavy</soundCastTail>
+				<muzzleFlashScale>1</muzzleFlashScale>
+				<targetParams>
+					<canTargetLocations>true</canTargetLocations>
+				</targetParams>
+				<!-- <ticksBetweenBurstShots>24</ticksBetweenBurstShots> Disabled for rotary gun-->
+				<!--<burstShotCount>8</burstShotCount> Disabled for rotary gun-->
+				<recoilPattern>Mounted</recoilPattern>
+		    	<ignorePartialLoSBlocker>false</ignorePartialLoSBlocker> <!--
+				<requireLineOfSight>false</requireLineOfSight>
+				<circularError>10</circularError>
+				<indirectFirePenalty>0.125</indirectFirePenalty>
+				<stopBurstWithoutLos>false</stopBurstWithoutLos> -->
+			</li>
+        
+			<!-- CIWS Projectile Interception -->
+			<li Class="CombatExtended.VerbProperties_CIWSProjectile">
+				<verbClass>CombatExtended.VerbCIWSProjectile</verbClass>
+				<hasStandardCommand>true</hasStandardCommand>
+				<defaultProjectile>Bullet_20x102mmNATO_AP</defaultProjectile>
+				<warmupTime>0.3</warmupTime>
+				<range>75</range>  <!-- Detection range for incoming projectiles -->
+				<ticksBetweenBurstShots>24</ticksBetweenBurstShots>
+				<burstShotCount>16</burstShotCount>
+				<recoilPattern>Mounted</recoilPattern>
+				
+				<!-- CIWS-specific properties -->
+				<holdFireLabel>HoldProjectilesFire</holdFireLabel>
+				<holdFireDesc>Toggle automatic interception of incoming projectiles</holdFireDesc>
+				<holdFireIcon>UI/Commands/HoldFire</holdFireIcon>
+			</li>
+			
+			<!-- Drop Pod/Skyfaller Interception -->
+			<li Class="CombatExtended.VerbProperties_CIWSSkyfaller">
+				<verbClass>CombatExtended.VerbCIWSSkyfaller</verbClass>
+				<hasStandardCommand>true</hasStandardCommand>
+				<defaultProjectile>Bullet_20x102mmNATO_AP</defaultProjectile>
+				<warmupTime>0.3</warmupTime>
+				<range>75</range>
+				<ticksBetweenBurstShots>24</ticksBetweenBurstShots>
+				<burstShotCount>16</burstShotCount>
+				<recoilPattern>Mounted</recoilPattern>
+				
+				<holdFireLabel>HoldSkyfallersFire</holdFireLabel>
+				<holdFireDesc>Toggle automatic interception of drop pods and shuttles</holdFireDesc>
+			</li>
+		</verbs>
+		<comps> <!--
+			<li Class="CombatExtended.CompProperties_Charges">
+				<chargeSpeeds>
+					<li>30</li>
+					<li>40</li>
+					<li>50</li>
+					<li>60</li>
+					<li>70</li>
+				</chargeSpeeds>
+			</li> -->
+			<!-- Enable CIWS verb toggling -->
+			<li>
+				<compClass>CombatExtended.CompVerbDisabler</compClass>
+			</li>
+			<li Class="CombatExtended.CompProperties_AmmoUser">
+				<magazineSize>1500</magazineSize>
+				<reloadTime>0.1</reloadTime>
+				<reloadOneAtATime>true</reloadOneAtATime>
+				<ammoSet>AmmoSet_20x102mmVulcan</ammoSet>
+			</li>
+			<li Class="CombatExtended.CompProperties_FireModes">
+				<!-- Aimed burst shot count: if specified and >1, enables BurstFire mode -->
+				<aimedBurstShotCount>4</aimedBurstShotCount>
+				
+				<!-- Prevent single shot mode -->
+				<noSingleShot>true</noSingleShot>
+				
+				<!-- Allow snapshot and suppress fire modes -->
+				<noSnapshot>false</noSnapshot>
+				
+				<!-- AI settings -->
+				<aiUseBurstMode>true</aiUseBurstMode>
+				<aiAimMode>AimedShot</aiAimMode>
+			</li>
+		</comps>
+		<modExtensions>
+			<li Class="AbsolutelyMoreCannons.TurretFireModesExtension">
+				<allowFullAuto>true</allowFullAuto>
+			</li>
+			<li Class="CombatExtended.GunDrawExtension">
+				<CasingOffset>0.5,1</CasingOffset>
+				<CasingAngleOffset>0</CasingAngleOffset>
+				<AdvancedCasingVariables>true</AdvancedCasingVariables>
+				<CasingRotationRandomRange>0</CasingRotationRandomRange>
+				<CasingSpeedOverrideRange>2.5~3</CasingSpeedOverrideRange>
+			</li>
+			<li Class="AbsolutelyMoreCannons.TurretClampingExtension">
+				<maxVerticalDeviation>2</maxVerticalDeviation>
+				<maxRotationDeviation>2</maxRotationDeviation>
+			</li>
+			<li Class="AbsolutelyMoreCannons.TurretRecoilExtension">
+				<controlMode>MachineActuated</controlMode>
+				<actuatorStrength>1.8</actuatorStrength>
+				<turretHeadWeight>5.0</turretHeadWeight>
+				<initialJoltMultiplier>1.0</initialJoltMultiplier>
+				<baseSettleShots>7</baseSettleShots>
+				<steadyStateVibration>0.20</steadyStateVibration>
+				<verticalVibrationRatio>0.45</verticalVibrationRatio>
+				<angularSmoothing>0.65</angularSmoothing>
+			</li>
+			<li Class="AbsolutelyMoreCannons.TurretLightPenaltyExtension">
+				<pitchDarkGlowThreshold>0.05</pitchDarkGlowThreshold>
+				<litPenaltyMultiplier>0</litPenaltyMultiplier>
+				<darkPenaltyMultiplier>0.25</darkPenaltyMultiplier>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+</Defs>

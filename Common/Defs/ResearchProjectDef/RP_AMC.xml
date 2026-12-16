@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <ResearchProjectDef>
+    <defName>HeavyCannons</defName>
+    <label>Large Caliber Cannon Turrets</label>
+    <description>Entry point to the AMC tech tree. Unlocks direct-fire anti-armor cannons ranging from cheap, open-shield field guns to heavily armored tank turrets with internal magazines.</description>
+    <baseCost>200</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>PrecisionRifling</li>
+    </prerequisites>
+    <researchViewX>0</researchViewX>
+    <researchViewY>0</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>HeavyAutocannons</defName>
+    <label>Autocannon Turrets</label>
+    <description>Entry point to rapid-firing automatic cannons before advancing to rotary guns. Excels at shredding infantry swarms and light armor at medium range with sustained burst fire.</description>
+    <baseCost>200</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>HeavyCannons</li>
+      <li>Fabrication</li>
+    </prerequisites>
+    <researchViewX>1</researchViewX>
+    <researchViewY>0</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>Howitzers</defName>
+    <label>Artillery Cannons</label>
+    <description>Entry point to indirect-fire bombardment cannons before advancing to naval guns. Unlocks dual-mode howitzers and super-heavy siege mortars capable of shelling over walls and across the world map.</description>
+    <baseCost>500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>HeavyCannons</li>
+      <li>Mortars</li>
+      <li>Fabrication</li>
+    </prerequisites>
+    <researchViewX>2</researchViewX>
+    <researchViewY>0</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>NavalGuns</defName>
+    <label>Naval Guns</label>
+    <description>Gateway to ship-grade naval batteries. Bridges heavy direct-fire cannons and long-range artillery with massive turrets that demand high power and construction investment.</description>
+    <baseCost>1000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>Howitzers</li>
+      <li>Fabrication</li>
+      <li>HeavyAutocannons</li>
+    </prerequisites>
+    <researchViewX>3</researchViewX>
+    <researchViewY>0</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>RFNavalGuns</defName>
+    <label>Rapid Firing Naval Guns</label>
+    <description>Unlocks modern autoloading naval mounts. Trades raw caliber for high rates of fire, selectable bursts, and dual direct and indirect bombardment versatility.</description>
+    <baseCost>100</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>NavalGuns</li>
+      <li>AdvancedFabrication</li>
+    </prerequisites>
+    <researchViewX>4</researchViewX>
+    <researchViewY>2</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>HeavyNavalGuns</defName>
+    <label>Heavy Naval Guns</label>
+    <description>Unlocks large-caliber naval batteries. Focuses on brute single-shot and twin-salvo destructive punch inside heavily armored gun houses, trading fire rate for raw firepower.</description>
+    <baseCost>100</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>NavalGuns</li>
+    </prerequisites>
+    <researchViewX>4</researchViewX>
+    <researchViewY>1.5</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+  <ResearchProjectDef>
+    <defName>RotaryCannons</defName>
+    <label>Rotary Gun Turrets</label>
+    <description>Unlocks electrically driven multi-barrel gatling turrets with extreme rates of fire and CIWS capabilities to intercept incoming projectiles and drop pods.</description>
+    <baseCost>800</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>HeavyAutocannons</li>
+      <li>Fabrication</li>
+    </prerequisites>
+    <researchViewX>5</researchViewX>
+    <researchViewY>0</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>Automated_FCS</defName>
+    <label>fire control system module</label>
+    <description>Unlocks the Basic FCS Module required to operate unmanned turrets, enabling automated target acquisition without exposing a colonist gunner.</description>
+    <baseCost>1000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>AdvancedFabrication</li>
+    </prerequisites>
+    <researchViewX>8</researchViewX>
+    <researchViewY>0.5</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>Automated_FCS_2</defName>
+    <label>advanced fcs</label>
+    <description>Unlocks the Advanced FCS Module, an upgraded fire control package that grants unmanned turrets superior tracking, tighter dispersion, and faster target engagement.</description>
+    <baseCost>1000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>Automated_FCS</li>
+    </prerequisites>
+    <researchViewX>9</researchViewX>
+    <researchViewY>0.5</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>AMC_AmmoFabricator</defName>
+    <label>automated ammo fabricator</label>
+    <description>Allows you to construct an AI-assisted automated ammunition fabricator capable of storing bulk materials and continuously manufacturing cannon ammunition.</description>
+    <baseCost>2500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>Fabrication</li>
+    </prerequisites>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <researchViewX>6</researchViewX>
+    <researchViewY>0</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+</Defs>

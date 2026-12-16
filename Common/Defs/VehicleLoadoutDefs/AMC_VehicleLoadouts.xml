@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!--
+    How much ammunition a vehicle of AMC's vehicle raids carries in its cargo (VehicleLoadoutDef,
+    docs/xml_reference_guide.md). It does nothing without Vehicle Framework, and only AMC's vehicle raids use it.
+    A raid vehicle's crew loads a gun again by itself, but only from the cargo.
+
+    - reloadsForOneRound: how many reloads a gun wants whose magazine holds one round (a tank's main gun).
+    - magazineExponent: a gun with a larger magazine wants fewer reloads: reloadsForOneRound divided by its magazine
+      size to this power. With 0.5 a 3-round launcher wants about 17 reloads and a 150-round machine gun about 2.4.
+    - minReloads: the fewest reloads a gun wants, however large its magazine.
+    - fillCargo: when all of that is aboard and cargo is left, every gun gets more, in the same proportion, until the
+      cargo share is full. false: no gun gets more than it wants.
+    - cargoShare: the share of the vehicle's cargo capacity ammunition may fill. 1 is all of it. Vehicle Framework's
+      cargo curve keeps full move speed below 65% of capacity and slows a vehicle above that; at ~124% a vehicle cannot
+      move at all.
+    The owner's decision: 30 reloads for the main gun, filled up to cargoShare 0.4 (reloadsForOneRound 30, fillCargo
+    true, cargoShare 0.4). 0.4 keeps full move speed below Vehicle Framework's 65% threshold and leaves room for dead
+    crew bodies, which Vehicle Framework moves into the cargo. First guesses, to be tuned by playing: magazineExponent
+    0.5 and minReloads 1.
+    One gun can be given a number of reloads of its own: the extension VehicleGunLoadout on its def (see the guide).
+  -->
+
+  <AbsolutelyMoreCannons.VehicleLoadoutDef>
+    <defName>AMC_VehicleLoadout_Default</defName>
+    <label>default vehicle loadout</label>
+    <reloadsForOneRound>30</reloadsForOneRound>
+    <magazineExponent>0.5</magazineExponent>
+    <minReloads>1</minReloads>
+    <fillCargo>true</fillCargo>
+    <cargoShare>0.4</cargoShare>
+  </AbsolutelyMoreCannons.VehicleLoadoutDef>
+
+</Defs>

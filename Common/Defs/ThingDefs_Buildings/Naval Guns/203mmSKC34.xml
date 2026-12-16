@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+									
+	<!--=============== 20.3cm SK C/34 ===============-->
+
+	<ThingDef ParentName="AMCTurretMannedBase">
+		<defName>Turret_203mmSKC34_Base</defName>
+		<label>20.3cm SK C/34</label>
+		<description>Manned direct-fire naval gun. Uses 203mm/60 ammo.\nRange: 15–250 | Mag: 55 (2-rd burst, 180 RPM) | Traverse: 15°/s\nCrew: Enclosed (100% bullet, 80% blast, suppression-immune) | Traits: Twin-barrel, Cook-off risk</description>
+		<constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+		<graphicData>
+			<texPath>Things/Building/M203mmSKC34</texPath>
+			<drawSize>(20,20)</drawSize>
+			<shadowData>
+				<volume>(0.27,0.25,0.4)</volume>
+				<offset>(0,0,-0.1)</offset>
+			</shadowData>
+		</graphicData>
+		<uiIconPath>Things/Icons/M203mmSKC34_MenuIcon</uiIconPath>
+		<statBases>
+			<MaxHitPoints>7505</MaxHitPoints>
+			<WorkToBuild>75000</WorkToBuild>
+			<Mass>1</Mass>
+			<Bulk>1</Bulk>
+		</statBases>
+		<costList>
+			<Steel>1500</Steel>
+			<ComponentIndustrial>25</ComponentIndustrial>
+			<Plasteel>150</Plasteel>
+			<ComponentSpacer>6</ComponentSpacer>
+		</costList>
+		<building>
+			<turretGunDef>Turret_203mmSKC34_Weapon</turretGunDef>
+			<turretTopDrawSize>30</turretTopDrawSize>
+			<turretBurstCooldownTime>12</turretBurstCooldownTime>
+		</building>
+		<fillPercent>2.0</fillPercent>
+		<comps>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>800</basePowerConsumption>
+			</li>
+			<li Class="AbsolutelyMoreCannons.CompProperties_EnclosedTurret">
+				<bulletProtection>1.0</bulletProtection>
+				<explosiveProtection>0.8</explosiveProtection>
+				<temperatureProtection>0.5</temperatureProtection>
+				<hidePawnGraphics>true</hidePawnGraphics>
+			</li>
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretBarrel" />
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretPreserveAmmo" />
+			<li Class="AbsolutelyMoreCannons.CompProperties_AccuracyOverride">
+				<swayReduction>0.1</swayReduction>
+				<recoilReduction>0.1</recoilReduction>
+				<spreadReduction>0.1</spreadReduction>
+			</li>
+			<!-- Smoke Effects -->
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretSmoker">
+				<!-- Muzzle Smoke -->
+				<muzzleEnabled>true</muzzleEnabled>
+				<muzzleFleckDef>AMC_MuzzleSmokeHeavy</muzzleFleckDef>
+				<muzzleParticleCount>5</muzzleParticleCount>
+				<muzzleSpawnDuration>8</muzzleSpawnDuration>
+				<muzzleOffset>(0, 0, 13)</muzzleOffset>
+				<muzzleVelocity>30</muzzleVelocity>
+				<muzzleVelDuration>35</muzzleVelDuration>
+				<directionCone>5</directionCone>
+				<muzzleSmokeGrowth>10</muzzleSmokeGrowth> <!-- ticks required -->
+				<muzzleParticleSizeStart>1</muzzleParticleSizeStart>
+				<muzzleParticleSize>5~6.5</muzzleParticleSize>
+				<muzzleSpawnDelay>1</muzzleSpawnDelay>
+				
+				<!-- Heat Smoke -->
+				<heatEnabled>true</heatEnabled>
+				<heatFleckDef>AMC_HeatSmoke</heatFleckDef>
+				<heatThreshold>2</heatThreshold> <!-- to make it release smoke from the tip after each salvo -->
+				<heatDecayRate>0.2</heatDecayRate>
+				<decayIncrease>0.08</decayIncrease>
+				<heatOffset>(0, 0, 13)</heatOffset> <!-- tip position -->
+				<heatEmissionRate>4</heatEmissionRate>
+				<emissionIncrease>0.9</emissionIncrease>
+				<heatParticleSize>2</heatParticleSize>
+				<heatEmissionPoints>1</heatEmissionPoints>
+				<heatEmissionSpacing>0.6</heatEmissionSpacing>
+				
+				<!-- Shockwave Smoke -->
+				<shockwaveEnabled>true</shockwaveEnabled>
+				<shockwaveFleckDef>AMC_ShockwaveSmoke</shockwaveFleckDef>
+				<shockwaveRadius>10</shockwaveRadius> <!-- radius in cells -->
+				<shockwaveDensity>120</shockwaveDensity> <!-- number of particles in the ring -->
+				<shockwaveOffset>(0, 0, 13)</shockwaveOffset> <!-- offset in cells (x, y, z) from turret center -->
+				<shockwaveParticleSize>2</shockwaveParticleSize> <!-- size multiplier (1.0 = default) -->
+				<shockwaveFadeOutSpeed>0.2</shockwaveFadeOutSpeed> <!-- fade out speed multiplier (1.0 = default) -->
+				<shockwaveGradientDensity>false</shockwaveGradientDensity> <!-- gradient density (1.0 = 100% at center, 0.1 = 10% at edge) -->
+				<shockwaveGradientParticleSize>true</shockwaveGradientParticleSize> <!-- gradient particle size (1.0 = 100% at center, 0.1 = 10% at edge) -->
+			</li>
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretAmmoCookOff">
+				<maxExplosiveRadius>11.5</maxExplosiveRadius>
+				<maxDamage>520</maxDamage>
+				<minPenForCookOff>30</minPenForCookOff>
+				<highPenForCookOff>90</highPenForCookOff>
+				<hasBaseAmmoRack>true</hasBaseAmmoRack>
+				<hitPointsPercentThreshold>0.50</hitPointsPercentThreshold>
+			</li>
+		</comps>
+		<placeWorkers>
+			<li>PlaceWorker_TurretTop</li>
+			<li>PlaceWorker_ShowTurretRadius</li>
+		</placeWorkers>
+		<size>(11,11)</size>
+		<terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+		<researchPrerequisites>
+			<li>Research_203mmSKC34</li>
+		</researchPrerequisites>
+		<interactionCellOffset>(0,0,-5)</interactionCellOffset>
+		<modExtensions>
+			<li Class="CombatExtended.NonSnapTurretExtension">
+				<speed>0.25</speed>
+				<preferedAngleRange>30</preferedAngleRange>
+				<angleWeightMultiplier>1.5</angleWeightMultiplier>
+				<minAngleWeight>0.1</minAngleWeight>
+			</li>
+			<li Class="AbsolutelyMoreCannons.TurretBarrelExtension">
+				<barrelHeight>3.8</barrelHeight>
+				<barrelGraphic>
+					<texPath>Things/Building/M203mmSKC34_Barrel</texPath>
+					<graphicClass>Graphic_Single</graphicClass>
+					<drawSize>(3,3)</drawSize>
+				</barrelGraphic>
+				<barrelOffset>(0,0,0.0)</barrelOffset>
+				<barrelDrawSize>30.0</barrelDrawSize>
+				<drawOnTop>false</drawOnTop>
+				<barrelAmount>2</barrelAmount>
+				<barrelSpacing>2.575</barrelSpacing>
+				<sequentialFiring>true</sequentialFiring>
+				<recoilAnimation>
+					<maxDistance>0.5</maxDistance>
+					<recoilDuration>10</recoilDuration>
+					<returnDuration>30</returnDuration>
+					<useRecoilCurve>true</useRecoilCurve>
+					<useReturnCurve>false</useReturnCurve>
+					<affectsRotation>false</affectsRotation>
+				</recoilAnimation>
+				<firingAnimation>
+					<enabled>true</enabled>
+					<projectileSpawnOffset>13</projectileSpawnOffset>
+					<durationTicks>10</durationTicks>
+					<drawFlash>true</drawFlash>
+					<flashColor>(1,0.7,0.3,1)</flashColor>
+					<flashSize>50</flashSize>
+					<flashBrightness>1.2</flashBrightness>
+					<flashOffset>0</flashOffset>
+					<muzzleFlashEffect>AMC_MuzzleFlashLight</muzzleFlashEffect>
+					<flashIntensityCurve>
+						<points>
+							<li>(0, 1)</li>
+							<li>(0.3, 0.9)</li>
+							<li>(0.6, 0.6)</li>
+							<li>(1, 0)</li>
+						</points>
+					</flashIntensityCurve>
+				</firingAnimation>
+			</li>
+			<li Class="AbsolutelyMoreCannons.TurretSuppressionImmunityExtension">
+				<preventOperatorSuppression>true</preventOperatorSuppression>
+			</li>
+			<li Class="AbsolutelyMoreCannons.TurretTrackingExtension">
+				<enableMidBurstTracking>true</enableMidBurstTracking>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+	<ThingDef ParentName="BaseTurretGun">
+		<defName>Turret_203mmSKC34_Weapon</defName>
+		<label>20.3cm SK C/34 Gun</label>
+		<graphicData>
+			<texPath>Things/Building/M203mmSKC34_Top</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<description>Gun part of the 20.3cm SK C/34 turret, using the 203mm/60 ammunition set.</description>
+		<statBases>
+			<SightsEfficiency>4.5</SightsEfficiency>
+			<ShotSpread>0.08</ShotSpread>
+			<SwayFactor>0.16</SwayFactor>
+			<RangedWeapon_Cooldown>12</RangedWeapon_Cooldown>
+			<Mass>1</Mass>
+		</statBases>
+		<soundInteract>AMC_Large_Reload</soundInteract>
+		<verbs>
+			<li Class="CombatExtended.VerbPropertiesCE">
+				<recoilAmount>0.22</recoilAmount>
+				<verbClass>CombatExtended.Verb_ShootCE</verbClass>
+				<hasStandardCommand>true</hasStandardCommand>
+				<defaultProjectile>Bullet_203mmSKC34_HE</defaultProjectile>
+				<warmupTime>1.2</warmupTime>
+				<minRange>15</minRange>
+				<range>250</range>
+				<soundCast>Sound_203mm</soundCast>
+				<soundCastTail>GunTail_Heavy</soundCastTail>
+				<muzzleFlashScale>140</muzzleFlashScale>
+				<targetParams>
+					<canTargetLocations>true</canTargetLocations>
+				</targetParams>
+				<ticksBetweenBurstShots>20</ticksBetweenBurstShots>
+				<burstShotCount>2</burstShotCount>
+				<recoilPattern>Mounted</recoilPattern>
+				<ignorePartialLoSBlocker>true</ignorePartialLoSBlocker>
+			</li>
+		</verbs>
+		<comps>
+			<li Class="CombatExtended.CompProperties_AmmoUser">
+				<magazineSize>55</magazineSize>
+				<reloadTime>5</reloadTime>
+				<reloadOneAtATime>true</reloadOneAtATime>
+				<ammoSet>AmmoSet_203mmSKC34_Shells</ammoSet>
+			</li>
+		</comps>
+		<modExtensions>
+			<li Class="AbsolutelyMoreCannons.TurretClampingExtension">
+				<maxVerticalDeviation>2</maxVerticalDeviation>
+				<maxRotationDeviation>2</maxRotationDeviation>
+			</li>
+			<li Class="AbsolutelyMoreCannons.TurretLightPenaltyExtension">
+				<pitchDarkGlowThreshold>0.20</pitchDarkGlowThreshold>
+				<litPenaltyMultiplier>0.10</litPenaltyMultiplier>
+				<darkPenaltyMultiplier>1</darkPenaltyMultiplier>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+</Defs>

@@ -1,0 +1,140 @@
+/* ==========================================================================
+   AMC-CE Ordnance Index - Ammunition & Shell Matrix Styles
+   Monochrome Technical Sheet · Zero Rounded Corners
+   ========================================================================== */
+
+.ammo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1.15rem;
+}
+
+.ammo-card {
+    background: var(--bg-sheet);
+    border: 1px solid var(--border-rule);
+    display: flex;
+    flex-direction: column;
+}
+
+.ammo-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.55rem 0.75rem;
+    border-bottom: 1px solid var(--border-hair);
+}
+
+.ammo-name {
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.ammo-class-tag {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.04em;
+}
+
+.ap-badges {
+    display: flex;
+    gap: 0.25rem;
+    flex-shrink: 0;
+}
+
+.ammo-kv-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--border-hair);
+}
+
+.ammo-kv-row .kv-cell {
+    border-bottom: none;
+}
+
+.ammo-extra-list {
+    padding: 0.35rem 0.75rem;
+    flex: 1;
+}
+
+.ammo-recipe-bar {
+    margin-top: auto;
+    padding: 0.38rem 0.75rem;
+    background: var(--bg-subtle);
+    border-top: 1px solid var(--border-hair);
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+}
+
+.recipe-yield {
+    font-weight: 700;
+    color: var(--ink-primary);
+}
+
+.recipe-ing {
+    color: var(--ink-secondary);
+}
+
+/* Comparative Matrix Table */
+.ammo-matrix-section {
+    background: var(--bg-sheet);
+    border: 1px solid var(--border-rule);
+    padding: 0.75rem 0.9rem;
+}
+
+.ammo-matrix-wrapper {
+    overflow-x: auto;
+    scrollbar-gutter: stable;
+}
+
+.ammo-matrix-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-align: left;
+}
+
+.ammo-matrix-table th {
+    background: var(--bg-subtle);
+    color: var(--ink-primary);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+    padding: 0.45rem 0.6rem;
+    border-bottom: 2px solid var(--border-ink);
+    white-space: nowrap;
+}
+
+.ammo-matrix-table td {
+    padding: 0.42rem 0.6rem;
+    border-bottom: 1px solid var(--border-hair);
+    color: var(--ink-primary);
+    white-space: nowrap;
+}
+
+.ammo-matrix-table tr:last-child td {
+    border-bottom: none;
+}
+
+.ammo-matrix-table tbody tr:hover td {
+    background: var(--bg-subtle);
+}
+
+@media (max-width: 560px) {
+    .ammo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ammo-kv-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+									
+	<!--=============== FlakPz IV Kugelblitz ===============-->
+
+	<ThingDef ParentName="AMCTurretMannedBase"> <!-- AMCTurretAutoBase -->
+		<defName>Turret_30mmKugelblitz_Base</defName>
+		<label>FlakPz IV Kugelblitz</label>
+    <description>Manned direct-fire autocannon. Uses MK103 ammo.\nRange: 4–70 | Mag: 200 (450 RPM, burst 6/10/16) | Traverse: 108°/s\nCrew: Enclosed (100% bullet, 80% blast, suppression-immune) | Traits: Twin-barrel, Cook-off risk</description>
+		<constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+		<graphicData>
+			<texPath>Things/Building/M30mmKugelblitz</texPath>
+			<drawSize>(7,7)</drawSize>
+			<shadowData>
+				<volume>(0.27,0.25,0.4)</volume>
+				<offset>(0,0,-0.1)</offset>
+			</shadowData>
+		</graphicData>
+		<uiIconPath>Things/Icons/M30mmKugelblitz_MenuIcon</uiIconPath>
+		<statBases>
+			<MaxHitPoints>1165</MaxHitPoints>
+			<WorkToBuild>13500</WorkToBuild>
+			<Mass>1</Mass>
+			<Bulk>1</Bulk>
+		</statBases>
+		<costList>
+			<Steel>400</Steel>
+			<Plasteel>4</Plasteel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+      <ComponentSpacer>1</ComponentSpacer>
+		</costList>
+		<building>
+			<turretGunDef>Turret_30mmKugelblitz_Weapon</turretGunDef>
+      		<turretTopDrawSize>17</turretTopDrawSize>
+			<turretBurstCooldownTime>0.2</turretBurstCooldownTime>
+		</building>
+		<comps>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>100</basePowerConsumption>
+			</li>
+			<li Class="AbsolutelyMoreCannons.CompProperties_EnclosedTurret">
+				<bulletProtection>1.0</bulletProtection>     <!-- 100% immunity to bullets -->
+				<explosiveProtection>0.8</explosiveProtection>  <!-- 80% reduced explosive/bomb damage -->
+				<temperatureProtection>0.5</temperatureProtection> <!-- Safe even inside burning/freezing rooms -->
+				<hidePawnGraphics>true</hidePawnGraphics>
+			</li>
+      		<li Class="AbsolutelyMoreCannons.CompProperties_TurretBarrel" />
+			<!-- Smoke Effects -->
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretSmoker">
+				<!-- Muzzle Smoke -->
+				<muzzleEnabled>true</muzzleEnabled>
+				<muzzleFleckDef>AMC_MuzzleSmoke</muzzleFleckDef>
+				<muzzleParticleCount>1</muzzleParticleCount>
+				<muzzleSpawnDuration>-5</muzzleSpawnDuration> <!-- ticks to spread out particle spawning -->
+				<muzzleOffset>(0, 0, 3)</muzzleOffset> <!-- offset in cells (x, y, z) from turret center -->
+				<muzzleVelocity>15</muzzleVelocity> <!-- cells per second initial velocity -->
+				<muzzleVelDuration>30</muzzleVelDuration> <!-- ticks for directional motion before transitioning to wind -->
+				<directionCone>2</directionCone>
+				<muzzleParticleSize>1~1.5</muzzleParticleSize> <!-- size multiplier (1.0 = default) -->
+				<muzzleSpawnDelay>1</muzzleSpawnDelay> <!-- ticks to delay spawn after firing -->
+				
+				<!-- Heat Smoke -->
+				<heatEnabled>true</heatEnabled>
+				<heatFleckDef>AMC_HeatSmoke</heatFleckDef>
+				<heatThreshold>60</heatThreshold> <!-- shots required to start emitting heat smoke -->
+				<heatDecayRate>0.7</heatDecayRate> <!-- heat loss per second -->
+				<decayIncrease>0.2</decayIncrease>
+
+				<heatOffset>(0, 0, 1.6)</heatOffset> <!-- offset in cells (x, y, z) from turret center -->
+
+				<heatEmissionRate>1</heatEmissionRate> <!-- particles per second while above threshold -->
+				<emissionIncrease>1</emissionIncrease>
+
+				<heatParticleSize>0.6</heatParticleSize> <!-- size multiplier (1.0 = default) -->
+				<heatEmissionPoints>3</heatEmissionPoints> <!-- number of emission points along barrel -->
+				<heatEmissionSpacing>0.4</heatEmissionSpacing> <!-- distance between points in cells -->
+				
+				<!-- Shockwave Smoke -->
+				<shockwaveEnabled>false</shockwaveEnabled>
+			</li>
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretAmmoCookOff">
+				<maxExplosiveRadius>5.0</maxExplosiveRadius>
+				<maxDamage>150</maxDamage>
+				<minPenForCookOff>14</minPenForCookOff>
+				<highPenForCookOff>45</highPenForCookOff>
+			</li>
+		</comps>
+		<placeWorkers>
+			<li>PlaceWorker_TurretTop</li>
+			<li>PlaceWorker_ShowTurretRadius</li>
+		</placeWorkers>
+    	<size>4,4</size>
+		<terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+		<researchPrerequisites>
+			<li>Research_30mmKugelblitz</li>
+		</researchPrerequisites>
+		<interactionCellOffset>(0,0,-2)</interactionCellOffset>
+		<modExtensions>
+			<li Class="CombatExtended.NonSnapTurretExtension">
+				<!-- Turn speed in degrees per tick (e.g. 0.5 = 30°/sec, 1.0 = 60°/sec, 2.0 = 120°/sec) -->
+				<speed>1.8</speed> 
+				<!-- Angle range (in degrees) preferred for target selection -->
+				<preferedAngleRange>30</preferedAngleRange>
+				<!-- Multiplier for angle weighting in target scoring -->
+				<angleWeightMultiplier>1.5</angleWeightMultiplier>
+				<!-- Minimum weight divisor to prevent division by zero -->
+				<minAngleWeight>0.1</minAngleWeight>
+			</li>
+			<li Class="AbsolutelyMoreCannons.TurretSuppressionImmunityExtension">
+				<preventOperatorSuppression>true</preventOperatorSuppression>
+			</li>
+			<li Class="AbsolutelyMoreCannons.TurretTrackingExtension">
+				<enableMidBurstTracking>true</enableMidBurstTracking>
+			</li>
+			<li Class="AbsolutelyMoreCannons.TurretBarrelExtension">
+				<barrelHeight>1.6</barrelHeight>
+				<controlMode>MachineActuated</controlMode>
+				<actuatorStrength>2.0</actuatorStrength>
+				<turretHeadWeight>2.5</turretHeadWeight>
+			<barrelGraphic>
+				<texPath>Things/Building/M30mmKugelblitz_Barrel</texPath>
+				<graphicClass>Graphic_Single</graphicClass>
+				<drawSize>(3,3)</drawSize>
+			</barrelGraphic>
+			<barrelOffset>(0,0,0.0)</barrelOffset>
+			<barrelDrawSize>17.0</barrelDrawSize>
+			<drawOnTop>false</drawOnTop>
+			<barrelAmount>2</barrelAmount>
+			<barrelSpacing>0.45</barrelSpacing>
+			<sequentialFiring>true</sequentialFiring>
+			<selectableBurstCounts>
+				<li>6</li>
+				<li>10</li>
+				<li>16</li>
+			</selectableBurstCounts>
+			<recoilAnimation>
+				<maxDistance>0.4</maxDistance>
+				<recoilDuration>3</recoilDuration>
+				<returnDuration>4</returnDuration>
+				<useRecoilCurve>true</useRecoilCurve>
+				<useReturnCurve>false</useReturnCurve>
+				<affectsRotation>false</affectsRotation>
+			</recoilAnimation>
+			<firingAnimation>
+				<enabled>true</enabled>
+				<projectileSpawnOffset>3</projectileSpawnOffset>
+				<durationTicks>9</durationTicks>  <!-- 2 seconds (120 ticks) for debugging -->
+				<drawFlash>true</drawFlash>
+				<flashColor>(1,0.8,0.45,1)</flashColor>  <!-- Orange/yellow -->
+				<flashSize>12</flashSize>
+				<flashBrightness>1.5</flashBrightness>
+				<flashOffset>-5</flashOffset>  <!-- Offset from barrel tip -->
+				<muzzleFlashEffect>AMC_MuzzleFlashLight</muzzleFlashEffect>  <!-- Optional EffecterDef for muzzle flash -->
+				<flashIntensityCurve>
+					<points>
+					<li>(0, 1)</li>      <!-- Full brightness at start -->
+					<li>(0.3, 0.9)</li>  <!-- Still bright -->
+					<li>(0.6, 0.6)</li>  <!-- Fading -->
+					<li>(1, 0)</li>      <!-- Faded out -->
+					</points>
+				</flashIntensityCurve>
+			</firingAnimation>
+		</li>
+		</modExtensions>
+	</ThingDef>
+	
+	<ThingDef ParentName="BaseTurretGun">
+		<defName>Turret_30mmKugelblitz_Weapon</defName>
+		<label>FlakPz IV Kugelblitz Gun</label>
+		<graphicData>
+			<texPath>Things/Building/M30mmKugelblitz_Top</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<description>Gun part of the FlakPz IV Kugelblitz turret, using the MK103 ammunition set.</description>
+		<statBases>
+			<SightsEfficiency>1.5</SightsEfficiency>
+			<ShotSpread>0.04</ShotSpread>
+			<SwayFactor>0.9</SwayFactor>
+			<RangedWeapon_Cooldown>0.2</RangedWeapon_Cooldown>
+			<Mass>1</Mass>
+		</statBases>
+		<soundInteract>AMC_Small_Interact</soundInteract>
+		<verbs>
+			<li Class="CombatExtended.VerbPropertiesCE">
+				<recoilAmount>1</recoilAmount>
+				<verbClass>CombatExtended.Verb_ShootCE</verbClass>
+				<hasStandardCommand>true</hasStandardCommand>
+				<defaultProjectile>Bullet_30x184mm_HE</defaultProjectile>
+				<warmupTime>0.5</warmupTime>
+        		<minRange>4</minRange>
+				<range>70</range>
+				<soundCast>Sound_Kugelblitz</soundCast>
+				<soundCastTail>GunTail_Heavy</soundCastTail>
+				<muzzleFlashScale>25</muzzleFlashScale>
+				<targetParams>
+					<canTargetLocations>true</canTargetLocations>
+				</targetParams>
+				<ticksBetweenBurstShots>8</ticksBetweenBurstShots>
+				<burstShotCount>10</burstShotCount>
+				<recoilPattern>Mounted</recoilPattern>
+				<ignorePartialLoSBlocker>true</ignorePartialLoSBlocker> <!--
+				<requireLineOfSight>false</requireLineOfSight>
+				<circularError>10</circularError>
+				<indirectFirePenalty>0.125</indirectFirePenalty>
+				<stopBurstWithoutLos>false</stopBurstWithoutLos> -->
+			</li>
+		</verbs>
+		<comps> <!--
+			<li Class="CombatExtended.CompProperties_Charges">
+				<chargeSpeeds>
+					<li>30</li>
+					<li>40</li>
+					<li>50</li>
+					<li>60</li>
+					<li>70</li>
+				</chargeSpeeds>
+			</li> -->
+			<li Class="CombatExtended.CompProperties_AmmoUser">
+				<magazineSize>200</magazineSize>
+				<reloadTime>10</reloadTime>
+				<ammoSet>AmmoSet_30x184mm_Shells</ammoSet>
+			</li>
+      <li Class="CombatExtended.CompProperties_FireModes">
+        <aiUseBurstMode>TRUE</aiUseBurstMode>
+        <aiAimMode>AimedShot</aiAimMode>
+        <aimedBurstShotCount>4</aimedBurstShotCount>
+      </li>
+		</comps>
+		<modExtensions>
+			<li Class="AbsolutelyMoreCannons.TurretFireModesExtension">
+				<allowFullAuto>true</allowFullAuto>
+			</li>
+			<li Class="CombatExtended.GunDrawExtension">
+				<CasingOffset>0.2,1.4</CasingOffset>
+				<CasingAngleOffset>0</CasingAngleOffset>
+				<AdvancedCasingVariables>true</AdvancedCasingVariables>
+				<CasingRotationRandomRange>0</CasingRotationRandomRange>
+			</li>
+		</modExtensions>
+	</ThingDef>
+	
+</Defs>

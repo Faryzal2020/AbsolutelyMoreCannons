@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+									
+	<!--=============== Auto AEC Deacon ===============-->
+
+	<ThingDef ParentName="AMCTurretAutoBase"> <!-- AMCTurretAutoBase -->
+		<defName>Turret_U57mmDeacon_Base</defName>
+		<label>Auto AEC Deacon (Auto)</label>
+    	<description>Unmanned direct-fire cannon. Uses OQF 6-pounder 7 cwt ammo.\nRange: 4–110 | Mag: 60 (4s cooldown) | Traverse: 90°/s\nTraits: FCS slot, Cook-off risk</description>
+		<constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+		<graphicData>
+			<texPath>Things/Building/U57mmDeacon</texPath>
+			<drawSize>(11,11)</drawSize>
+			<shadowData>
+				<volume>(0.27,0.25,0.4)</volume>
+				<offset>(0,0,-0.1)</offset>
+			</shadowData>
+		</graphicData>
+		<uiIconPath>Things/Icons/U57mmDeacon_MenuIcon</uiIconPath>
+		<statBases>
+			<MaxHitPoints>918</MaxHitPoints>
+			<WorkToBuild>11250</WorkToBuild>
+			<Mass>1</Mass>
+			<Bulk>1</Bulk>
+			<AimingAccuracy>0.95</AimingAccuracy>
+			<ShootingAccuracyTurret>2.2</ShootingAccuracyTurret>
+		</statBases>
+		<costList>
+			<Steel>450</Steel>
+      		<ComponentIndustrial>4</ComponentIndustrial>
+			<Plasteel>5</Plasteel>
+      		<ComponentSpacer>2</ComponentSpacer>
+		</costList>
+		<building>
+			<turretGunDef>Turret_U57mmDeacon_Weapon</turretGunDef>
+			<ai_combatDangerous>true</ai_combatDangerous>
+      		<turretTopDrawSize>11</turretTopDrawSize>
+			<turretBurstCooldownTime>4</turretBurstCooldownTime>
+			<spawnedConceptLearnOpportunity>CE_MortarDirectFire</spawnedConceptLearnOpportunity>
+		</building>
+		<comps>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>500</basePowerConsumption>
+			</li>
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretBarrel" />
+			<li Class="AbsolutelyMoreCannons.CompProperties_AccuracyOverride">
+				<swayReduction>0.5</swayReduction>
+				<recoilReduction>0.5</recoilReduction>
+				<spreadReduction>0.5</spreadReduction>
+			</li>
+			<!-- Smoke Effects -->
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretSmoker">
+				<!-- Muzzle Smoke -->
+				<muzzleEnabled>true</muzzleEnabled>
+				<muzzleFleckDef>AMC_MuzzleSmoke</muzzleFleckDef>
+				<muzzleParticleCount>2</muzzleParticleCount>
+				<muzzleSpawnDuration>5</muzzleSpawnDuration> <!-- ticks to spread out particle spawning -->
+				<muzzleOffset>(0, 0, 3)</muzzleOffset> <!-- offset in cells (x, y, z) from turret center -->
+				<muzzleVelocity>15</muzzleVelocity> <!-- cells per second initial velocity -->
+				<muzzleVelDuration>30</muzzleVelDuration> <!-- ticks for directional motion before transitioning to wind -->
+				<muzzleParticleSize>1.5</muzzleParticleSize> <!-- size multiplier (1.0 = default) -->
+				<muzzleSpawnDelay>1</muzzleSpawnDelay> <!-- ticks to delay spawn after firing -->
+				
+				<!-- Heat Smoke -->
+				<heatEnabled>true</heatEnabled>
+				<heatFleckDef>AMC_HeatSmoke</heatFleckDef>
+				<heatThreshold>5</heatThreshold> <!-- shots required to start emitting heat smoke -->
+				<heatDecayRate>0.6</heatDecayRate> <!-- heat loss per second -->
+				<decayIncrease>0.1</decayIncrease>
+
+				<heatOffset>(0, 0, 1.5)</heatOffset> <!-- offset in cells (x, y, z) from turret center -->
+
+				<heatEmissionRate>2</heatEmissionRate> <!-- particles per second while above threshold -->
+				<emissionIncrease>0.5</emissionIncrease>
+
+				<heatParticleSize>0.6</heatParticleSize> <!-- size multiplier (1.0 = default) -->
+				<heatEmissionPoints>3</heatEmissionPoints> <!-- number of emission points along barrel -->
+				<heatEmissionSpacing>0.5</heatEmissionSpacing> <!-- distance between points in cells -->
+				
+				<!-- Shockwave Smoke -->
+				<shockwaveEnabled>true</shockwaveEnabled>
+				<shockwaveFleckDef>AMC_ShockwaveSmoke</shockwaveFleckDef>
+				<shockwaveRadius>5</shockwaveRadius> <!-- radius in cells -->
+				<shockwaveDensity>40</shockwaveDensity> <!-- number of particles in the ring -->
+				<shockwaveOffset>(0, 0, 5)</shockwaveOffset> <!-- offset in cells (x, y, z) from turret center -->
+				<shockwaveParticleSize>1.5</shockwaveParticleSize> <!-- size multiplier (1.0 = default) -->
+				<shockwaveFadeOutSpeed>0.7</shockwaveFadeOutSpeed>
+				<shockwaveGradientParticleSize>true</shockwaveGradientParticleSize>
+			</li>
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretFCS" />
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretAmmoCookOff">
+				<maxExplosiveRadius>6.0</maxExplosiveRadius>
+				<maxDamage>190</maxDamage>
+				<minPenForCookOff>14</minPenForCookOff>
+				<highPenForCookOff>45</highPenForCookOff>
+			</li>
+		</comps>
+		<placeWorkers>
+			<li>PlaceWorker_TurretTop</li>
+			<li>PlaceWorker_ShowTurretRadius</li>
+		</placeWorkers>
+    	<size>3,3</size>
+		<terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+		<researchPrerequisites>
+			<li>Research_U57mmDeacon</li>
+		</researchPrerequisites>
+		<modExtensions>
+		<li Class="CombatExtended.NonSnapTurretExtension">
+			<speed>1.5</speed>
+			<preferedAngleRange>30</preferedAngleRange>
+			<angleWeightMultiplier>1.5</angleWeightMultiplier>
+			<minAngleWeight>0.1</minAngleWeight>
+		</li>
+		<li Class="AbsolutelyMoreCannons.TurretBarrelExtension">
+			<barrelHeight>1.4</barrelHeight>
+			<barrelGraphic>
+				<texPath>Things/Building/U57mmDeacon_Barrel</texPath>
+				<graphicClass>Graphic_Single</graphicClass>
+				<drawSize>(3,3)</drawSize>
+			</barrelGraphic>
+			<barrelOffset>(0,0,0.0)</barrelOffset>
+			<barrelDrawSize>11.0</barrelDrawSize>
+			<drawOnTop>false</drawOnTop>
+			<barrelAmount>1</barrelAmount>
+			<recoilAnimation>
+				<maxDistance>0.4</maxDistance>
+				<recoilDuration>9</recoilDuration>
+				<returnDuration>11</returnDuration>
+				<useRecoilCurve>true</useRecoilCurve>
+				<useReturnCurve>false</useReturnCurve>
+				<affectsRotation>false</affectsRotation>
+			</recoilAnimation>
+			<firingAnimation>
+				<enabled>true</enabled>
+				<durationTicks>10</durationTicks>  <!-- 2 seconds (120 ticks) for debugging -->
+				<drawFlash>true</drawFlash>
+				<flashColor>(1,0.7,0.3,1)</flashColor>  <!-- Orange/yellow -->
+				<flashSize>15</flashSize>
+				<flashBrightness>2</flashBrightness>
+				<flashOffset>-2.8</flashOffset>  <!-- Offset from barrel tip -->
+				<muzzleFlashEffect>AMC_MuzzleFlashLight</muzzleFlashEffect>  <!-- Optional EffecterDef for muzzle flash -->
+				<flashIntensityCurve>
+					<points>
+					<li>(0, 1)</li>      <!-- Full brightness at start -->
+					<li>(0.3, 0.9)</li>  <!-- Still bright -->
+					<li>(0.6, 0.6)</li>  <!-- Fading -->
+					<li>(1, 0)</li>      <!-- Faded out -->
+					</points>
+				</flashIntensityCurve>
+				<projectileSpawnOffset>3.1</projectileSpawnOffset>
+			</firingAnimation>
+			<turretHeadWeight>2.2</turretHeadWeight>
+		</li>
+		<li Class="AbsolutelyMoreCannons.TurretTrackingExtension">
+			<enableMidBurstTracking>true</enableMidBurstTracking>
+		</li>
+		</modExtensions>
+	</ThingDef>
+	
+	<ThingDef ParentName="BaseWeaponTurret">
+		<defName>Turret_U57mmDeacon_Weapon</defName>
+		<label>Auto AEC Deacon Gun</label>
+		<graphicData>
+			<texPath>Things/Building/U57mmDeacon_Top</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<description>Gun part of the Auto AEC Deacon (Auto) turret, using the OQF 6-pounder 7 cwt ammunition set.</description>
+		<statBases>
+			<SightsEfficiency>3.5</SightsEfficiency>
+			<ShotSpread>0.08</ShotSpread>
+			<SwayFactor>0.18</SwayFactor>
+			<RangedWeapon_Cooldown>4</RangedWeapon_Cooldown>
+			<NightVisionEfficiency_Weapon>1</NightVisionEfficiency_Weapon>
+			<Mass>1</Mass>
+		</statBases>
+		<soundInteract>AMC_Large_Interact</soundInteract>
+		<verbs>
+			<li Class="CombatExtended.VerbPropertiesCE">
+				<recoilAmount>0.25</recoilAmount>
+				<verbClass>CombatExtended.Verb_ShootCE</verbClass>
+				<hasStandardCommand>true</hasStandardCommand>
+				<defaultProjectile>Bullet_57mmOQF_AP</defaultProjectile>
+				<warmupTime>3.05</warmupTime>
+				<minRange>4</minRange>
+				<range>110</range>
+				<soundCast>Sound_6Pdr</soundCast>
+				<soundCastTail>GunTail_Heavy</soundCastTail>
+				<muzzleFlashScale>40</muzzleFlashScale>
+				<ticksBetweenBurstShots>0</ticksBetweenBurstShots>
+				<burstShotCount>1</burstShotCount>
+				<recoilPattern>Mounted</recoilPattern>
+		    <ignorePartialLoSBlocker>true</ignorePartialLoSBlocker>
+		    <targetParams>
+		    	<canTargetLocations>true</canTargetLocations>
+		    </targetParams>
+			</li>
+		</verbs>
+		<comps>
+			<li Class="CombatExtended.CompProperties_AmmoUser">
+				<magazineSize>60</magazineSize>
+				<reloadTime>0.5</reloadTime>
+				<reloadOneAtATime>true</reloadOneAtATime>
+				<ammoSet>AmmoSet_57mmOQF_Shells</ammoSet>
+			</li>
+
+		</comps>
+		<modExtensions>
+			<li Class="CombatExtended.GunDrawExtension">
+				<CasingOffset>0,-1</CasingOffset>
+				<CasingAngleOffset>90</CasingAngleOffset>
+			</li>
+			<li Class="AbsolutelyMoreCannons.TurretLightPenaltyExtension">
+				<pitchDarkGlowThreshold>0.20</pitchDarkGlowThreshold>
+				<litPenaltyMultiplier>0.15</litPenaltyMultiplier>
+				<darkPenaltyMultiplier>1</darkPenaltyMultiplier>
+			</li>
+			<li Class="AbsolutelyMoreCannons.TurretClampingExtension">
+				<maxVerticalDeviation>0.5</maxVerticalDeviation>
+				<maxRotationDeviation>1</maxRotationDeviation>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+</Defs>

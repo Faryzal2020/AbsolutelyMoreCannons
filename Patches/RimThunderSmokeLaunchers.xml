@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!--
+    RimThunder's smoke grenade launchers all inherit from RimThunder Core's RT_BaseLauncher (defName
+    RT_GrenadeLauncher). Give them 2 reloads aboard AMC's raid vehicles instead of the magazine-size ratio (which would
+    load ~17 reloads for a 3-round launcher). Loads in both modes; does nothing when RimThunder Core is not active.
+    RimWorld's PatchOperationFindMod matches by mod name ("RimThunder - Core"), with the packageId ("RimThunder.Core")
+    listed beside it as in Patches/SaveOurShip2.xml.
+  -->
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>RimThunder - Core</li>
+      <li>RimThunder.Core</li>
+    </mods>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/Vehicles.VehicleTurretDef[@Name="RT_BaseLauncher"]</xpath>
+      <value>
+        <li Class="AbsolutelyMoreCannons.VehicleGunLoadout">
+          <reloads>2</reloads>
+        </li>
+      </value>
+    </match>
+  </Operation>
+</Patch>

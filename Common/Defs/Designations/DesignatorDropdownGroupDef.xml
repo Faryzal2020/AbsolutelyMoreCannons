@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Defs>
+	<DesignatorDropdownGroupDef>
+		<defName>Group_AMC_autocannon</defName>
+		<label>autocannons</label>
+	</DesignatorDropdownGroupDef>
+
+	<DesignatorDropdownGroupDef>
+		<defName>Group_AMC_cannon</defName>
+		<label>cannons</label>
+	</DesignatorDropdownGroupDef>
+
+	<DesignatorDropdownGroupDef>
+		<defName>Group_AMC_artillery</defName>
+		<label>artilleries</label>
+	</DesignatorDropdownGroupDef>
+	
+	<DesignatorDropdownGroupDef>
+		<defName>Group_AMC_naval</defName>
+		<label>naval guns</label>
+	</DesignatorDropdownGroupDef>
+	
+	<DesignatorDropdownGroupDef>
+		<defName>Group_AMC_autoloaders</defName>
+		<label>autoloaders</label>
+	</DesignatorDropdownGroupDef>
+</Defs>
