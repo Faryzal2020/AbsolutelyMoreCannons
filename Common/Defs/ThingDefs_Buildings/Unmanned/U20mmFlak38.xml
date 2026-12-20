@@ -10,7 +10,7 @@
 		<constructionSkillPrerequisite>6</constructionSkillPrerequisite>
 		<graphicData>
 			<texPath>Things/Building/U20mmFlak38</texPath>
-			<drawSize>(9,9)</drawSize>
+			<drawSize>(6,6)</drawSize>
 			<shadowData>
 				<volume>(0.27,0.25,0.4)</volume>
 				<offset>(0,0,-0.1)</offset>
@@ -77,6 +77,7 @@
 				<basePowerConsumption>200</basePowerConsumption>
 			</li>
 			<li Class="AbsolutelyMoreCannons.CompProperties_TurretFCS" />
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretPreserveAmmo" />
 			<li Class="AbsolutelyMoreCannons.CompProperties_TurretAmmoCookOff">
 				<maxExplosiveRadius>4.5</maxExplosiveRadius>
 				<maxDamage>130</maxDamage>

@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <!--
+    The vehicles enemy raids bring (VehicleRaidDef, docs/xml_reference_guide.md). They do nothing without Vehicle
+    Framework, and nothing for a vehicle or a faction whose mod is not active: such a name is passed over without
+    an error. The vehicles named here are those of RimThunder - Roaring Tiger (M113, M48H, M1A2) and RimThunder -
+    Time Forward (T-14, T-15).
+
+    Every number below is a first guess, to be tuned by playing:
+    - raidChance: the chance that a raid of these factions brings vehicles at all.
+    - vehicleShare: the share of the raid's points that goes to vehicles, by the raid's points (0 below the first
+      point: small raids come on foot). The mod option multiplies it.
+    - crewCostFactor: a crew member costs this share of what that fighter costs on foot.
+    - per vehicle: cost (the vehicle alone, in raid points), weight against the list's other vehicles, minRaidPoints
+      (it never comes with a smaller raid), maxPerRaid, and the behaviours it may get, each with a weight.
+
+    In dev mode the debug action "AMC Vehicles > List raid entries" writes every entry to the log, with whether it
+    can be used in the running game and what it costs with its crew.
+  -->
+  <AbsolutelyMoreCannons.VehicleRaidDef>
+    <defName>AMC_VehicleRaid_Pirate</defName>
+    <label>pirate raid vehicles</label>
+    <factions>
+      <li>Pirate</li>
+    </factions>
+    <raidChance>0.35</raidChance>
+    <crewCostFactor>0.5</crewCostFactor>
+    <vehicleShare>
+      <points>
+        <li>(800, 0)</li>
+        <li>(1500, 0.2)</li>
+        <li>(5000, 0.35)</li>
+      </points>
+    </vehicleShare>
+    <vehicles>
+      <li>
+        <vehicle>RT_M113_APC</vehicle>
+        <cost>350</cost>
+        <weight>3</weight>
+        <minRaidPoints>1000</minRaidPoints>
+        <maxPerRaid>3</maxPerRaid>
+        <behaviors>
+          <li><behavior>AMC_VehicleBehavior_CloseAssault</behavior><weight>2</weight></li>
+          <li><behavior>AMC_VehicleBehavior_StandOff</behavior><weight>1</weight></li>
+        </behaviors>
+      </li>
+      <li>
+        <vehicle>RT_M48H_MediumTank</vehicle>
+        <cost>800</cost>
+        <weight>2</weight>
+        <minRaidPoints>2500</minRaidPoints>
+        <maxPerRaid>2</maxPerRaid>
+        <behaviors>
+          <li><behavior>AMC_VehicleBehavior_CloseAssault</behavior><weight>1</weight></li>
+          <li><behavior>AMC_VehicleBehavior_StandOff</behavior><weight>1</weight></li>
+        </behaviors>
+      </li>
+    </vehicles>
+  </AbsolutelyMoreCannons.VehicleRaidDef>
+
+  <AbsolutelyMoreCannons.VehicleRaidDef>
+    <defName>AMC_VehicleRaid_Outlander</defName>
+    <label>outlander raid vehicles</label>
+    <factions>
+      <li>OutlanderCivil</li>
+      <li>OutlanderRough</li>
+    </factions>
+    <raidChance>0.4</raidChance>
+    <crewCostFactor>0.5</crewCostFactor>
+    <vehicleShare>
+      <points>
+        <li>(1000, 0)</li>
+        <li>(2000, 0.25)</li>
+        <li>(6000, 0.4)</li>
+      </points>
+    </vehicleShare>
+    <vehicles>
+      <li>
+        <vehicle>RT_M113_APC</vehicle>
+        <cost>350</cost>
+        <weight>2</weight>
+        <minRaidPoints>1200</minRaidPoints>
+        <maxPerRaid>2</maxPerRaid>
+        <behaviors>
+          <li><behavior>AMC_VehicleBehavior_CloseAssault</behavior><weight>2</weight></li>
+          <li><behavior>AMC_VehicleBehavior_StandOff</behavior><weight>1</weight></li>
+        </behaviors>
+      </li>
+      <li>
+        <vehicle>RT_M48H_MediumTank</vehicle>
+        <cost>800</cost>
+        <weight>2</weight>
+        <minRaidPoints>2500</minRaidPoints>
+        <maxPerRaid>2</maxPerRaid>
+        <behaviors>
+          <li><behavior>AMC_VehicleBehavior_CloseAssault</behavior><weight>1</weight></li>
+          <li><behavior>AMC_VehicleBehavior_StandOff</behavior><weight>1</weight></li>
+        </behaviors>
+      </li>
+      <li>
+        <vehicle>RT_M1A2_MainBattleTank</vehicle>
+        <cost>1400</cost>
+        <weight>1</weight>
+        <minRaidPoints>4000</minRaidPoints>
+        <maxPerRaid>2</maxPerRaid>
+        <behaviors>
+          <li><behavior>AMC_VehicleBehavior_CloseAssault</behavior><weight>1</weight></li>
+          <li><behavior>AMC_VehicleBehavior_StandOff</behavior><weight>2</weight></li>
+        </behaviors>
+      </li>
+    </vehicles>
+  </AbsolutelyMoreCannons.VehicleRaidDef>
+
+  <AbsolutelyMoreCannons.VehicleRaidDef>
+    <defName>AMC_VehicleRaid_Empire</defName>
+    <label>imperial raid vehicles</label>
+    <factions>
+      <li>Empire</li>
+    </factions>
+    <raidChance>0.5</raidChance>
+    <crewCostFactor>0.5</crewCostFactor>
+    <vehicleShare>
+      <points>
+        <li>(1500, 0)</li>
+        <li>(3000, 0.3)</li>
+        <li>(8000, 0.45)</li>
+      </points>
+    </vehicleShare>
+    <vehicles>
+      <li>
+        <vehicle>RT_T15_Vehicle</vehicle>
+        <cost>1200</cost>
+        <weight>2</weight>
+        <minRaidPoints>3000</minRaidPoints>
+        <maxPerRaid>2</maxPerRaid>
+        <behaviors>
+          <li><behavior>AMC_VehicleBehavior_CloseAssault</behavior><weight>2</weight></li>
+          <li><behavior>AMC_VehicleBehavior_StandOff</behavior><weight>1</weight></li>
+        </behaviors>
+      </li>
+      <li>
+        <vehicle>RT_M1A2_MainBattleTank</vehicle>
+        <cost>1400</cost>
+        <weight>1</weight>
+        <minRaidPoints>4000</minRaidPoints>
+        <maxPerRaid>2</maxPerRaid>
+        <behaviors>
+          <li><behavior>AMC_VehicleBehavior_CloseAssault</behavior><weight>1</weight></li>
+          <li><behavior>AMC_VehicleBehavior_StandOff</behavior><weight>2</weight></li>
+        </behaviors>
+      </li>
+      <li>
+        <vehicle>RT_T14_MainBattleTank</vehicle>
+        <cost>1700</cost>
+        <weight>1</weight>
+        <minRaidPoints>5000</minRaidPoints>
+        <maxPerRaid>2</maxPerRaid>
+        <behaviors>
+          <li><behavior>AMC_VehicleBehavior_CloseAssault</behavior><weight>1</weight></li>
+          <li><behavior>AMC_VehicleBehavior_StandOff</behavior><weight>2</weight></li>
+        </behaviors>
+      </li>
+    </vehicles>
+  </AbsolutelyMoreCannons.VehicleRaidDef>
+</Defs>

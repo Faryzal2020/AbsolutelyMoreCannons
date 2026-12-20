@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Standalone mode only (this folder loads when Combat Extended is not active). Traders stock AMC's ammunition by the
-  trade tags its defs carry: CE_MediumAmmo (every AMC ammo but one, and the eight stand-in cartridges) and CE_HeavyAmmo
-  (the 406mm nuclear shell). The trader kinds, item counts, numbers of different defs and prices are the ones Combat
-  Extended gives the same tags, so a game without it stocks AMC ammo as a game with it does. A stock generator only
-  offers what a trader may sell: the setup pass (Source/AbsolutelyMoreCannons/Standalone/Setup/AmmoSetup.cs) raises the
-  ammo's tradeability from its CE_AutoEnableTrade tag.
+  Standalone mode only (this folder loads when Combat Extended is not active). Traders stock the eight CE stand-in
+  rotary-cannon cartridges (20x102mm NATO and 30x173mm NATO) via CE_MediumAmmo, matching Combat Extended's own
+  TraderKinds.xml values for that tag. AMC's own 59 ammo defs use AMC_Ammo_* trade tags and are stocked in both modes
+  by Patches/AMC_TraderStock.xml.
+  The setup pass (Source/AbsolutelyMoreCannons/Standalone/Setup/AmmoSetup.cs) raises tradeability from CE_AutoEnableTrade.
   Vanilla classes only; every xpath names base-game trader kinds by defName.
 -->
 <Patch>
@@ -21,19 +20,8 @@
 					<max>120</max>
 				</countRange>
 				<thingDefCountRange>
-					<min>5</min>
-					<max>8</max>
-				</thingDefCountRange>
-			</li>
-			<li Class="StockGenerator_Tag">
-				<tradeTag>CE_HeavyAmmo</tradeTag>
-				<countRange>
-					<min>10</min>
-					<max>50</max>
-				</countRange>
-				<thingDefCountRange>
-					<min>4</min>
-					<max>6</max>
+					<min>3</min>
+					<max>5</max>
 				</thingDefCountRange>
 			</li>
 		</value>
@@ -50,19 +38,8 @@
 					<max>40</max>
 				</countRange>
 				<thingDefCountRange>
-					<min>2</min>
-					<max>6</max>
-				</thingDefCountRange>
-			</li>
-			<li Class="StockGenerator_Tag">
-				<tradeTag>CE_HeavyAmmo</tradeTag>
-				<countRange>
-					<min>5</min>
-					<max>10</max>
-				</countRange>
-				<thingDefCountRange>
-					<min>2</min>
-					<max>4</max>
+					<min>1</min>
+					<max>3</max>
 				</thingDefCountRange>
 			</li>
 		</value>
@@ -84,18 +61,6 @@
 					<max>6</max>
 				</thingDefCountRange>
 			</li>
-			<li Class="StockGenerator_Tag">
-				<tradeTag>CE_HeavyAmmo</tradeTag>
-				<countRange>
-					<min>10</min>
-					<max>15</max>
-				</countRange>
-				<price>Cheap</price>
-				<thingDefCountRange>
-					<min>4</min>
-					<max>6</max>
-				</thingDefCountRange>
-			</li>
 		</value>
 	</Operation>
 
@@ -112,17 +77,6 @@
 				<thingDefCountRange>
 					<min>4</min>
 					<max>7</max>
-				</thingDefCountRange>
-			</li>
-			<li Class="StockGenerator_Tag">
-				<tradeTag>CE_HeavyAmmo</tradeTag>
-				<countRange>
-					<min>15</min>
-					<max>50</max>
-				</countRange>
-				<thingDefCountRange>
-					<min>2</min>
-					<max>4</max>
 				</thingDefCountRange>
 			</li>
 		</value>
@@ -142,18 +96,6 @@
 				<thingDefCountRange>
 					<min>5</min>
 					<max>10</max>
-				</thingDefCountRange>
-			</li>
-			<li Class="StockGenerator_Tag">
-				<tradeTag>CE_HeavyAmmo</tradeTag>
-				<countRange>
-					<min>100</min>
-					<max>250</max>
-				</countRange>
-				<price>Cheap</price>
-				<thingDefCountRange>
-					<min>4</min>
-					<max>8</max>
 				</thingDefCountRange>
 			</li>
 		</value>

@@ -110,7 +110,7 @@
 			<li>PlaceWorker_TurretTop</li>
 			<li>PlaceWorker_ShowTurretRadius</li>
 		</placeWorkers>
-    <size>3,3</size>
+    <size>(5,5)</size>
 		<terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
 		<researchPrerequisites>
 			<li>Research_122mmGvozdika</li>
@@ -318,7 +318,7 @@
 				<highPenForCookOff>50</highPenForCookOff>
 			</li>
 		</comps>
-    	<size>3,3</size>
+    	<size>(5,5)</size>
 		<terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
 		<researchPrerequisites>
 			<li>Research_122mmGvozdika</li>

@@ -23,7 +23,7 @@
 		</graphicData>
 		<uiIconPath>Things/Icons/M127mmTypeC_MenuIcon</uiIconPath>
 		<statBases>
-			<MaxHitPoints>1840</MaxHitPoints>
+			<MaxHitPoints>2840</MaxHitPoints>
 			<WorkToBuild>41500</WorkToBuild>
 			<Mass>1</Mass>
 			<Bulk>1</Bulk>
@@ -44,13 +44,10 @@
 		<designatorDropdown>Group_AMC_127mmTypeC</designatorDropdown>
 		<comps>
 			<li Class="AbsolutelyMoreCannons.CompProperties_EnclosedTurret">
-				<explosiveProtection>1</explosiveProtection> 
-				<flameProtection>0.5</flameProtection> 
-				<meleeProtection>0.5</meleeProtection>  
-				<generalProtection>0.5</generalProtection>  
-				<temperatureProtection>0</temperatureProtection> 
+				<bulletProtection>1.0</bulletProtection>
+				<explosiveProtection>0.8</explosiveProtection>
+				<temperatureProtection>0.5</temperatureProtection>
 				<hidePawnGraphics>true</hidePawnGraphics>
-				<shieldArmor>30</shieldArmor>          <!-- mm RHA: stops 5.56 FMJ (CE 6) and 7.62 FMJ (7), not AP -->
 			</li>
 			<li Class="CompProperties_Power">
 				<compClass>CompPowerTrader</compClass>
@@ -259,7 +256,7 @@
 		</graphicData>
 		<uiIconPath>Things/Icons/M127mmTypeC_MenuIcon</uiIconPath>
 		<statBases>
-			<MaxHitPoints>1840</MaxHitPoints>
+			<MaxHitPoints>2840</MaxHitPoints>
 			<WorkToBuild>41500</WorkToBuild>
 			<Mass>1</Mass>
 			<Bulk>1</Bulk>
@@ -282,13 +279,14 @@
 		<designatorDropdown>Group_AMC_127mmTypeC</designatorDropdown>
 		<comps>
 			<li Class="AbsolutelyMoreCannons.CompProperties_EnclosedTurret">
-				<explosiveProtection>1</explosiveProtection> 
-				<flameProtection>0.5</flameProtection> 
-				<meleeProtection>0.5</meleeProtection>  
-				<generalProtection>0.5</generalProtection>  
-				<temperatureProtection>0</temperatureProtection> 
+				<explosiveProtection>0.8</explosiveProtection> 
+ 
+  
+  
+				<temperatureProtection>0.5</temperatureProtection> 
 				<hidePawnGraphics>true</hidePawnGraphics>
-				<shieldArmor>30</shieldArmor>          <!-- mm RHA: stops 5.56 FMJ (CE 6) and 7.62 FMJ (7), not AP -->
+          <!-- mm RHA: stops 5.56 FMJ (CE 6) and 7.62 FMJ (7), not AP -->
+				<bulletProtection>1</bulletProtection>
 			</li>
 			<li Class="CompProperties_Power">
 				<compClass>CompPowerTrader</compClass>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
   <name>Absolutely More Cannons 2</name>
   <author>Faryzal2020</author>
@@ -20,6 +20,7 @@
     </li>
   </modDependencies>
   <incompatibleWith>
+    <li>Faryzal2020.AMC2_copy</li>
     <li>Faryzal2020.AMC</li>
     <li>Faryzal2020.AMCCE</li>
   </incompatibleWith>
@@ -32,6 +33,7 @@
     <li>IssacZhuang.MuzzleFlash</li>
   </loadAfter>
   <forceLoadAfter>
+    <li>IssacZhuang.MuzzleFlash</li>
     <li>CETeam.CombatExtended</li>
   </forceLoadAfter>
 </ModMetaData>

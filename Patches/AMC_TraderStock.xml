@@ -1,0 +1,540 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Loaded in both Combat Extended and Standalone modes.
+  Controls how every vanilla (and Royalty Empire) trader stocks AMC's own ammunition by turret category and shell
+  rarity, instead of letting Combat Extended's generic CE_MediumAmmo / CE_HeavyAmmo stock generators flood traders
+  with giant siege or nuclear shells.
+
+  AMC tradeTags (59 ammo defs):
+    AMC_Ammo_Autocannon   (15) - 20mm-40mm autocannon cartridges (common, high volume)
+    AMC_Ammo_CannonLight   (8) - 57mm-90mm direct-fire cannon shells
+    AMC_Ammo_CannonHeavy   (7) - 100mm-128mm heavy AT / tank cannon shells
+    AMC_Ammo_Howitzer      (8) - 75mm-155mm field howitzer & artillery shells
+    AMC_Ammo_NavalMedium  (10) - 76mm-127mm standard naval gun shells
+    AMC_Ammo_NavalHeavy    (5) - 150mm-203mm heavy cruiser naval shells
+    AMC_Ammo_Guided        (2) - 76mm precision-guided & guided firefoam shells
+    AMC_Ammo_Siege         (1) - 600mm Karl-Gerat HE siege shell
+    AMC_Ammo_SiegeSpecial  (2) - 600mm Karl-Gerat Napalm & Bomblet shells (rare, ~5 max)
+    AMC_Ammo_Nuclear       (1) - 406mm 2A3 nuclear shell (black market only, rare, 1-2 max)
+
+  Negative lower bounds on thingDefCountRange (e.g. -2~1) are vanilla RimWorld's probabilistic stock idiom:
+  values <= 0 produce 0 defs, so -3~1 is a 20% chance of 1 def, -2~1 is 25%, -1~1 is 33%, 0~1 is 50%.
+-->
+<Patch>
+
+	<!-- ==================== Outlander Settlement (Base_Outlander_Standard) ==================== -->
+	<!-- Local military depot: common defensive ammo and field artillery, rare heavy naval or siege HE; no guided, napalm/bomblet, or nuclear. -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/TraderKindDef[defName="Base_Outlander_Standard"]/stockGenerators</xpath>
+		<value>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_Autocannon</tradeTag>
+				<thingDefCountRange>2~4</thingDefCountRange>
+				<countRange>40~100</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_CannonLight</tradeTag>
+				<thingDefCountRange>1~3</thingDefCountRange>
+				<countRange>10~25</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_CannonHeavy</tradeTag>
+				<thingDefCountRange>1~2</thingDefCountRange>
+				<countRange>5~15</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_Howitzer</tradeTag>
+				<thingDefCountRange>1~2</thingDefCountRange>
+				<countRange>6~18</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_NavalMedium</tradeTag>
+				<thingDefCountRange>0~2</thingDefCountRange>
+				<countRange>5~15</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_NavalHeavy</tradeTag>
+				<thingDefCountRange>-1~1</thingDefCountRange>
+				<countRange>2~6</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_Siege</tradeTag>
+				<thingDefCountRange>-2~1</thingDefCountRange>
+				<countRange>1~3</countRange>
+			</li>
+		</value>
+	</Operation>
+
+	<!-- ==================== Bulk Goods Caravan (Caravan_Outlander_BulkGoods) ==================== -->
+	<!-- Civilian supply caravan: only light/common defensive ammo in modest pack-animal quantities. -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/TraderKindDef[defName="Caravan_Outlander_BulkGoods"]/stockGenerators</xpath>
+		<value>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_Autocannon</tradeTag>
+				<thingDefCountRange>1~2</thingDefCountRange>
+				<countRange>20~50</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_CannonLight</tradeTag>
+				<thingDefCountRange>0~1</thingDefCountRange>
+				<countRange>5~15</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_Howitzer</tradeTag>
+				<thingDefCountRange>-1~1</thingDefCountRange>
+				<countRange>4~10</countRange>
+			</li>
+		</value>
+	</Operation>
+
+	<!-- ==================== Combat Supplier Caravan (Caravan_Outlander_CombatSupplier) ==================== -->
+	<!-- Dedicated arms dealer on foot: broad conventional military ammo at cheap prices; very rare special siege ordnance, never nuclear. -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/TraderKindDef[defName="Caravan_Outlander_CombatSupplier"]/stockGenerators</xpath>
+		<value>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_Autocannon</tradeTag>
+				<thingDefCountRange>3~5</thingDefCountRange>
+				<countRange>40~100</countRange>
+				<price>Cheap</price>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_CannonLight</tradeTag>
+				<thingDefCountRange>2~4</thingDefCountRange>
+				<countRange>12~30</countRange>
+				<price>Cheap</price>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_CannonHeavy</tradeTag>
+				<thingDefCountRange>1~3</thingDefCountRange>
+				<countRange>6~16</countRange>
+				<price>Cheap</price>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_Howitzer</tradeTag>
+				<thingDefCountRange>1~3</thingDefCountRange>
+				<countRange>8~20</countRange>
+				<price>Cheap</price>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_NavalMedium</tradeTag>
+				<thingDefCountRange>1~2</thingDefCountRange>
+				<countRange>6~16</countRange>
+				<price>Cheap</price>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_NavalHeavy</tradeTag>
+				<thingDefCountRange>0~1</thingDefCountRange>
+				<countRange>3~8</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_Guided</tradeTag>
+				<thingDefCountRange>-1~1</thingDefCountRange>
+				<countRange>2~6</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_Siege</tradeTag>
+				<thingDefCountRange>-1~1</thingDefCountRange>
+				<countRange>1~4</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_SiegeSpecial</tradeTag>
+				<thingDefCountRange>-2~1</thingDefCountRange>
+				<countRange>1~4</countRange>
+				<price>Expensive</price>
+			</li>
+		</value>
+	</Operation>
+
+	<!-- ==================== Exotic Goods Caravan (Caravan_Outlander_Exotic) ==================== -->
+	<!-- Specializes in rare/high-tech ordnance (guided, heavy shells) rather than bulk standard ammo; never nuclear. -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/TraderKindDef[defName="Caravan_Outlander_Exotic"]/stockGenerators</xpath>
+		<value>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_Autocannon</tradeTag>
+				<thingDefCountRange>0~1</thingDefCountRange>
+				<countRange>20~40</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_CannonHeavy</tradeTag>
+				<thingDefCountRange>0~1</thingDefCountRange>
+				<countRange>4~10</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_NavalHeavy</tradeTag>
+				<thingDefCountRange>-1~1</thingDefCountRange>
+				<countRange>2~5</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_Guided</tradeTag>
+				<thingDefCountRange>1~2</thingDefCountRange>
+				<countRange>3~8</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_Siege</tradeTag>
+				<thingDefCountRange>-1~1</thingDefCountRange>
+				<countRange>1~3</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_SiegeSpecial</tradeTag>
+				<thingDefCountRange>-2~1</thingDefCountRange>
+				<countRange>1~3</countRange>
+				<price>Expensive</price>
+			</li>
+		</value>
+	</Operation>
+
+	<!-- ==================== Black Market / Pirate Caravan (Caravan_Outlander_PirateMerchant) ==================== -->
+	<!-- Smugglers & illicit arms dealers: mixed looted ammo, rare napalm/bomblets (2-5), and a very rare chance of 1 nuclear shell. -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/TraderKindDef[defName="Caravan_Outlander_PirateMerchant"]/stockGenerators</xpath>
+		<value>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_Autocannon</tradeTag>
+				<thingDefCountRange>1~3</thingDefCountRange>
+				<countRange>25~60</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_CannonLight</tradeTag>
+				<thingDefCountRange>1~2</thingDefCountRange>
+				<countRange>8~20</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_CannonHeavy</tradeTag>
+				<thingDefCountRange>0~2</thingDefCountRange>
+				<countRange>4~12</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_Howitzer</tradeTag>
+				<thingDefCountRange>1~2</thingDefCountRange>
+				<countRange>5~12</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_NavalMedium</tradeTag>
+				<thingDefCountRange>0~1</thingDefCountRange>
+				<countRange>4~10</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_NavalHeavy</tradeTag>
+				<thingDefCountRange>-1~1</thingDefCountRange>
+				<countRange>2~5</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_Siege</tradeTag>
+				<thingDefCountRange>-1~1</thingDefCountRange>
+				<countRange>1~3</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_SiegeSpecial</tradeTag>
+				<thingDefCountRange>0~1</thingDefCountRange>
+				<countRange>2~5</countRange>
+				<price>Expensive</price>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_Nuclear</tradeTag>
+				<thingDefCountRange>-3~1</thingDefCountRange>
+				<countRange>1~1</countRange>
+				<price>Exorbitant</price>
+			</li>
+		</value>
+	</Operation>
+
+	<!-- ==================== Orbital Bulk Goods (Orbital_BulkGoods) ==================== -->
+	<!-- High-capacity cargo freighter: bulk conventional ammo only; no heavy naval, guided, siege, or nuclear. -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/TraderKindDef[defName="Orbital_BulkGoods"]/stockGenerators</xpath>
+		<value>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_Autocannon</tradeTag>
+				<thingDefCountRange>2~4</thingDefCountRange>
+				<countRange>50~120</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_CannonLight</tradeTag>
+				<thingDefCountRange>1~2</thingDefCountRange>
+				<countRange>12~30</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_CannonHeavy</tradeTag>
+				<thingDefCountRange>0~1</thingDefCountRange>
+				<countRange>5~15</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_Howitzer</tradeTag>
+				<thingDefCountRange>0~2</thingDefCountRange>
+				<countRange>6~18</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_NavalMedium</tradeTag>
+				<thingDefCountRange>0~1</thingDefCountRange>
+				<countRange>6~16</countRange>
+			</li>
+		</value>
+	</Operation>
+
+	<!-- ==================== Orbital Combat Supplier (Orbital_CombatSupplier) ==================== -->
+	<!-- Primary military supply ship: large conventional stocks (cheap), heavy naval, guided, siege HE, and rare napalm/bomblets (2-5); never nuclear. -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/TraderKindDef[defName="Orbital_CombatSupplier"]/stockGenerators</xpath>
+		<value>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_Autocannon</tradeTag>
+				<thingDefCountRange>4~7</thingDefCountRange>
+				<countRange>100~300</countRange>
+				<price>Cheap</price>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_CannonLight</tradeTag>
+				<thingDefCountRange>3~5</thingDefCountRange>
+				<countRange>25~60</countRange>
+				<price>Cheap</price>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_CannonHeavy</tradeTag>
+				<thingDefCountRange>2~4</thingDefCountRange>
+				<countRange>12~35</countRange>
+				<price>Cheap</price>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_Howitzer</tradeTag>
+				<thingDefCountRange>2~4</thingDefCountRange>
+				<countRange>15~40</countRange>
+				<price>Cheap</price>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_NavalMedium</tradeTag>
+				<thingDefCountRange>2~4</thingDefCountRange>
+				<countRange>15~40</countRange>
+				<price>Cheap</price>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_NavalHeavy</tradeTag>
+				<thingDefCountRange>1~2</thingDefCountRange>
+				<countRange>6~18</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_Guided</tradeTag>
+				<thingDefCountRange>1~2</thingDefCountRange>
+				<countRange>4~12</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_Siege</tradeTag>
+				<thingDefCountRange>0~1</thingDefCountRange>
+				<countRange>2~8</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_SiegeSpecial</tradeTag>
+				<thingDefCountRange>-1~1</thingDefCountRange>
+				<countRange>2~5</countRange>
+				<price>Expensive</price>
+			</li>
+		</value>
+	</Operation>
+
+	<!-- ==================== Orbital Exotic Goods (Orbital_Exotic) ==================== -->
+	<!-- Orbital specialty trader: strong source for guided shells, heavy naval, and rare siege ordnance; never nuclear. -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/TraderKindDef[defName="Orbital_Exotic"]/stockGenerators</xpath>
+		<value>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_Autocannon</tradeTag>
+				<thingDefCountRange>1~2</thingDefCountRange>
+				<countRange>40~80</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_CannonHeavy</tradeTag>
+				<thingDefCountRange>1~2</thingDefCountRange>
+				<countRange>8~20</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_NavalHeavy</tradeTag>
+				<thingDefCountRange>0~2</thingDefCountRange>
+				<countRange>4~12</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_Guided</tradeTag>
+				<thingDefCountRange>1~2</thingDefCountRange>
+				<countRange>5~14</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_Siege</tradeTag>
+				<thingDefCountRange>0~1</thingDefCountRange>
+				<countRange>2~6</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_SiegeSpecial</tradeTag>
+				<thingDefCountRange>-1~1</thingDefCountRange>
+				<countRange>2~5</countRange>
+				<price>Expensive</price>
+			</li>
+		</value>
+	</Operation>
+
+	<!-- ==================== Black Market / Orbital Pirate Merchant (Orbital_PirateMerchant) ==================== -->
+	<!-- Orbital black-market arms syndicate: stocks napalm/bomblets (2-5) and has a rare chance of 1-2 nuclear shells at exorbitant prices. -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/TraderKindDef[defName="Orbital_PirateMerchant"]/stockGenerators</xpath>
+		<value>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_Autocannon</tradeTag>
+				<thingDefCountRange>2~4</thingDefCountRange>
+				<countRange>60~140</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_CannonLight</tradeTag>
+				<thingDefCountRange>1~3</thingDefCountRange>
+				<countRange>15~35</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_CannonHeavy</tradeTag>
+				<thingDefCountRange>1~2</thingDefCountRange>
+				<countRange>8~20</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_Howitzer</tradeTag>
+				<thingDefCountRange>1~3</thingDefCountRange>
+				<countRange>8~22</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_NavalMedium</tradeTag>
+				<thingDefCountRange>1~2</thingDefCountRange>
+				<countRange>8~20</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_NavalHeavy</tradeTag>
+				<thingDefCountRange>0~2</thingDefCountRange>
+				<countRange>4~10</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_Guided</tradeTag>
+				<thingDefCountRange>-1~1</thingDefCountRange>
+				<countRange>2~6</countRange>
+				<price>Expensive</price>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_Siege</tradeTag>
+				<thingDefCountRange>0~1</thingDefCountRange>
+				<countRange>2~6</countRange>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_SiegeSpecial</tradeTag>
+				<thingDefCountRange>0~2</thingDefCountRange>
+				<countRange>2~5</countRange>
+				<price>Expensive</price>
+			</li>
+			<li Class="StockGenerator_Tag">
+				<tradeTag>AMC_Ammo_Nuclear</tradeTag>
+				<thingDefCountRange>-2~1</thingDefCountRange>
+				<countRange>1~2</countRange>
+				<price>Exorbitant</price>
+			</li>
+		</value>
+	</Operation>
+
+	<!-- ==================== Royalty DLC: Imperial Traders (optional) ==================== -->
+	<!-- High-tech military faction: modern autocannons, heavy cannons, naval guns, and precision-guided shells; no illicit napalm/nuclear. -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/TraderKindDef[defName="Base_Empire_Standard"]/stockGenerators</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/TraderKindDef[defName="Base_Empire_Standard"]/stockGenerators</xpath>
+			<value>
+				<li Class="StockGenerator_Tag">
+					<tradeTag>AMC_Ammo_Autocannon</tradeTag>
+					<thingDefCountRange>2~4</thingDefCountRange>
+					<countRange>50~120</countRange>
+				</li>
+				<li Class="StockGenerator_Tag">
+					<tradeTag>AMC_Ammo_CannonHeavy</tradeTag>
+					<thingDefCountRange>1~2</thingDefCountRange>
+					<countRange>8~20</countRange>
+				</li>
+				<li Class="StockGenerator_Tag">
+					<tradeTag>AMC_Ammo_NavalMedium</tradeTag>
+					<thingDefCountRange>1~2</thingDefCountRange>
+					<countRange>8~20</countRange>
+				</li>
+				<li Class="StockGenerator_Tag">
+					<tradeTag>AMC_Ammo_NavalHeavy</tradeTag>
+					<thingDefCountRange>0~1</thingDefCountRange>
+					<countRange>3~10</countRange>
+				</li>
+				<li Class="StockGenerator_Tag">
+					<tradeTag>AMC_Ammo_Guided</tradeTag>
+					<thingDefCountRange>1~2</thingDefCountRange>
+					<countRange>4~12</countRange>
+				</li>
+			</value>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/TraderKindDef[defName="Empire_Caravan_TraderGeneral"]/stockGenerators</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/TraderKindDef[defName="Empire_Caravan_TraderGeneral"]/stockGenerators</xpath>
+			<value>
+				<li Class="StockGenerator_Tag">
+					<tradeTag>AMC_Ammo_Autocannon</tradeTag>
+					<thingDefCountRange>1~2</thingDefCountRange>
+					<countRange>30~60</countRange>
+				</li>
+				<li Class="StockGenerator_Tag">
+					<tradeTag>AMC_Ammo_CannonHeavy</tradeTag>
+					<thingDefCountRange>0~1</thingDefCountRange>
+					<countRange>4~12</countRange>
+				</li>
+				<li Class="StockGenerator_Tag">
+					<tradeTag>AMC_Ammo_NavalMedium</tradeTag>
+					<thingDefCountRange>0~1</thingDefCountRange>
+					<countRange>4~12</countRange>
+				</li>
+				<li Class="StockGenerator_Tag">
+					<tradeTag>AMC_Ammo_Guided</tradeTag>
+					<thingDefCountRange>0~2</thingDefCountRange>
+					<countRange>3~8</countRange>
+				</li>
+			</value>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/TraderKindDef[defName="Orbital_Empire"]/stockGenerators</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/TraderKindDef[defName="Orbital_Empire"]/stockGenerators</xpath>
+			<value>
+				<li Class="StockGenerator_Tag">
+					<tradeTag>AMC_Ammo_Autocannon</tradeTag>
+					<thingDefCountRange>2~5</thingDefCountRange>
+					<countRange>80~200</countRange>
+				</li>
+				<li Class="StockGenerator_Tag">
+					<tradeTag>AMC_Ammo_CannonHeavy</tradeTag>
+					<thingDefCountRange>1~3</thingDefCountRange>
+					<countRange>10~25</countRange>
+				</li>
+				<li Class="StockGenerator_Tag">
+					<tradeTag>AMC_Ammo_NavalMedium</tradeTag>
+					<thingDefCountRange>1~3</thingDefCountRange>
+					<countRange>10~25</countRange>
+				</li>
+				<li Class="StockGenerator_Tag">
+					<tradeTag>AMC_Ammo_NavalHeavy</tradeTag>
+					<thingDefCountRange>1~2</thingDefCountRange>
+					<countRange>5~14</countRange>
+				</li>
+				<li Class="StockGenerator_Tag">
+					<tradeTag>AMC_Ammo_Guided</tradeTag>
+					<thingDefCountRange>1~2</thingDefCountRange>
+					<countRange>6~16</countRange>
+				</li>
+				<li Class="StockGenerator_Tag">
+					<tradeTag>AMC_Ammo_Siege</tradeTag>
+					<thingDefCountRange>-1~1</thingDefCountRange>
+					<countRange>1~4</countRange>
+				</li>
+			</value>
+		</match>
+	</Operation>
+
+</Patch>

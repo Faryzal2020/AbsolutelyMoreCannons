@@ -23,16 +23,16 @@
 		</graphicData>
 		<uiIconPath>Things/Icons/M76mmOtomelaraC_MenuIcon</uiIconPath>
 		<statBases>
-			<MaxHitPoints>2400</MaxHitPoints>
+			<MaxHitPoints>1900</MaxHitPoints>
 			<WorkToBuild>22500</WorkToBuild>
 			<Mass>30</Mass>
 			<Bulk>200</Bulk>
 		</statBases>
 		<costList>
-			<Steel>1000</Steel>
-			<ComponentIndustrial>45</ComponentIndustrial>
-			<Plasteel>100</Plasteel>
-			<ComponentSpacer>10</ComponentSpacer>
+			<Steel>800</Steel>
+			<ComponentIndustrial>20</ComponentIndustrial>
+			<Plasteel>50</Plasteel>
+			<ComponentSpacer>8</ComponentSpacer>
 		</costList>
 		<building>
 			<turretGunDef>Turret_76mmOtomelaraC_Weapon</turretGunDef>
@@ -121,7 +121,7 @@
 		<modExtensions>
 			<li Class="CombatExtended.NonSnapTurretExtension">
 				<!-- Turn speed in degrees per tick (e.g. 0.5 = 30°/sec, 1.0 = 60°/sec, 2.0 = 120°/sec) -->
-				<speed>0.4</speed> 
+				<speed>1</speed> 
 				<!-- Angle range (in degrees) preferred for target selection -->
 				<preferedAngleRange>30</preferedAngleRange>
 				<!-- Multiplier for angle weighting in target scoring -->
@@ -131,6 +131,9 @@
 			</li>
 			<li Class="AbsolutelyMoreCannons.TurretBarrelExtension">
 				<barrelHeight>2.0</barrelHeight>
+				<controlMode>MachineActuated</controlMode>
+				<actuatorStrength>2.8</actuatorStrength>
+				<turretHeadWeight>8.0</turretHeadWeight>
 				<barrelGraphic>
 					<texPath>Things/Building/M76mmOtomelaraC_Barrel</texPath>
 					<graphicClass>Graphic_Single</graphicClass>
@@ -266,17 +269,17 @@
 		</graphicData>
 		<uiIconPath>Things/Icons/M76mmOtomelaraC_MenuIcon</uiIconPath>
 		<statBases>
-			<MaxHitPoints>2400</MaxHitPoints>
+			<MaxHitPoints>1900</MaxHitPoints>
 			<WorkToBuild>22500</WorkToBuild>
 			<Mass>30</Mass>
 			<Bulk>200</Bulk>
 			<Beauty>-10</Beauty>
 		</statBases>
 		<costList>
-			<Steel>1000</Steel>
-			<ComponentIndustrial>45</ComponentIndustrial>
-			<Plasteel>100</Plasteel>
-			<ComponentSpacer>10</ComponentSpacer>
+				<Steel>800</Steel>
+				<ComponentIndustrial>20</ComponentIndustrial>
+				<Plasteel>50</Plasteel>
+				<ComponentSpacer>8</ComponentSpacer>
 		</costList>
 		<building>
 			<turretGunDef>Turret_76mmOtomelaraC_indirect_Weapon</turretGunDef>
@@ -417,6 +420,9 @@
 						</points>
 					</flashIntensityCurve>
 				</firingAnimation>
+				<turretHeadWeight>8</turretHeadWeight>
+				<actuatorStrength>2.8</actuatorStrength>
+				<controlMode>MachineActuated</controlMode>
 			</li>
 			<li Class="AbsolutelyMoreCannons.TurretSuppressionImmunityExtension">
 				<preventOperatorSuppression>true</preventOperatorSuppression>

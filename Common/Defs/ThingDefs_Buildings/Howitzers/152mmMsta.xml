@@ -31,9 +31,9 @@
 		</statBases>
 		<costList>
 			<Steel>900</Steel>
-      <ComponentIndustrial>15</ComponentIndustrial>
+      		<ComponentIndustrial>15</ComponentIndustrial>
 			<Plasteel>5</Plasteel>
-      <ComponentSpacer>1</ComponentSpacer>
+      		<ComponentSpacer>1</ComponentSpacer>
 		</costList>
 		<building>
 			<turretGunDef>Turret_152mmMsta_Weapon</turretGunDef>

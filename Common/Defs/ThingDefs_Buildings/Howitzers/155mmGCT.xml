@@ -385,9 +385,6 @@
 			<li Class="AbsolutelyMoreCannons.TurretSuppressionImmunityExtension">
 				<preventOperatorSuppression>true</preventOperatorSuppression>
 			</li>
-			<li Class="AbsolutelyMoreCannons.TurretTrackingExtension">
-				<enableMidBurstTracking>true</enableMidBurstTracking>
-			</li>
     		<li Class="CombatExtended.NonSnapTurretExtension">
     			<speed>0.4</speed>
     			<preferedAngleRange>15</preferedAngleRange>

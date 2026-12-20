@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16",
+  "generatedAt": "2026-12-20",
   "categoryOrder": [
     "Autocannons",
     "Cannons",
@@ -192,6 +192,9 @@
           "cooldown": 0.4,
           "magazineSize": 32,
           "reloadTime": 2.0,
+          "reloadOneAtATime": false,
+          "ammoSetDefName": "AmmoSet_20x138mm_Shells",
+          "ammoSetLabel": "Flak 38 ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -211,6 +214,7 @@
         },
         "indirect": null
       },
+      "ammoSetLabel": "Flak 38 ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_20x138mm_AP",
@@ -248,6 +252,12 @@
             "explosionRadius": 0.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.0,
+            "secondaryDamage": [
+              {
+                "def": "Flame_Secondary",
+                "amount": 26.0
+              }
+            ],
             "secondaryExplosive": null,
             "fragments": null,
             "airburst": null,
@@ -444,6 +454,9 @@
           "cooldown": 1.5,
           "magazineSize": 1250,
           "reloadTime": 10.0,
+          "reloadOneAtATime": false,
+          "ammoSetDefName": "AmmoSet_20x139mm_Shells",
+          "ammoSetLabel": "Mk 20 Rh-202 ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -463,6 +476,7 @@
         },
         "indirect": null
       },
+      "ammoSetLabel": "Mk 20 Rh-202 ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_20x139mm_HE",
@@ -504,16 +518,27 @@
             "explosionRadius": 0.5,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.01,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": {
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 1
+                  "count": 1,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 1
+                  "count": 1,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": ""
@@ -552,7 +577,7 @@
           },
           "projectile": {
             "defName": "Bullet_20x139mm_APDS",
-            "thingClass": "",
+            "thingClass": "CombatExtended.BulletCE",
             "speed": 192.0,
             "damageDef": "Bullet",
             "damageAmountBase": 42.0,
@@ -561,6 +586,7 @@
             "explosionRadius": 0.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.0,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": null,
             "airburst": null,
@@ -761,6 +787,9 @@
           "cooldown": 0.1,
           "magazineSize": 600,
           "reloadTime": 10.0,
+          "reloadOneAtATime": false,
+          "ammoSetDefName": "AmmoSet_25x137mm_Shells",
+          "ammoSetLabel": "Oerlikon KBA ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -780,6 +809,7 @@
         },
         "indirect": null
       },
+      "ammoSetLabel": "Oerlikon KBA ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_25x137mm_HE",
@@ -821,16 +851,27 @@
             "explosionRadius": 0.5,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.01,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": {
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 1
+                  "count": 1,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 1
+                  "count": 1,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": ""
@@ -869,7 +910,7 @@
           },
           "projectile": {
             "defName": "Bullet_25x137mm_APDS",
-            "thingClass": "",
+            "thingClass": "CombatExtended.BulletCE",
             "speed": 223.0,
             "damageDef": "Bullet",
             "damageAmountBase": 56.0,
@@ -878,6 +919,7 @@
             "explosionRadius": 0.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.0,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": null,
             "airburst": null,
@@ -1073,6 +1115,9 @@
           "cooldown": 1.0,
           "magazineSize": 500,
           "reloadTime": 10.0,
+          "reloadOneAtATime": false,
+          "ammoSetDefName": "AmmoSet_30x165mm_Shells",
+          "ammoSetLabel": "2A42 Shipunov ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -1092,6 +1137,7 @@
         },
         "indirect": null
       },
+      "ammoSetLabel": "2A42 Shipunov ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_30x165mm_HE",
@@ -1133,16 +1179,27 @@
             "explosionRadius": 0.5,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.01,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": {
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 1
+                  "count": 1,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 1
+                  "count": 1,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": ""
@@ -1181,7 +1238,7 @@
           },
           "projectile": {
             "defName": "Bullet_30x165mm_APDS",
-            "thingClass": "",
+            "thingClass": "CombatExtended.BulletCE",
             "speed": 194.0,
             "damageDef": "Bullet",
             "damageAmountBase": 69.0,
@@ -1190,6 +1247,7 @@
             "explosionRadius": 0.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.0,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": null,
             "airburst": null,
@@ -1384,6 +1442,9 @@
           "cooldown": 1.5,
           "magazineSize": 100,
           "reloadTime": 8.0,
+          "reloadOneAtATime": false,
+          "ammoSetDefName": "AmmoSet_30x170mm_Shells",
+          "ammoSetLabel": "L21A1 RARDEN ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -1403,6 +1464,7 @@
         },
         "indirect": null
       },
+      "ammoSetLabel": "L21A1 RARDEN ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_30x170mm_HE",
@@ -1444,16 +1506,27 @@
             "explosionRadius": 0.5,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.01,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": {
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 1
+                  "count": 1,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 1
+                  "count": 1,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": ""
@@ -1492,7 +1565,7 @@
           },
           "projectile": {
             "defName": "Bullet_30x170mm_APDS",
-            "thingClass": "",
+            "thingClass": "CombatExtended.BulletCE",
             "speed": 201.0,
             "damageDef": "Bullet",
             "damageAmountBase": 71.0,
@@ -1501,6 +1574,7 @@
             "explosionRadius": 0.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.0,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": null,
             "airburst": null,
@@ -1701,6 +1775,9 @@
           "cooldown": 0.2,
           "magazineSize": 200,
           "reloadTime": 10.0,
+          "reloadOneAtATime": false,
+          "ammoSetDefName": "AmmoSet_30x184mm_Shells",
+          "ammoSetLabel": "MK103 ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -1720,6 +1797,7 @@
         },
         "indirect": null
       },
+      "ammoSetLabel": "MK103 ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_30x184mm_HE",
@@ -1761,16 +1839,27 @@
             "explosionRadius": 0.5,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.01,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": {
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 1
+                  "count": 1,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 1
+                  "count": 1,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": ""
@@ -1805,7 +1894,7 @@
           },
           "projectile": {
             "defName": "Bullet_30x184mm_AP",
-            "thingClass": "",
+            "thingClass": "CombatExtended.BulletCE",
             "speed": 170.0,
             "damageDef": "Bullet",
             "damageAmountBase": 74.0,
@@ -1814,6 +1903,7 @@
             "explosionRadius": 0.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.0,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": null,
             "airburst": null,
@@ -2007,6 +2097,9 @@
           "cooldown": 0.3,
           "magazineSize": 300,
           "reloadTime": 10.0,
+          "reloadOneAtATime": false,
+          "ammoSetDefName": "AmmoSet_37x249mm_Shells",
+          "ammoSetLabel": "3.7cm Flak M42 ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -2026,6 +2119,7 @@
         },
         "indirect": null
       },
+      "ammoSetLabel": "3.7cm Flak M42 ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_37x249mm_HE",
@@ -2067,16 +2161,27 @@
             "explosionRadius": 0.5,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.01,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": {
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 2
+                  "count": 2,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 1
+                  "count": 1,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": ""
@@ -2111,7 +2216,7 @@
           },
           "projectile": {
             "defName": "Bullet_37x249mm_AP",
-            "thingClass": "",
+            "thingClass": "CombatExtended.BulletCE",
             "speed": 157.0,
             "damageDef": "Bullet",
             "damageAmountBase": 90.0,
@@ -2120,6 +2225,7 @@
             "explosionRadius": 0.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.0,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": null,
             "airburst": null,
@@ -2313,6 +2419,9 @@
           "cooldown": 0.8,
           "magazineSize": 80,
           "reloadTime": 10.0,
+          "reloadOneAtATime": false,
+          "ammoSetDefName": "AmmoSet_40x365mm_Shells",
+          "ammoSetLabel": "40mm Bofors L/70 ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -2332,6 +2441,7 @@
         },
         "indirect": null
       },
+      "ammoSetLabel": "40mm Bofors L/70 ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_40x365mm_HE",
@@ -2373,16 +2483,27 @@
             "explosionRadius": 1.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.2,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": {
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 2
+                  "count": 2,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 1
+                  "count": 1,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": ""
@@ -2417,7 +2538,7 @@
           },
           "projectile": {
             "defName": "Bullet_40x365mm_AP",
-            "thingClass": "",
+            "thingClass": "CombatExtended.BulletCE",
             "speed": 182.0,
             "damageDef": "Bullet",
             "damageAmountBase": 123.0,
@@ -2426,6 +2547,7 @@
             "explosionRadius": 0.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.0,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": null,
             "airburst": null,
@@ -2626,6 +2748,9 @@
           "cooldown": 0.5,
           "magazineSize": 580,
           "reloadTime": 10.0,
+          "reloadOneAtATime": false,
+          "ammoSetDefName": "AmmoSet_40x365mm_Shells",
+          "ammoSetLabel": "40mm Bofors L/70 ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -2645,6 +2770,7 @@
         },
         "indirect": null
       },
+      "ammoSetLabel": "40mm Bofors L/70 ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_40x365mm_HE",
@@ -2686,16 +2812,27 @@
             "explosionRadius": 1.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.2,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": {
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 2
+                  "count": 2,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 1
+                  "count": 1,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": ""
@@ -2730,7 +2867,7 @@
           },
           "projectile": {
             "defName": "Bullet_40x365mm_AP",
-            "thingClass": "",
+            "thingClass": "CombatExtended.BulletCE",
             "speed": 182.0,
             "damageDef": "Bullet",
             "damageAmountBase": 123.0,
@@ -2739,6 +2876,7 @@
             "explosionRadius": 0.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.0,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": null,
             "airburst": null,
@@ -2931,6 +3069,9 @@
           "cooldown": 4.0,
           "magazineSize": 24,
           "reloadTime": 0.5,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_57mmOQF_Shells",
+          "ammoSetLabel": "OQF 6-pounder 7 cwt ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -2950,6 +3091,7 @@
         },
         "indirect": null
       },
+      "ammoSetLabel": "OQF 6-pounder 7 cwt ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_57mmOQF_AP",
@@ -2974,7 +3116,7 @@
           },
           "projectile": {
             "defName": "Bullet_57mmOQF_AP",
-            "thingClass": "",
+            "thingClass": "CombatExtended.BulletCE",
             "speed": 163.0,
             "damageDef": "Bullet",
             "damageAmountBase": 183.0,
@@ -2983,6 +3125,7 @@
             "explosionRadius": 0.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.0,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": null,
             "airburst": null,
@@ -3019,7 +3162,7 @@
           },
           "projectile": {
             "defName": "Bullet_57mmOQF_APDS",
-            "thingClass": "",
+            "thingClass": "CombatExtended.BulletCE",
             "speed": 207.0,
             "damageDef": "Bullet",
             "damageAmountBase": 157.0,
@@ -3028,6 +3171,7 @@
             "explosionRadius": 0.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.0,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": null,
             "airburst": null,
@@ -3209,6 +3353,9 @@
           "cooldown": 0.5,
           "magazineSize": 1,
           "reloadTime": 4.0,
+          "reloadOneAtATime": false,
+          "ammoSetDefName": "AmmoSet_75mmPAK40_Shells",
+          "ammoSetLabel": "7.5cm L46 ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -3228,6 +3375,7 @@
         },
         "indirect": null
       },
+      "ammoSetLabel": "7.5cm L46 ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_75mmPAK40_APHE",
@@ -3256,7 +3404,7 @@
           },
           "projectile": {
             "defName": "Bullet_75mmPAK40_APHE",
-            "thingClass": "",
+            "thingClass": "CombatExtended.BulletCE",
             "speed": 150.0,
             "damageDef": "Bullet",
             "damageAmountBase": 399.0,
@@ -3265,6 +3413,7 @@
             "explosionRadius": 0.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.2,
+            "secondaryDamage": [],
             "secondaryExplosive": {
               "damage": 599.0,
               "damageDef": "Bomb",
@@ -3318,16 +3467,27 @@
             "explosionRadius": 2.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.2,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": {
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 11
+                  "count": 11,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 1
+                  "count": 1,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": "-90~-10"
@@ -3511,6 +3671,9 @@
           "cooldown": 0.5,
           "magazineSize": 1,
           "reloadTime": 5.0,
+          "reloadOneAtATime": false,
+          "ammoSetDefName": "AmmoSet_88mmFLAK41_Shells",
+          "ammoSetLabel": "8.8cm L72 ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -3530,6 +3693,7 @@
         },
         "indirect": null
       },
+      "ammoSetLabel": "8.8cm L72 ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_88mmFLAK41_APHE",
@@ -3558,7 +3722,7 @@
           },
           "projectile": {
             "defName": "Bullet_88mmFLAK41_APHE",
-            "thingClass": "",
+            "thingClass": "CombatExtended.BulletCE",
             "speed": 178.0,
             "damageDef": "Bullet",
             "damageAmountBase": 570.0,
@@ -3567,6 +3731,7 @@
             "explosionRadius": 0.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.2,
+            "secondaryDamage": [],
             "secondaryExplosive": {
               "damage": 855.0,
               "damageDef": "Bomb",
@@ -3620,16 +3785,27 @@
             "explosionRadius": 2.5,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.2,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": {
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 19
+                  "count": 19,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 1
+                  "count": 1,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": "-90~-10"
@@ -3825,6 +4001,9 @@
           "cooldown": 8.0,
           "magazineSize": 70,
           "reloadTime": 1.5,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_90mmM26_Shells",
+          "ammoSetLabel": "90mm Gun M3 ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -3844,6 +4023,7 @@
         },
         "indirect": null
       },
+      "ammoSetLabel": "90mm Gun M3 ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_90mmM26_APHE",
@@ -3872,7 +4052,7 @@
           },
           "projectile": {
             "defName": "Bullet_90mmM26_APHE",
-            "thingClass": "",
+            "thingClass": "CombatExtended.BulletCE",
             "speed": 153.0,
             "damageDef": "Bullet",
             "damageAmountBase": 510.0,
@@ -3881,6 +4061,7 @@
             "explosionRadius": 0.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.2,
+            "secondaryDamage": [],
             "secondaryExplosive": {
               "damage": 766.0,
               "damageDef": "Bomb",
@@ -3934,16 +4115,27 @@
             "explosionRadius": 2.5,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.2,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": {
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 21
+                  "count": 21,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 1
+                  "count": 1,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": "-90~-10"
@@ -4132,6 +4324,9 @@
           "cooldown": 0.5,
           "magazineSize": 1,
           "reloadTime": 5.0,
+          "reloadOneAtATime": false,
+          "ammoSetDefName": "AmmoSet_100mmBS3_Shells",
+          "ammoSetLabel": "100mm BS-3 ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -4151,6 +4346,7 @@
         },
         "indirect": null
       },
+      "ammoSetLabel": "100mm BS-3 ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_100mmBS3_APHE",
@@ -4179,7 +4375,7 @@
           },
           "projectile": {
             "defName": "Bullet_100mmBS3_APHE",
-            "thingClass": "",
+            "thingClass": "CombatExtended.BulletCE",
             "speed": 163.0,
             "damageDef": "Bullet",
             "damageAmountBase": 637.0,
@@ -4188,6 +4384,7 @@
             "explosionRadius": 0.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.2,
+            "secondaryDamage": [],
             "secondaryExplosive": {
               "damage": 956.0,
               "damageDef": "Bomb",
@@ -4241,16 +4438,27 @@
             "explosionRadius": 3.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.2,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": {
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 30
+                  "count": 30,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 2
+                  "count": 2,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": "-90~-10"
@@ -4446,6 +4654,9 @@
           "cooldown": 7.1,
           "magazineSize": 34,
           "reloadTime": 1.5,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_100mmBS3_Shells",
+          "ammoSetLabel": "100mm BS-3 ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -4465,6 +4676,7 @@
         },
         "indirect": null
       },
+      "ammoSetLabel": "100mm BS-3 ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_100mmBS3_APHE",
@@ -4493,7 +4705,7 @@
           },
           "projectile": {
             "defName": "Bullet_100mmBS3_APHE",
-            "thingClass": "",
+            "thingClass": "CombatExtended.BulletCE",
             "speed": 163.0,
             "damageDef": "Bullet",
             "damageAmountBase": 637.0,
@@ -4502,6 +4714,7 @@
             "explosionRadius": 0.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.2,
+            "secondaryDamage": [],
             "secondaryExplosive": {
               "damage": 956.0,
               "damageDef": "Bomb",
@@ -4555,16 +4768,27 @@
             "explosionRadius": 3.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.2,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": {
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 30
+                  "count": 30,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 2
+                  "count": 2,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": "-90~-10"
@@ -4761,6 +4985,9 @@
           "cooldown": 6.5,
           "magazineSize": 55,
           "reloadTime": 1.5,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_105mmL7A3_Shells",
+          "ammoSetLabel": "L7A3 ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -4780,6 +5007,7 @@
         },
         "indirect": null
       },
+      "ammoSetLabel": "L7A3 ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_105mmL7A3_APFSDS",
@@ -4804,7 +5032,7 @@
           },
           "projectile": {
             "defName": "Bullet_105mmL7A3_APFSDS",
-            "thingClass": "",
+            "thingClass": "CombatExtended.BulletCE",
             "speed": 236.0,
             "damageDef": "Bullet",
             "damageAmountBase": 182.0,
@@ -4813,6 +5041,7 @@
             "explosionRadius": 0.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.0,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": null,
             "airburst": null,
@@ -4862,6 +5091,7 @@
             "explosionRadius": 1.5,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.3,
+            "secondaryDamage": [],
             "secondaryExplosive": {
               "damage": 855.0,
               "damageDef": "Bomb",
@@ -4871,11 +5101,21 @@
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 10
+                  "count": 10,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 1
+                  "count": 1,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": "-90~-10"
@@ -5070,6 +5310,9 @@
           "cooldown": 5.0,
           "magazineSize": 12,
           "reloadTime": 2.0,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_106mmM40_Shells",
+          "ammoSetLabel": "M40 Recoilless Rifle ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -5089,6 +5332,7 @@
         },
         "indirect": null
       },
+      "ammoSetLabel": "M40 Recoilless Rifle ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_106mmM40_HEAT",
@@ -5130,6 +5374,7 @@
             "explosionRadius": 1.5,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.3,
+            "secondaryDamage": [],
             "secondaryExplosive": {
               "damage": 209.0,
               "damageDef": "Bomb",
@@ -5139,11 +5384,21 @@
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 7
+                  "count": 7,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 1
+                  "count": 1,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": "-90~-10"
@@ -5328,6 +5583,9 @@
           "cooldown": 0.5,
           "magazineSize": 1,
           "reloadTime": 7.0,
+          "reloadOneAtATime": false,
+          "ammoSetDefName": "AmmoSet_128mmPAK44_Shells",
+          "ammoSetLabel": "12.8cm L55 ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -5347,6 +5605,7 @@
         },
         "indirect": null
       },
+      "ammoSetLabel": "12.8cm L55 ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_128mmPAK44_APHE",
@@ -5375,7 +5634,7 @@
           },
           "projectile": {
             "defName": "Bullet_128mmPAK44_APHE",
-            "thingClass": "",
+            "thingClass": "CombatExtended.BulletCE",
             "speed": 169.0,
             "damageDef": "Bullet",
             "damageAmountBase": 858.0,
@@ -5384,6 +5643,7 @@
             "explosionRadius": 0.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.2,
+            "secondaryDamage": [],
             "secondaryExplosive": {
               "damage": 1287.0,
               "damageDef": "Bomb",
@@ -5437,16 +5697,27 @@
             "explosionRadius": 3.5,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.2,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": {
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 40
+                  "count": 40,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 3
+                  "count": 3,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": "-90~-10"
@@ -5649,6 +5920,9 @@
           "cooldown": 0.0,
           "magazineSize": 1,
           "reloadTime": 1.0,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_75mmLEIG18_Shells",
+          "ammoSetLabel": "7.5cm L11.2 ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -5674,6 +5948,9 @@
           "cooldown": 0.0,
           "magazineSize": 1,
           "reloadTime": 1.0,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_75mmLEIG18_indirect_Shells",
+          "ammoSetLabel": "7.5cm L11.2 ammunitions",
           "chargeSpeeds": [
             30.0,
             60.0,
@@ -5697,6 +5974,7 @@
           "turretCooldown": 0.0
         }
       },
+      "ammoSetLabel": "7.5cm L11.2 ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_75mmLEIG18_HE",
@@ -5738,16 +6016,27 @@
             "explosionRadius": 2.5,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.4,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": {
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 8
+                  "count": 8,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 4
+                  "count": 4,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": "-90~-10"
@@ -5778,8 +6067,8 @@
       "layers": {
         "direct": {
           "footprintSize": [
-            3.0,
-            3.0
+            5.0,
+            5.0
           ],
           "baseTex": "Things/Building/M122mmGvozdika",
           "baseDrawSize": [
@@ -5808,8 +6097,8 @@
         },
         "indirect": {
           "footprintSize": [
-            3.0,
-            3.0
+            5.0,
+            5.0
           ],
           "baseTex": "Things/Building/M122mmGvozdika",
           "baseDrawSize": [
@@ -5862,8 +6151,8 @@
         "beauty": -10.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
-          3,
-          3
+          5,
+          5
         ],
         "basePowerConsumption": 200.0,
         "constructionSkillPrerequisite": 3,
@@ -5973,6 +6262,9 @@
           "cooldown": 12.0,
           "magazineSize": 40,
           "reloadTime": 2.0,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_122mm2A12_Shells",
+          "ammoSetLabel": "122 mm 2A12  ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -5998,6 +6290,9 @@
           "cooldown": 12.0,
           "magazineSize": 40,
           "reloadTime": 2.0,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_122mm2A12_indirect_Shells",
+          "ammoSetLabel": "122 mm 2A12  ammunitions",
           "chargeSpeeds": [
             50.0,
             75.0,
@@ -6022,6 +6317,7 @@
           "turretCooldown": 12.0
         }
       },
+      "ammoSetLabel": "122 mm 2A12  ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_122mm2A12_HE",
@@ -6063,16 +6359,27 @@
             "explosionRadius": 3.5,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.3,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": {
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 40
+                  "count": 40,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 3
+                  "count": 3,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": "-90~-10"
@@ -6128,17 +6435,28 @@
             "explosionRadius": 0.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.3,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": null,
             "airburst": {
               "subFragments": [
                 {
                   "type": "Airburst_Fragment",
-                  "count": 45
+                  "count": 45,
+                  "label": "airburst fragments",
+                  "damageAmountBase": 40.0,
+                  "damageDef": "Airburst_Fragment_DamageDef",
+                  "armorPenetrationSharp": 10.5,
+                  "armorPenetrationBlunt": 40.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 30
+                  "count": 30,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": "-25~25",
@@ -6155,6 +6473,56 @@
               "range": 40.0,
               "tilesPerTick": 0.15,
               "damage": 0.28
+            }
+          }
+        },
+        {
+          "defName": "Ammo_122mm2A12_Firefoam",
+          "label": "122mm OF-462 (Firefoam)",
+          "description": "Ammunitions for 122 mm 2A12  weapon type",
+          "ammoClass": "FoamFuel",
+          "marketValue": 160.0,
+          "mass": 28.0,
+          "bulk": 35.25,
+          "imageUrl": "images/extracted/Ammo_122mm2A12_Firefoam.png",
+          "recipe": {
+            "workAmount": 38000.0,
+            "ingredients": [
+              {
+                "item": "Steel",
+                "count": 302.0
+              },
+              {
+                "item": "ComponentIndustrial",
+                "count": 2.0
+              }
+            ],
+            "products": {
+              "Ammo_122mm2A12_Firefoam": 5
+            }
+          },
+          "projectile": {
+            "defName": "Bullet_122mm2A12_Firefoam",
+            "thingClass": "CombatExtended.ProjectileCE_Explosive",
+            "speed": 134.0,
+            "damageDef": "Extinguish",
+            "damageAmountBase": 0.0,
+            "armorPenetrationSharp": 0.0,
+            "armorPenetrationBlunt": 0.0,
+            "explosionRadius": 6.0,
+            "damageRadius": 0.0,
+            "screenShakeFactor": 0.3,
+            "secondaryDamage": [],
+            "secondaryExplosive": null,
+            "fragments": null,
+            "airburst": null,
+            "guided": null,
+            "nuclear": null,
+            "chargeBoost": null,
+            "shellingProps": {
+              "range": 40.0,
+              "tilesPerTick": 0.15,
+              "damage": 0.0
             }
           }
         }
@@ -6351,6 +6719,9 @@
           "cooldown": 0.0,
           "magazineSize": 1,
           "reloadTime": 14.0,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_150mmSIG33_Shells",
+          "ammoSetLabel": "15cm L11 ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -6376,6 +6747,9 @@
           "cooldown": 0.0,
           "magazineSize": 1,
           "reloadTime": 4.0,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_150mmSIG33_indirect_Shells",
+          "ammoSetLabel": "15cm L11 ammunitions",
           "chargeSpeeds": [
             30.0,
             60.0,
@@ -6399,6 +6773,7 @@
           "turretCooldown": 0.0
         }
       },
+      "ammoSetLabel": "15cm L11 ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_150mmSIG33_HE",
@@ -6440,16 +6815,27 @@
             "explosionRadius": 4.5,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.3,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": {
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 40
+                  "count": 40,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 4
+                  "count": 4,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": "-90~-10"
@@ -6685,6 +7071,9 @@
           "cooldown": 9.0,
           "magazineSize": 50,
           "reloadTime": 3.5,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_152mm2A65_Shells",
+          "ammoSetLabel": "152.4mm 2A65 ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -6710,6 +7099,9 @@
           "cooldown": 9.0,
           "magazineSize": 50,
           "reloadTime": 3.5,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_152mm2A65_indirect_Shells",
+          "ammoSetLabel": "152.4mm 2A65 ammunitions",
           "chargeSpeeds": [
             50.0,
             75.0,
@@ -6734,6 +7126,7 @@
           "turretCooldown": 9.0
         }
       },
+      "ammoSetLabel": "152.4mm 2A65 ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_152mm2A65_HE",
@@ -6775,16 +7168,27 @@
             "explosionRadius": 4.5,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.3,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": {
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 40
+                  "count": 40,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 4
+                  "count": 4,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": "-90~-10"
@@ -6840,17 +7244,28 @@
             "explosionRadius": 0.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.3,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": null,
             "airburst": {
               "subFragments": [
                 {
                   "type": "Airburst_Fragment",
-                  "count": 60
+                  "count": 60,
+                  "label": "airburst fragments",
+                  "damageAmountBase": 40.0,
+                  "damageDef": "Airburst_Fragment_DamageDef",
+                  "armorPenetrationSharp": 10.5,
+                  "armorPenetrationBlunt": 40.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 40
+                  "count": 40,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": "-25~25",
@@ -7091,6 +7506,9 @@
           "cooldown": 9.0,
           "magazineSize": 42,
           "reloadTime": 3.5,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_155mmGCT_Shells",
+          "ammoSetLabel": "155mm CN 155 AUF1 ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -7116,6 +7534,9 @@
           "cooldown": 9.0,
           "magazineSize": 42,
           "reloadTime": 3.5,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_155mmGCT_indirect_Shells",
+          "ammoSetLabel": "155mm CN 155 AUF1 ammunitions",
           "chargeSpeeds": [
             50.0,
             75.0,
@@ -7140,6 +7561,7 @@
           "turretCooldown": 9.0
         }
       },
+      "ammoSetLabel": "155mm CN 155 AUF1 ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_155mmGCT_HE",
@@ -7181,16 +7603,27 @@
             "explosionRadius": 5.5,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.3,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": {
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 40
+                  "count": 40,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 7
+                  "count": 7,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": "-90~-10"
@@ -7357,6 +7790,9 @@
           "cooldown": 0.0,
           "magazineSize": 1,
           "reloadTime": 40.0,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_406mm2A3_indirect_Shells",
+          "ammoSetLabel": "406mm SM-54 ammunitions",
           "chargeSpeeds": [
             70.0,
             90.0,
@@ -7380,6 +7816,7 @@
           "turretCooldown": 0.0
         }
       },
+      "ammoSetLabel": "406mm SM-54 ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_406mm2A3_Nuclear",
@@ -7425,16 +7862,27 @@
             "explosionRadius": 50.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 8.0,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": {
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 40
+                  "count": 40,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 80
+                  "count": 80,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": ""
@@ -7508,6 +7956,7 @@
       ],
       "badges": [
         "Cross-Map Shelling",
+        "Airburst / Flak",
         "Elevated LoS"
       ],
       "common": {
@@ -7600,6 +8049,9 @@
           "cooldown": 0.0,
           "magazineSize": 1,
           "reloadTime": 40.0,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_600mmKarlGerat_indirect_Shells",
+          "ammoSetLabel": "60cm Karl Gerat ammunitions",
           "chargeSpeeds": [
             30.0,
             40.0,
@@ -7623,6 +8075,7 @@
           "turretCooldown": 0.0
         }
       },
+      "ammoSetLabel": "60cm Karl Gerat ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_600mmKarlGerat_HE",
@@ -7664,16 +8117,27 @@
             "explosionRadius": 16.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 3.0,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": {
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 14
+                  "count": 14,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 80
+                  "count": 80,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": "-90~-10"
@@ -7690,60 +8154,67 @@
           }
         },
         {
-          "defName": "Ammo_600mmKarlGeratLeichte_HE",
-          "label": "60cm Lch.Btgr (HE)",
+          "defName": "Ammo_600mmKarlGerat_Bomblets",
+          "label": "60cm Karl Gerat (Bomblets)",
           "description": "Ammunitions for 60cm Karl Gerat weapon type",
-          "ammoClass": "GrenadeHE",
-          "marketValue": 2581.62,
-          "mass": 170.0,
-          "bulk": 1688.83,
-          "imageUrl": "images/extracted/Ammo_600mmKarlGeratLeichte_HE.png",
+          "ammoClass": "GrenadeHETF",
+          "marketValue": 3100.0,
+          "mass": 205.0,
+          "bulk": 2129.91,
+          "imageUrl": "images/extracted/Ammo_600mmKarlGerat_Bomblets.png",
           "recipe": {
-            "workAmount": 114200.0,
+            "workAmount": 150000.0,
             "ingredients": [
               {
                 "item": "Steel",
-                "count": 340.0
+                "count": 380.0
               },
               {
                 "item": "ComponentIndustrial",
-                "count": 1.0
+                "count": 4.0
               },
               {
                 "item": "FSX",
-                "count": 199.0
+                "count": 200.0
               }
             ],
             "products": {
-              "Ammo_600mmKarlGeratLeichte_HE": 1
+              "Ammo_600mmKarlGerat_Bomblets": 1
             }
           },
           "projectile": {
-            "defName": "Bullet_600mmKarlGeratLeichte_indirect_HE",
-            "thingClass": "CombatExtended.ProjectileCE_Explosive",
+            "defName": "Bullet_600mmKarlGerat_indirect_Bomblets",
+            "thingClass": "AbsolutelyMoreCannons.ProjectileCE_Airburst",
             "speed": 0.0,
-            "damageDef": "BombSuper",
-            "damageAmountBase": 3349.0,
+            "damageDef": "Bomb",
+            "damageAmountBase": 0.0,
             "armorPenetrationSharp": 0.0,
             "armorPenetrationBlunt": 0.0,
-            "explosionRadius": 14.5,
+            "explosionRadius": 0.0,
             "damageRadius": 0.0,
-            "screenShakeFactor": 2.0,
+            "screenShakeFactor": 1.5,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
-            "fragments": {
-              "fragmentList": [
+            "fragments": null,
+            "airburst": {
+              "subFragments": [
                 {
-                  "type": "Fragment_Large",
-                  "count": 10
-                },
-                {
-                  "type": "Fragment_Small",
-                  "count": 80
+                  "type": "Airburst_Bomblet",
+                  "count": 40,
+                  "label": "bomblet",
+                  "damageAmountBase": 105.0,
+                  "damageDef": "Bomb",
+                  "armorPenetrationSharp": 0.0,
+                  "armorPenetrationBlunt": 0.0
                 }
               ],
-              "fragAngleRange": "-90~-10"
+              "fragAngleRange": "-80~80",
+              "fragXZAngleRange": "-80~80",
+              "type": "Altitude",
+              "armingTicks": 60,
+              "proximityRadius": 0.0,
+              "burstAltitude": 20.0
             },
-            "airburst": null,
             "guided": null,
             "nuclear": null,
             "chargeBoost": null,
@@ -7751,6 +8222,60 @@
               "range": 20.0,
               "tilesPerTick": 0.15,
               "damage": 0.72
+            }
+          }
+        },
+        {
+          "defName": "Ammo_600mmKarlGerat_Napalm",
+          "label": "60cm Karl Gerat (Napalm)",
+          "description": "Ammunitions for 60cm Karl Gerat weapon type",
+          "ammoClass": "GrenadeIncendiary",
+          "marketValue": 2400.0,
+          "mass": 190.0,
+          "bulk": 2129.91,
+          "imageUrl": "images/extracted/Ammo_600mmKarlGerat_Napalm.png",
+          "recipe": {
+            "workAmount": 110000.0,
+            "ingredients": [
+              {
+                "item": "Steel",
+                "count": 280.0
+              },
+              {
+                "item": "ComponentIndustrial",
+                "count": 1.0
+              },
+              {
+                "item": "Chemfuel",
+                "count": 300.0
+              }
+            ],
+            "products": {
+              "Ammo_600mmKarlGerat_Napalm": 1
+            }
+          },
+          "projectile": {
+            "defName": "Bullet_600mmKarlGerat_indirect_Napalm",
+            "thingClass": "CombatExtended.ProjectileCE_Explosive",
+            "speed": 0.0,
+            "damageDef": "Flame",
+            "damageAmountBase": 60.0,
+            "armorPenetrationSharp": 0.0,
+            "armorPenetrationBlunt": 0.0,
+            "explosionRadius": 10.0,
+            "damageRadius": 0.0,
+            "screenShakeFactor": 2.0,
+            "secondaryDamage": [],
+            "secondaryExplosive": null,
+            "fragments": null,
+            "airburst": null,
+            "guided": null,
+            "nuclear": null,
+            "chargeBoost": null,
+            "shellingProps": {
+              "range": 20.0,
+              "tilesPerTick": 0.15,
+              "damage": 0.65
             }
           }
         }
@@ -7847,9 +8372,9 @@
         "Ammo Cook-Off"
       ],
       "common": {
-        "maxHitPoints": 2400.0,
+        "maxHitPoints": 1900.0,
         "workToBuild": 22500.0,
-        "steelCost": 1000,
+        "steelCost": 800,
         "mass": 30.0,
         "bulk": 200.0,
         "flammability": 0.7,
@@ -7866,10 +8391,10 @@
           "Research_76mmOtomelaraC"
         ],
         "costList": {
-          "Steel": 1000,
-          "ComponentIndustrial": 45,
-          "Plasteel": 100,
-          "ComponentSpacer": 10
+          "Steel": 800,
+          "ComponentIndustrial": 20,
+          "Plasteel": 50,
+          "ComponentSpacer": 8
         }
       },
       "specialized": {
@@ -7914,15 +8439,15 @@
           "maxRotationAngle": 0.0
         },
         "nonSnapRotation": {
-          "turnSpeedDegreesPerTick": 0.4,
-          "turnSpeedDegreesPerSec": 24.0,
+          "turnSpeedDegreesPerTick": 1.0,
+          "turnSpeedDegreesPerSec": 60.0,
           "preferredAngleRange": 30.0
         },
         "barrelPhysics": {
           "barrelHeight": 2.0,
-          "actuatorStrength": null,
-          "turretHeadWeight": null,
-          "controlMode": "AutoDetect"
+          "actuatorStrength": 2.8,
+          "turretHeadWeight": 8.0,
+          "controlMode": "MachineActuated"
         },
         "recoilPhysics": null,
         "variableRpm": {
@@ -7978,6 +8503,9 @@
           "cooldown": 2.0,
           "magazineSize": 200,
           "reloadTime": 1.5,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_76mmOtomelaraC_Shells",
+          "ammoSetLabel": "76mm/62 ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -8003,6 +8531,9 @@
           "cooldown": 2.0,
           "magazineSize": 200,
           "reloadTime": 1.5,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_76mmOtomelaraC_indirect_Shells",
+          "ammoSetLabel": "76mm/62 ammunitions",
           "chargeSpeeds": [
             30.0,
             40.0,
@@ -8029,6 +8560,7 @@
           "turretCooldown": 2.0
         }
       },
+      "ammoSetLabel": "76mm/62 ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_76mmOtomelaraC_HE",
@@ -8070,16 +8602,27 @@
             "explosionRadius": 2.5,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.4,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": {
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 12
+                  "count": 12,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 1
+                  "count": 1,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": "0~10"
@@ -8122,7 +8665,7 @@
           },
           "projectile": {
             "defName": "Bullet_76mmOtomelaraC_SAP",
-            "thingClass": "",
+            "thingClass": "CombatExtended.BulletCE",
             "speed": 168.0,
             "damageDef": "Bullet",
             "damageAmountBase": 435.0,
@@ -8131,6 +8674,7 @@
             "explosionRadius": 0.5,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.2,
+            "secondaryDamage": [],
             "secondaryExplosive": {
               "damage": 652.0,
               "damageDef": "Bomb",
@@ -8188,17 +8732,28 @@
             "explosionRadius": 0.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.4,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": null,
             "airburst": {
               "subFragments": [
                 {
                   "type": "Airburst_Fragment",
-                  "count": 35
+                  "count": 35,
+                  "label": "airburst fragments",
+                  "damageAmountBase": 40.0,
+                  "damageDef": "Airburst_Fragment_DamageDef",
+                  "armorPenetrationSharp": 10.5,
+                  "armorPenetrationBlunt": 40.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 20
+                  "count": 20,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": "-18~18",
@@ -8258,12 +8813,18 @@
             "explosionRadius": 0.5,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.2,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": {
               "fragmentList": [
                 {
                   "type": "Fragment_Small",
-                  "count": 5
+                  "count": 5,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": "0~10"
@@ -8283,6 +8844,63 @@
               "range": 80.0,
               "tilesPerTick": 0.15,
               "damage": 0.1
+            }
+          }
+        },
+        {
+          "defName": "Ammo_76mmOtomelaraC_GuidedFirefoam",
+          "label": "76x636mm (Guided Firefoam)",
+          "description": "Ammunitions for 76mm/62 weapon type",
+          "ammoClass": "AMC_GuidedFoam",
+          "marketValue": 105.0,
+          "mass": 12.34,
+          "bulk": 12.32,
+          "imageUrl": "images/extracted/Ammo_76mmOtomelaraC_GuidedFirefoam.png",
+          "recipe": {
+            "workAmount": 37600.0,
+            "ingredients": [
+              {
+                "item": "Steel",
+                "count": 248.0
+              },
+              {
+                "item": "ComponentIndustrial",
+                "count": 20.0
+              }
+            ],
+            "products": {
+              "Ammo_76mmOtomelaraC_GuidedFirefoam": 10
+            }
+          },
+          "projectile": {
+            "defName": "Bullet_76mmOtomelaraC_GuidedFirefoam",
+            "thingClass": "CombatExtended.ProjectileCE_Explosive",
+            "speed": 168.0,
+            "damageDef": "Extinguish",
+            "damageAmountBase": 0.0,
+            "armorPenetrationSharp": 0.0,
+            "armorPenetrationBlunt": 0.0,
+            "explosionRadius": 4.5,
+            "damageRadius": 0.0,
+            "screenShakeFactor": 0.1,
+            "secondaryDamage": [],
+            "secondaryExplosive": null,
+            "fragments": null,
+            "airburst": null,
+            "guided": {
+              "guidanceOnDescending": true,
+              "homingAcceleration": 0.15,
+              "retargetRadius": 20.0,
+              "guidanceDelay": 1.0,
+              "vlsLaunchAngle": 0.0,
+              "trajectoryWorker": "AbsolutelyMoreCannons.VLSTrajectoryWorker"
+            },
+            "nuclear": null,
+            "chargeBoost": null,
+            "shellingProps": {
+              "range": 80.0,
+              "tilesPerTick": 0.15,
+              "damage": 0.0
             }
           }
         }
@@ -8374,9 +8992,9 @@
         "Ammo Cook-Off"
       ],
       "common": {
-        "maxHitPoints": 2650.0,
+        "maxHitPoints": 2050.0,
         "workToBuild": 31500.0,
-        "steelCost": 1000,
+        "steelCost": 900,
         "mass": 1.0,
         "bulk": 1.0,
         "flammability": 0.7,
@@ -8393,9 +9011,9 @@
           "Research_100mmModel1953"
         ],
         "costList": {
-          "Steel": 1000,
-          "ComponentIndustrial": 30,
-          "Plasteel": 50,
+          "Steel": 900,
+          "ComponentIndustrial": 15,
+          "Plasteel": 40,
           "ComponentSpacer": 8
         }
       },
@@ -8447,9 +9065,9 @@
         },
         "barrelPhysics": {
           "barrelHeight": 2.1,
-          "actuatorStrength": null,
-          "turretHeadWeight": null,
-          "controlMode": "AutoDetect"
+          "actuatorStrength": 2.8,
+          "turretHeadWeight": 9.0,
+          "controlMode": "MachineActuated"
         },
         "recoilPhysics": null,
         "variableRpm": null,
@@ -8489,6 +9107,9 @@
           "cooldown": 1.0,
           "magazineSize": 100,
           "reloadTime": 2.0,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_100mmModel1953_Shells",
+          "ammoSetLabel": "100mm/55 ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -8514,6 +9135,9 @@
           "cooldown": 1.0,
           "magazineSize": 100,
           "reloadTime": 2.0,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_100mmModel1953_indirect_Shells",
+          "ammoSetLabel": "100mm/55 ammunitions",
           "chargeSpeeds": [
             50.0,
             75.0,
@@ -8538,6 +9162,7 @@
           "turretCooldown": 1.0
         }
       },
+      "ammoSetLabel": "100mm/55 ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_100mmModel1953_HE",
@@ -8579,16 +9204,27 @@
             "explosionRadius": 2.5,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.3,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": {
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 27
+                  "count": 27,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 1
+                  "count": 1,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": "0~10"
@@ -8694,9 +9330,9 @@
         "Ammo Cook-Off"
       ],
       "common": {
-        "maxHitPoints": 2900.0,
+        "maxHitPoints": 2200.0,
         "workToBuild": 35000.0,
-        "steelCost": 1100,
+        "steelCost": 950,
         "mass": 30.0,
         "bulk": 200.0,
         "flammability": 0.7,
@@ -8713,10 +9349,10 @@
           "Research_120mmTAK120"
         ],
         "costList": {
-          "Steel": 1100,
-          "ComponentIndustrial": 40,
+          "Steel": 950,
+          "ComponentIndustrial": 20,
           "Plasteel": 50,
-          "ComponentSpacer": 10
+          "ComponentSpacer": 8
         }
       },
       "specialized": {
@@ -8761,15 +9397,15 @@
           "maxRotationAngle": 0.0
         },
         "nonSnapRotation": {
-          "turnSpeedDegreesPerTick": 0.3,
-          "turnSpeedDegreesPerSec": 18.0,
+          "turnSpeedDegreesPerTick": 0.4,
+          "turnSpeedDegreesPerSec": 24.0,
           "preferredAngleRange": 30.0
         },
         "barrelPhysics": {
           "barrelHeight": 2.3,
-          "actuatorStrength": null,
-          "turretHeadWeight": null,
-          "controlMode": "AutoDetect"
+          "actuatorStrength": 2.8,
+          "turretHeadWeight": 10.0,
+          "controlMode": "MachineActuated"
         },
         "recoilPhysics": null,
         "variableRpm": {
@@ -8823,6 +9459,9 @@
           "cooldown": 2.0,
           "magazineSize": 52,
           "reloadTime": 3.5,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_120mmTAK120_Shells",
+          "ammoSetLabel": "120mm/46 ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -8848,6 +9487,9 @@
           "cooldown": 2.0,
           "magazineSize": 52,
           "reloadTime": 3.5,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_120mmTAK120_indirect_Shells",
+          "ammoSetLabel": "120mm/46 ammunitions",
           "chargeSpeeds": [
             50.0,
             75.0,
@@ -8872,6 +9514,7 @@
           "turretCooldown": 2.0
         }
       },
+      "ammoSetLabel": "120mm/46 ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_120mmTAK120_HE",
@@ -8913,16 +9556,27 @@
             "explosionRadius": 3.5,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.3,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": {
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 39
+                  "count": 39,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 2
+                  "count": 2,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": "0~10"
@@ -8965,7 +9619,7 @@
           },
           "projectile": {
             "defName": "Bullet_120mmTAK120_APHE",
-            "thingClass": "",
+            "thingClass": "CombatExtended.BulletCE",
             "speed": 151.0,
             "damageDef": "Bullet",
             "damageAmountBase": 721.0,
@@ -8974,6 +9628,7 @@
             "explosionRadius": 0.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.3,
+            "secondaryDamage": [],
             "secondaryExplosive": {
               "damage": 1082.0,
               "damageDef": "Bomb",
@@ -9084,7 +9739,7 @@
         "Ammo Cook-Off"
       ],
       "common": {
-        "maxHitPoints": 1840.0,
+        "maxHitPoints": 2840.0,
         "workToBuild": 41500.0,
         "steelCost": 1200,
         "mass": 1.0,
@@ -9120,12 +9775,12 @@
         },
         "enclosed": {
           "isOpenTop": false,
-          "bulletProtection": 0.0,
-          "explosiveProtection": 100.0,
-          "flameProtection": 50.0,
-          "meleeProtection": 50.0,
-          "temperatureProtection": 0.0,
-          "generalProtection": 50.0,
+          "bulletProtection": 100.0,
+          "explosiveProtection": 80.0,
+          "flameProtection": 0.0,
+          "meleeProtection": 0.0,
+          "temperatureProtection": 50.0,
+          "generalProtection": 0.0,
           "hidePawnGraphics": true,
           "shieldArc": null,
           "shieldHeight": null,
@@ -9217,6 +9872,9 @@
           "cooldown": 12.0,
           "magazineSize": 80,
           "reloadTime": 3.5,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_127mmTypeC_Shells",
+          "ammoSetLabel": "127mm/50 ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -9242,6 +9900,9 @@
           "cooldown": 12.0,
           "magazineSize": 80,
           "reloadTime": 3.5,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_127mmTypeC_indirect_Shells",
+          "ammoSetLabel": "127mm/50 ammunitions",
           "chargeSpeeds": [
             50.0,
             75.0,
@@ -9266,6 +9927,7 @@
           "turretCooldown": 12.0
         }
       },
+      "ammoSetLabel": "127mm/50 ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_127mmTypeC_HE",
@@ -9307,16 +9969,27 @@
             "explosionRadius": 3.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.3,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": {
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 40
+                  "count": 40,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 2
+                  "count": 2,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": "0~10"
@@ -9462,8 +10135,8 @@
           "maxRotationAngle": 0.0
         },
         "nonSnapRotation": {
-          "turnSpeedDegreesPerTick": 0.4,
-          "turnSpeedDegreesPerSec": 24.0,
+          "turnSpeedDegreesPerTick": 0.35,
+          "turnSpeedDegreesPerSec": 21.0,
           "preferredAngleRange": 30.0
         },
         "barrelPhysics": {
@@ -9501,6 +10174,9 @@
           "cooldown": 0.5,
           "magazineSize": 1,
           "reloadTime": 7.0,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_127mmSKC34_Shells",
+          "ammoSetLabel": "127mm/45 ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -9520,6 +10196,7 @@
         },
         "indirect": null
       },
+      "ammoSetLabel": "127mm/45 ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_127mmSKC34_HE",
@@ -9561,16 +10238,27 @@
             "explosionRadius": 3.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.3,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": {
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 40
+                  "count": 40,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 2
+                  "count": 2,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": "0~10"
@@ -9691,7 +10379,7 @@
         ],
         "costList": {
           "Steel": 900,
-          "ComponentIndustrial": 20,
+          "ComponentIndustrial": 12,
           "Plasteel": 30,
           "ComponentSpacer": 5
         }
@@ -9742,8 +10430,8 @@
           "maxRotationAngle": 0.0
         },
         "nonSnapRotation": {
-          "turnSpeedDegreesPerTick": 0.3,
-          "turnSpeedDegreesPerSec": 18.0,
+          "turnSpeedDegreesPerTick": 0.4,
+          "turnSpeedDegreesPerSec": 24.0,
           "preferredAngleRange": 30.0
         },
         "barrelPhysics": {
@@ -9790,6 +10478,9 @@
           "cooldown": 3.5,
           "magazineSize": 50,
           "reloadTime": 3.5,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_127mmMark16_Shells",
+          "ammoSetLabel": "127mm/54 ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -9815,6 +10506,9 @@
           "cooldown": 3.5,
           "magazineSize": 50,
           "reloadTime": 3.5,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_127mmMark16_indirect_Shells",
+          "ammoSetLabel": "127mm/54 ammunitions",
           "chargeSpeeds": [
             50.0,
             75.0,
@@ -9839,6 +10533,7 @@
           "turretCooldown": 3.5
         }
       },
+      "ammoSetLabel": "127mm/54 ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_127mmMark16_HE",
@@ -9880,16 +10575,27 @@
             "explosionRadius": 3.5,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.3,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": {
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 40
+                  "count": 40,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 2
+                  "count": 2,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": ""
@@ -9932,7 +10638,7 @@
           },
           "projectile": {
             "defName": "Bullet_127mmMark16_APHE",
-            "thingClass": "",
+            "thingClass": "CombatExtended.BulletCE",
             "speed": 151.0,
             "damageDef": "Bullet",
             "damageAmountBase": 822.0,
@@ -9941,6 +10647,7 @@
             "explosionRadius": 0.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.3,
+            "secondaryDamage": [],
             "secondaryExplosive": {
               "damage": 1082.0,
               "damageDef": "Bomb",
@@ -10052,7 +10759,7 @@
       "common": {
         "maxHitPoints": 2440.0,
         "workToBuild": 41500.0,
-        "steelCost": 1000,
+        "steelCost": 950,
         "mass": 1.0,
         "bulk": 1.0,
         "flammability": 0.7,
@@ -10069,8 +10776,8 @@
           "Research_127mmOtobredaC"
         ],
         "costList": {
-          "Steel": 1000,
-          "ComponentIndustrial": 25,
+          "Steel": 950,
+          "ComponentIndustrial": 20,
           "Plasteel": 40,
           "ComponentSpacer": 5
         }
@@ -10121,8 +10828,8 @@
           "maxRotationAngle": 0.0
         },
         "nonSnapRotation": {
-          "turnSpeedDegreesPerTick": 0.5,
-          "turnSpeedDegreesPerSec": 30.0,
+          "turnSpeedDegreesPerTick": 0.4,
+          "turnSpeedDegreesPerSec": 24.0,
           "preferredAngleRange": 30.0
         },
         "barrelPhysics": {
@@ -10183,6 +10890,9 @@
           "cooldown": 2.0,
           "magazineSize": 85,
           "reloadTime": 3.5,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_127mmMark16_Shells",
+          "ammoSetLabel": "127mm/54 ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -10208,6 +10918,9 @@
           "cooldown": 2.0,
           "magazineSize": 85,
           "reloadTime": 3.5,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_127mmMark16_indirect_Shells",
+          "ammoSetLabel": "127mm/54 ammunitions",
           "chargeSpeeds": [
             50.0,
             75.0,
@@ -10232,6 +10945,7 @@
           "turretCooldown": 2.0
         }
       },
+      "ammoSetLabel": "127mm/54 ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_127mmMark16_HE",
@@ -10273,16 +10987,27 @@
             "explosionRadius": 3.5,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.3,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": {
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 40
+                  "count": 40,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 2
+                  "count": 2,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": ""
@@ -10325,7 +11050,7 @@
           },
           "projectile": {
             "defName": "Bullet_127mmMark16_APHE",
-            "thingClass": "",
+            "thingClass": "CombatExtended.BulletCE",
             "speed": 151.0,
             "damageDef": "Bullet",
             "damageAmountBase": 822.0,
@@ -10334,6 +11059,7 @@
             "explosionRadius": 0.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.3,
+            "secondaryDamage": [],
             "secondaryExplosive": {
               "damage": 1082.0,
               "damageDef": "Bomb",
@@ -10408,9 +11134,9 @@
         "Elevated LoS"
       ],
       "common": {
-        "maxHitPoints": 2640.0,
+        "maxHitPoints": 1640.0,
         "workToBuild": 60000.0,
-        "steelCost": 1100,
+        "steelCost": 1000,
         "mass": 1.0,
         "bulk": 1.0,
         "flammability": 0.7,
@@ -10427,7 +11153,7 @@
           "Research_150mmKC36"
         ],
         "costList": {
-          "Steel": 1100,
+          "Steel": 1000,
           "ComponentIndustrial": 15,
           "Plasteel": 40,
           "ComponentSpacer": 5
@@ -10481,8 +11207,8 @@
           "maxRotationAngle": 0.0
         },
         "nonSnapRotation": {
-          "turnSpeedDegreesPerTick": 0.4,
-          "turnSpeedDegreesPerSec": 24.0,
+          "turnSpeedDegreesPerTick": 0.35,
+          "turnSpeedDegreesPerSec": 21.0,
           "preferredAngleRange": 30.0
         },
         "barrelPhysics": {
@@ -10520,6 +11246,9 @@
           "cooldown": 0.5,
           "magazineSize": 1,
           "reloadTime": 10.0,
+          "reloadOneAtATime": false,
+          "ammoSetDefName": "AmmoSet_150mmKC36_Shells",
+          "ammoSetLabel": "150mm/48 ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -10539,6 +11268,7 @@
         },
         "indirect": null
       },
+      "ammoSetLabel": "150mm/48 ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_150mmKC36_HE",
@@ -10580,16 +11310,27 @@
             "explosionRadius": 4.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.3,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": {
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 40
+                  "count": 40,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 3
+                  "count": 3,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": "0~10"
@@ -10637,6 +11378,12 @@
             "explosionRadius": 0.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.3,
+            "secondaryDamage": [
+              {
+                "def": "Bomb_Secondary",
+                "amount": 1574.0
+              }
+            ],
             "secondaryExplosive": null,
             "fragments": null,
             "airburst": null,
@@ -10708,7 +11455,7 @@
       "common": {
         "maxHitPoints": 3900.0,
         "workToBuild": 65000.0,
-        "steelCost": 1400,
+        "steelCost": 1200,
         "mass": 1.0,
         "bulk": 1.0,
         "flammability": 0.7,
@@ -10725,9 +11472,9 @@
           "Research_150mmKC36T"
         ],
         "costList": {
-          "Steel": 1400,
+          "Steel": 1200,
           "ComponentIndustrial": 20,
-          "Plasteel": 100,
+          "Plasteel": 50,
           "ComponentSpacer": 5
         }
       },
@@ -10826,6 +11573,9 @@
           "cooldown": 8.0,
           "magazineSize": 50,
           "reloadTime": 4.0,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_150mmKC36_Shells",
+          "ammoSetLabel": "150mm/48 ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -10845,6 +11595,7 @@
         },
         "indirect": null
       },
+      "ammoSetLabel": "150mm/48 ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_150mmKC36_HE",
@@ -10886,16 +11637,27 @@
             "explosionRadius": 4.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.3,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": {
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 40
+                  "count": 40,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 3
+                  "count": 3,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": "0~10"
@@ -10943,6 +11705,12 @@
             "explosionRadius": 0.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.3,
+            "secondaryDamage": [
+              {
+                "def": "Bomb_Secondary",
+                "amount": 1574.0
+              }
+            ],
             "secondaryExplosive": null,
             "fragments": null,
             "airburst": null,
@@ -11035,7 +11803,7 @@
         "costList": {
           "Steel": 1500,
           "ComponentIndustrial": 25,
-          "Plasteel": 150,
+          "Plasteel": 70,
           "ComponentSpacer": 6
         }
       },
@@ -11144,6 +11912,9 @@
           "cooldown": 12.0,
           "magazineSize": 55,
           "reloadTime": 5.0,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_203mmSKC34_Shells",
+          "ammoSetLabel": "203mm/60 ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -11163,6 +11934,7 @@
         },
         "indirect": null
       },
+      "ammoSetLabel": "203mm/60 ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_203mmSKC34_HE",
@@ -11204,16 +11976,27 @@
             "explosionRadius": 5.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.5,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": {
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 40
+                  "count": 40,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 6
+                  "count": 6,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": "0~10"
@@ -11261,6 +12044,12 @@
             "explosionRadius": 0.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.5,
+            "secondaryDamage": [
+              {
+                "def": "Bomb_Secondary",
+                "amount": 2555.0
+              }
+            ],
             "secondaryExplosive": null,
             "fragments": null,
             "airburst": null,
@@ -11310,17 +12099,28 @@
             "explosionRadius": 0.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.5,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": null,
             "airburst": {
               "subFragments": [
                 {
                   "type": "Airburst_Fragment_Large",
-                  "count": 40
+                  "count": 40,
+                  "label": "large airburst fragments",
+                  "damageAmountBase": 85.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 20.5,
+                  "armorPenetrationBlunt": 80.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 40
+                  "count": 40,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": "-20~-1",
@@ -11484,7 +12284,7 @@
         },
         "barrelPhysics": {
           "barrelHeight": 2.0,
-          "actuatorStrength": 2.5,
+          "actuatorStrength": 7.0,
           "turretHeadWeight": 5.0,
           "controlMode": "MachineActuated"
         },
@@ -11539,7 +12339,7 @@
         },
         "ciws": {
           "isCIWS": true,
-          "interceptionRange": 75.0,
+          "interceptionRange": 300.0,
           "burstCount": 16,
           "ticksBetweenShots": 24,
           "targets": [
@@ -11558,12 +12358,15 @@
           "cooldown": 0.4,
           "magazineSize": 1500,
           "reloadTime": 0.1,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_20x102mmVulcan",
+          "ammoSetLabel": "20x102mm NATO (Vulcan)",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
             "warmupTime": 0.3,
             "minRange": 4.0,
-            "range": 75.0,
+            "range": 300.0,
             "burstShotCount": 1,
             "ticksBetweenBurstShots": 0,
             "calculatedRPM": 0,
@@ -11574,7 +12377,7 @@
           },
           "ciws": {
             "isCIWS": true,
-            "interceptionRange": 75.0,
+            "interceptionRange": 300.0,
             "burstCount": 16,
             "ticksBetweenShots": 24,
             "targets": [
@@ -11586,7 +12389,203 @@
         },
         "indirect": null
       },
-      "ammunition": []
+      "ammoSetLabel": "20x102mm NATO (Vulcan)",
+      "ammunition": [
+        {
+          "defName": "Ammo_20x102mmNATO_AP",
+          "label": "20x102mm cartridge (armor piercing)",
+          "description": "A heavy 20mm cartridge for rotary cannons and autocannons.",
+          "ammoClass": "ArmorPiercing",
+          "marketValue": 0.0,
+          "mass": 0.254,
+          "bulk": 0.34,
+          "imageUrl": "images/extracted/Ammo_20x102mmNATO_AP.png",
+          "recipe": {
+            "workAmount": 12480.0,
+            "ingredients": [
+              {
+                "item": "Steel",
+                "count": 104.0
+              }
+            ],
+            "products": {
+              "Ammo_20x102mmNATO_AP": 200
+            }
+          },
+          "projectile": {
+            "defName": "Bullet_20x102mmVulcan_AP",
+            "thingClass": "CombatExtended.BulletCE",
+            "speed": 109.0,
+            "damageDef": "Bullet",
+            "damageAmountBase": 44.0,
+            "armorPenetrationSharp": 30.0,
+            "armorPenetrationBlunt": 1029.08,
+            "explosionRadius": 0.0,
+            "damageRadius": 0.0,
+            "screenShakeFactor": 0.0,
+            "secondaryDamage": [],
+            "secondaryExplosive": null,
+            "fragments": null,
+            "airburst": null,
+            "guided": null,
+            "nuclear": null,
+            "chargeBoost": null,
+            "shellingProps": null
+          }
+        },
+        {
+          "defName": "Ammo_20x102mmNATO_Incendiary",
+          "label": "20x102mm cartridge (incendiary)",
+          "description": "A heavy 20mm cartridge for rotary cannons and autocannons.",
+          "ammoClass": "IncendiaryAP",
+          "marketValue": 0.0,
+          "mass": 0.254,
+          "bulk": 0.34,
+          "imageUrl": "images/extracted/Ammo_20x102mmNATO_Incendiary.png",
+          "recipe": {
+            "workAmount": 14400.0,
+            "ingredients": [
+              {
+                "item": "Steel",
+                "count": 104.0
+              },
+              {
+                "item": "Chemfuel",
+                "count": 10.0
+              }
+            ],
+            "products": {
+              "Ammo_20x102mmNATO_Incendiary": 200
+            }
+          },
+          "projectile": {
+            "defName": "Bullet_20x102mmVulcan_Incendiary",
+            "thingClass": "CombatExtended.BulletCE",
+            "speed": 109.0,
+            "damageDef": "Bullet",
+            "damageAmountBase": 44.0,
+            "armorPenetrationSharp": 30.0,
+            "armorPenetrationBlunt": 1029.08,
+            "explosionRadius": 0.0,
+            "damageRadius": 0.0,
+            "screenShakeFactor": 0.0,
+            "secondaryDamage": [
+              {
+                "def": "Flame_Secondary",
+                "amount": 22.0
+              }
+            ],
+            "secondaryExplosive": null,
+            "fragments": null,
+            "airburst": null,
+            "guided": null,
+            "nuclear": null,
+            "chargeBoost": null,
+            "shellingProps": null
+          }
+        },
+        {
+          "defName": "Ammo_20x102mmNATO_HE",
+          "label": "20x102mm cartridge (explosive)",
+          "description": "A heavy 20mm cartridge for rotary cannons and autocannons.",
+          "ammoClass": "ExplosiveAP",
+          "marketValue": 0.0,
+          "mass": 0.254,
+          "bulk": 0.34,
+          "imageUrl": "images/extracted/Ammo_20x102mmNATO_HE.png",
+          "recipe": {
+            "workAmount": 18000.0,
+            "ingredients": [
+              {
+                "item": "Steel",
+                "count": 104.0
+              },
+              {
+                "item": "Chemfuel",
+                "count": 19.0
+              }
+            ],
+            "products": {
+              "Ammo_20x102mmNATO_HE": 200
+            }
+          },
+          "projectile": {
+            "defName": "Bullet_20x102mmVulcan_HE",
+            "thingClass": "CombatExtended.BulletCE",
+            "speed": 109.0,
+            "damageDef": "Bullet",
+            "damageAmountBase": 70.0,
+            "armorPenetrationSharp": 15.0,
+            "armorPenetrationBlunt": 1029.08,
+            "explosionRadius": 0.0,
+            "damageRadius": 0.0,
+            "screenShakeFactor": 0.0,
+            "secondaryDamage": [
+              {
+                "def": "Bomb_Secondary",
+                "amount": 31.0
+              }
+            ],
+            "secondaryExplosive": null,
+            "fragments": null,
+            "airburst": null,
+            "guided": null,
+            "nuclear": null,
+            "chargeBoost": null,
+            "shellingProps": null
+          }
+        },
+        {
+          "defName": "Ammo_20x102mmNATO_Sabot",
+          "label": "20x102mm cartridge (sabot)",
+          "description": "A heavy 20mm cartridge for rotary cannons and autocannons.",
+          "ammoClass": "Sabot",
+          "marketValue": 0.0,
+          "mass": 0.213,
+          "bulk": 0.34,
+          "imageUrl": "images/extracted/Ammo_20x102mmNATO_Sabot.png",
+          "recipe": {
+            "workAmount": 13600.0,
+            "ingredients": [
+              {
+                "item": "Steel",
+                "count": 64.0
+              },
+              {
+                "item": "Uranium",
+                "count": 12.0
+              },
+              {
+                "item": "Chemfuel",
+                "count": 12.0
+              }
+            ],
+            "products": {
+              "Ammo_20x102mmNATO_Sabot": 200
+            }
+          },
+          "projectile": {
+            "defName": "Bullet_20x102mmVulcan_Sabot",
+            "thingClass": "CombatExtended.BulletCE",
+            "speed": 148.0,
+            "damageDef": "Bullet",
+            "damageAmountBase": 37.0,
+            "armorPenetrationSharp": 53.0,
+            "armorPenetrationBlunt": 1320.02,
+            "explosionRadius": 0.0,
+            "damageRadius": 0.0,
+            "screenShakeFactor": 0.0,
+            "secondaryDamage": [],
+            "secondaryExplosive": null,
+            "fragments": null,
+            "airburst": null,
+            "guided": null,
+            "nuclear": null,
+            "chargeBoost": null,
+            "shellingProps": null
+          }
+        }
+      ]
     },
     {
       "id": "Turret_30mmGAU8Avenger",
@@ -11721,7 +12720,7 @@
         },
         "barrelPhysics": {
           "barrelHeight": 3.0,
-          "actuatorStrength": 2.8,
+          "actuatorStrength": 7.0,
           "turretHeadWeight": 8.0,
           "controlMode": "MachineActuated"
         },
@@ -11778,7 +12777,7 @@
         },
         "ciws": {
           "isCIWS": true,
-          "interceptionRange": 75.0,
+          "interceptionRange": 300.0,
           "burstCount": 16,
           "ticksBetweenShots": 24,
           "targets": [
@@ -11797,12 +12796,15 @@
           "cooldown": 0.4,
           "magazineSize": 1500,
           "reloadTime": 0.1,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_30x173mmNATO",
+          "ammoSetLabel": "30x173mm cartridges",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
             "warmupTime": 0.3,
             "minRange": 5.0,
-            "range": 110.0,
+            "range": 300.0,
             "burstShotCount": 1,
             "ticksBetweenBurstShots": 0,
             "calculatedRPM": 0,
@@ -11813,7 +12815,7 @@
           },
           "ciws": {
             "isCIWS": true,
-            "interceptionRange": 75.0,
+            "interceptionRange": 300.0,
             "burstCount": 16,
             "ticksBetweenShots": 24,
             "targets": [
@@ -11825,7 +12827,203 @@
         },
         "indirect": null
       },
-      "ammunition": []
+      "ammoSetLabel": "30x173mm cartridges",
+      "ammunition": [
+        {
+          "defName": "Ammo_30x173mmNATO_AP",
+          "label": "30x173mm cartridge (armor piercing)",
+          "description": "A large 30mm cartridge for heavy rotary cannons.",
+          "ammoClass": "ArmorPiercing",
+          "marketValue": 0.0,
+          "mass": 0.837,
+          "bulk": 1.22,
+          "imageUrl": "images/extracted/Ammo_30x173mmNATO_AP.png",
+          "recipe": {
+            "workAmount": 20160.0,
+            "ingredients": [
+              {
+                "item": "Steel",
+                "count": 168.0
+              }
+            ],
+            "products": {
+              "Ammo_30x173mmNATO_AP": 100
+            }
+          },
+          "projectile": {
+            "defName": "Bullet_30x173mmNATO_AP",
+            "thingClass": "CombatExtended.BulletCE",
+            "speed": 181.0,
+            "damageDef": "Bullet",
+            "damageAmountBase": 80.0,
+            "armorPenetrationSharp": 70.0,
+            "armorPenetrationBlunt": 3849.48,
+            "explosionRadius": 0.0,
+            "damageRadius": 0.0,
+            "screenShakeFactor": 0.0,
+            "secondaryDamage": [],
+            "secondaryExplosive": null,
+            "fragments": null,
+            "airburst": null,
+            "guided": null,
+            "nuclear": null,
+            "chargeBoost": null,
+            "shellingProps": null
+          }
+        },
+        {
+          "defName": "Ammo_30x173mmNATO_Incendiary",
+          "label": "30x173mm cartridge (incendiary)",
+          "description": "A large 30mm cartridge for heavy rotary cannons.",
+          "ammoClass": "IncendiaryAP",
+          "marketValue": 0.0,
+          "mass": 0.837,
+          "bulk": 1.22,
+          "imageUrl": "images/extracted/Ammo_30x173mmNATO_Incendiary.png",
+          "recipe": {
+            "workAmount": 24400.0,
+            "ingredients": [
+              {
+                "item": "Steel",
+                "count": 168.0
+              },
+              {
+                "item": "Chemfuel",
+                "count": 19.0
+              }
+            ],
+            "products": {
+              "Ammo_30x173mmNATO_Incendiary": 100
+            }
+          },
+          "projectile": {
+            "defName": "Bullet_30x173mmNATO_Incendiary",
+            "thingClass": "CombatExtended.BulletCE",
+            "speed": 181.0,
+            "damageDef": "Bullet",
+            "damageAmountBase": 80.0,
+            "armorPenetrationSharp": 70.0,
+            "armorPenetrationBlunt": 3849.48,
+            "explosionRadius": 0.0,
+            "damageRadius": 0.0,
+            "screenShakeFactor": 0.0,
+            "secondaryDamage": [
+              {
+                "def": "Flame_Secondary",
+                "amount": 50.0
+              }
+            ],
+            "secondaryExplosive": null,
+            "fragments": null,
+            "airburst": null,
+            "guided": null,
+            "nuclear": null,
+            "chargeBoost": null,
+            "shellingProps": null
+          }
+        },
+        {
+          "defName": "Ammo_30x173mmNATO_HE",
+          "label": "30x173mm cartridge (explosive)",
+          "description": "A large 30mm cartridge for heavy rotary cannons.",
+          "ammoClass": "ExplosiveAP",
+          "marketValue": 0.0,
+          "mass": 0.837,
+          "bulk": 1.22,
+          "imageUrl": "images/extracted/Ammo_30x173mmNATO_HE.png",
+          "recipe": {
+            "workAmount": 30800.0,
+            "ingredients": [
+              {
+                "item": "Steel",
+                "count": 168.0
+              },
+              {
+                "item": "Chemfuel",
+                "count": 35.0
+              }
+            ],
+            "products": {
+              "Ammo_30x173mmNATO_HE": 100
+            }
+          },
+          "projectile": {
+            "defName": "Bullet_30x173mmNATO_HE",
+            "thingClass": "CombatExtended.BulletCE",
+            "speed": 181.0,
+            "damageDef": "Bullet",
+            "damageAmountBase": 127.0,
+            "armorPenetrationSharp": 35.0,
+            "armorPenetrationBlunt": 3849.48,
+            "explosionRadius": 0.0,
+            "damageRadius": 0.0,
+            "screenShakeFactor": 0.0,
+            "secondaryDamage": [
+              {
+                "def": "Bomb_Secondary",
+                "amount": 69.0
+              }
+            ],
+            "secondaryExplosive": null,
+            "fragments": null,
+            "airburst": null,
+            "guided": null,
+            "nuclear": null,
+            "chargeBoost": null,
+            "shellingProps": null
+          }
+        },
+        {
+          "defName": "Ammo_30x173mmNATO_Sabot",
+          "label": "30x173mm cartridge (sabot)",
+          "description": "A large 30mm cartridge for heavy rotary cannons.",
+          "ammoClass": "Sabot",
+          "marketValue": 0.0,
+          "mass": 0.678,
+          "bulk": 1.22,
+          "imageUrl": "images/extracted/Ammo_30x173mmNATO_Sabot.png",
+          "recipe": {
+            "workAmount": 22600.0,
+            "ingredients": [
+              {
+                "item": "Steel",
+                "count": 94.0
+              },
+              {
+                "item": "Uranium",
+                "count": 22.0
+              },
+              {
+                "item": "Chemfuel",
+                "count": 22.0
+              }
+            ],
+            "products": {
+              "Ammo_30x173mmNATO_Sabot": 100
+            }
+          },
+          "projectile": {
+            "defName": "Bullet_30x173mmNATO_Sabot",
+            "thingClass": "CombatExtended.BulletCE",
+            "speed": 245.0,
+            "damageDef": "Bullet",
+            "damageAmountBase": 58.0,
+            "armorPenetrationSharp": 123.0,
+            "armorPenetrationBlunt": 4936.96,
+            "explosionRadius": 0.0,
+            "damageRadius": 0.0,
+            "screenShakeFactor": 0.0,
+            "secondaryDamage": [],
+            "secondaryExplosive": null,
+            "fragments": null,
+            "airburst": null,
+            "guided": null,
+            "nuclear": null,
+            "chargeBoost": null,
+            "shellingProps": null
+          }
+        }
+      ]
     },
     {
       "id": "Turret_U20mmFlak38",
@@ -11845,8 +13043,8 @@
           ],
           "baseTex": "Things/Building/U20mmFlak38",
           "baseDrawSize": [
-            9.0,
-            9.0
+            6.0,
+            6.0
           ],
           "topTex": "Things/Building/U20mmFlak38_Top",
           "topDrawSize": [
@@ -11876,6 +13074,7 @@
       "badges": [
         "FCS Compatible",
         "Selectable Burst",
+        "Preserve Ammo",
         "Mid-Burst Tracking",
         "Night Vision",
         "Low-Light Optics",
@@ -11969,7 +13168,7 @@
         },
         "multiBarrel": null,
         "ammoPreservation": {
-          "preserveAmmo": false,
+          "preserveAmmo": true,
           "sprayDiscipline": false,
           "enableMidBurstTracking": true
         },
@@ -12004,6 +13203,9 @@
           "cooldown": 0.4,
           "magazineSize": 160,
           "reloadTime": 2.0,
+          "reloadOneAtATime": false,
+          "ammoSetDefName": "AmmoSet_20x138mm_Shells",
+          "ammoSetLabel": "Flak 38 ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -12023,6 +13225,7 @@
         },
         "indirect": null
       },
+      "ammoSetLabel": "Flak 38 ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_20x138mm_AP",
@@ -12060,6 +13263,12 @@
             "explosionRadius": 0.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.0,
+            "secondaryDamage": [
+              {
+                "def": "Flame_Secondary",
+                "amount": 26.0
+              }
+            ],
             "secondaryExplosive": null,
             "fragments": null,
             "airburst": null,
@@ -12250,6 +13459,9 @@
           "cooldown": 1.5,
           "magazineSize": 1250,
           "reloadTime": 3.0,
+          "reloadOneAtATime": false,
+          "ammoSetDefName": "AmmoSet_20x139mm_Shells",
+          "ammoSetLabel": "Mk 20 Rh-202 ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -12269,6 +13481,7 @@
         },
         "indirect": null
       },
+      "ammoSetLabel": "Mk 20 Rh-202 ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_20x139mm_HE",
@@ -12310,16 +13523,27 @@
             "explosionRadius": 0.5,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.01,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": {
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 1
+                  "count": 1,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 1
+                  "count": 1,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": ""
@@ -12358,7 +13582,7 @@
           },
           "projectile": {
             "defName": "Bullet_20x139mm_APDS",
-            "thingClass": "",
+            "thingClass": "CombatExtended.BulletCE",
             "speed": 192.0,
             "damageDef": "Bullet",
             "damageAmountBase": 42.0,
@@ -12367,6 +13591,7 @@
             "explosionRadius": 0.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.0,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": null,
             "airburst": null,
@@ -12427,6 +13652,7 @@
       "badges": [
         "FCS Compatible",
         "Selectable Burst",
+        "Preserve Ammo",
         "Mid-Burst Tracking",
         "Night Vision",
         "Low-Light Optics",
@@ -12520,7 +13746,7 @@
         },
         "multiBarrel": null,
         "ammoPreservation": {
-          "preserveAmmo": false,
+          "preserveAmmo": true,
           "sprayDiscipline": false,
           "enableMidBurstTracking": true
         },
@@ -12555,6 +13781,9 @@
           "cooldown": 0.8,
           "magazineSize": 160,
           "reloadTime": 10.0,
+          "reloadOneAtATime": false,
+          "ammoSetDefName": "AmmoSet_40x365mm_Shells",
+          "ammoSetLabel": "40mm Bofors L/70 ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -12574,6 +13803,7 @@
         },
         "indirect": null
       },
+      "ammoSetLabel": "40mm Bofors L/70 ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_40x365mm_HE",
@@ -12615,16 +13845,27 @@
             "explosionRadius": 1.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.2,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": {
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 2
+                  "count": 2,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 1
+                  "count": 1,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": ""
@@ -12659,7 +13900,7 @@
           },
           "projectile": {
             "defName": "Bullet_40x365mm_AP",
-            "thingClass": "",
+            "thingClass": "CombatExtended.BulletCE",
             "speed": 182.0,
             "damageDef": "Bullet",
             "damageAmountBase": 123.0,
@@ -12668,6 +13909,7 @@
             "explosionRadius": 0.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.0,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": null,
             "airburst": null,
@@ -12850,6 +14092,9 @@
           "cooldown": 4.0,
           "magazineSize": 60,
           "reloadTime": 0.5,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_57mmOQF_Shells",
+          "ammoSetLabel": "OQF 6-pounder 7 cwt ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -12869,6 +14114,7 @@
         },
         "indirect": null
       },
+      "ammoSetLabel": "OQF 6-pounder 7 cwt ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_57mmOQF_AP",
@@ -12893,7 +14139,7 @@
           },
           "projectile": {
             "defName": "Bullet_57mmOQF_AP",
-            "thingClass": "",
+            "thingClass": "CombatExtended.BulletCE",
             "speed": 163.0,
             "damageDef": "Bullet",
             "damageAmountBase": 183.0,
@@ -12902,6 +14148,7 @@
             "explosionRadius": 0.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.0,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": null,
             "airburst": null,
@@ -12938,7 +14185,7 @@
           },
           "projectile": {
             "defName": "Bullet_57mmOQF_APDS",
-            "thingClass": "",
+            "thingClass": "CombatExtended.BulletCE",
             "speed": 207.0,
             "damageDef": "Bullet",
             "damageAmountBase": 157.0,
@@ -12947,6 +14194,7 @@
             "explosionRadius": 0.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.0,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": null,
             "airburst": null,
@@ -13165,6 +14413,9 @@
           "cooldown": 3.3,
           "magazineSize": 100,
           "reloadTime": 3.5,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_127mmMark16_Shells",
+          "ammoSetLabel": "127mm/54 ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -13190,6 +14441,9 @@
           "cooldown": 3.3,
           "magazineSize": 100,
           "reloadTime": 3.5,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_127mmMark16_indirect_Shells",
+          "ammoSetLabel": "127mm/54 ammunitions",
           "chargeSpeeds": [
             50.0,
             75.0,
@@ -13214,6 +14468,7 @@
           "turretCooldown": 3.3
         }
       },
+      "ammoSetLabel": "127mm/54 ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_127mmMark16_HE",
@@ -13255,16 +14510,27 @@
             "explosionRadius": 3.5,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.3,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": {
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 40
+                  "count": 40,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 2
+                  "count": 2,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": ""
@@ -13307,7 +14573,7 @@
           },
           "projectile": {
             "defName": "Bullet_127mmMark16_APHE",
-            "thingClass": "",
+            "thingClass": "CombatExtended.BulletCE",
             "speed": 151.0,
             "damageDef": "Bullet",
             "damageAmountBase": 822.0,
@@ -13316,6 +14582,7 @@
             "explosionRadius": 0.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.3,
+            "secondaryDamage": [],
             "secondaryExplosive": {
               "damage": 1082.0,
               "damageDef": "Bomb",
@@ -13541,6 +14808,9 @@
           "cooldown": 9.0,
           "magazineSize": 100,
           "reloadTime": 3.5,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_152mm2A65_Shells",
+          "ammoSetLabel": "152.4mm 2A65 ammunitions",
           "chargeSpeeds": [],
           "verb": {
             "verbClass": "CombatExtended.Verb_ShootCE",
@@ -13566,6 +14836,9 @@
           "cooldown": 9.0,
           "magazineSize": 100,
           "reloadTime": 3.5,
+          "reloadOneAtATime": true,
+          "ammoSetDefName": "AmmoSet_152mm2A65_indirect_Shells",
+          "ammoSetLabel": "152.4mm 2A65 ammunitions",
           "chargeSpeeds": [
             50.0,
             75.0,
@@ -13590,6 +14863,7 @@
           "turretCooldown": 9.0
         }
       },
+      "ammoSetLabel": "152.4mm 2A65 ammunitions",
       "ammunition": [
         {
           "defName": "Ammo_152mm2A65_HE",
@@ -13631,16 +14905,27 @@
             "explosionRadius": 4.5,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.3,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": {
               "fragmentList": [
                 {
                   "type": "Fragment_Large",
-                  "count": 40
+                  "count": 40,
+                  "label": "heavy shrapnel",
+                  "damageAmountBase": 34.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 4.5,
+                  "armorPenetrationBlunt": 122.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 4
+                  "count": 4,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": "-90~-10"
@@ -13696,17 +14981,28 @@
             "explosionRadius": 0.0,
             "damageRadius": 0.0,
             "screenShakeFactor": 0.3,
+            "secondaryDamage": [],
             "secondaryExplosive": null,
             "fragments": null,
             "airburst": {
               "subFragments": [
                 {
                   "type": "Airburst_Fragment",
-                  "count": 60
+                  "count": 60,
+                  "label": "airburst fragments",
+                  "damageAmountBase": 40.0,
+                  "damageDef": "Airburst_Fragment_DamageDef",
+                  "armorPenetrationSharp": 10.5,
+                  "armorPenetrationBlunt": 40.5
                 },
                 {
                   "type": "Fragment_Small",
-                  "count": 40
+                  "count": 40,
+                  "label": "light shrapnel",
+                  "damageAmountBase": 12.0,
+                  "damageDef": "Fragment",
+                  "armorPenetrationSharp": 2.0,
+                  "armorPenetrationBlunt": 14.4
                 }
               ],
               "fragAngleRange": "-25~25",

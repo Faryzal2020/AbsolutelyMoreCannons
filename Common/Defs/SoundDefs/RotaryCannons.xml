@@ -13,8 +13,8 @@
           </li>
         </grains>
         <pitchRange>
-          <min>0.9</min>        
-          <max>1.1</max>
+          <min>1</min>        
+          <max>1</max>
         </pitchRange>       
         <volumeRange>
           <min>100</min>        
@@ -38,12 +38,12 @@
           </li>
         </grains>
         <pitchRange>
-          <min>0.8</min>        
-          <max>0.9</max>
+          <min>1</min>        
+          <max>1</max>
         </pitchRange>       
         <volumeRange>
-          <min>80</min>        
-          <max>85</max>
+          <min>100</min>        
+          <max>100</max>
         </volumeRange>
         <sustainLoop>False</sustainLoop>
       </li>
@@ -63,12 +63,12 @@
           </li>
         </grains>
         <pitchRange>
-          <min>0.8</min>        
-          <max>0.9</max>
+          <min>1</min>        
+          <max>1</max>
         </pitchRange>       
         <volumeRange>
-          <min>80</min>        
-          <max>85</max>
+          <min>100</min>        
+          <max>100</max>
         </volumeRange>
         <sustainLoop>False</sustainLoop>
       </li>
@@ -138,8 +138,8 @@
           </li>
         </grains>
         <pitchRange>
-          <min>0.9</min>        
-          <max>1.1</max>
+          <min>1</min>        
+          <max>1</max>
         </pitchRange>       
         <volumeRange>
           <min>100</min>        
@@ -184,12 +184,12 @@
           </li>
         </grains>
         <pitchRange>
-          <min>0.8</min>        
-          <max>0.9</max>
+          <min>1</min>        
+          <max>1</max>
         </pitchRange>       
         <volumeRange>
           <min>80</min>        
-          <max>85</max>
+          <max>80</max>
         </volumeRange>
         <sustainLoop>False</sustainLoop>
       </li>

@@ -3,6 +3,29 @@
    Monochrome Technical Sheet · Zero Rounded Corners
    ========================================================================== */
 
+.ammo-set-banner {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    background: var(--bg-sheet);
+    border: 1px solid var(--border-rule);
+    border-left: 3px solid var(--border-ink);
+    padding: 0.45rem 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.ammo-set-banner-val {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+}
+
+.sec-dmg-note {
+    font-size: 0.66rem;
+    color: var(--ink-secondary);
+}
+
 .ammo-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
@@ -130,7 +153,30 @@
 }
 
 @media (max-width: 560px) {
-    .ammo-grid {
+    .ammo-set-banner {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    background: var(--bg-sheet);
+    border: 1px solid var(--border-rule);
+    border-left: 3px solid var(--border-ink);
+    padding: 0.45rem 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.ammo-set-banner-val {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+}
+
+.sec-dmg-note {
+    font-size: 0.66rem;
+    color: var(--ink-secondary);
+}
+
+.ammo-grid {
         grid-template-columns: 1fr;
     }
 

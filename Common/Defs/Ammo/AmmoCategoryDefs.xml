@@ -8,4 +8,11 @@
 		<description>Precision guided ammunition equipped with terminal trajectory guidance capabilities.</description>
 	</CombatExtended.AmmoCategoryDef>
 
+	<CombatExtended.AmmoCategoryDef>
+		<defName>AMC_GuidedFoam</defName>
+		<label>guided firefoam</label>
+		<labelShort>guided foam</labelShort>
+		<description>Precision guided firefoam ammunition equipped with terminal trajectory guidance for accurate firefighting.</description>
+	</CombatExtended.AmmoCategoryDef>
+
 </Defs>

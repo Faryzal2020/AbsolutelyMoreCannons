@@ -2,8 +2,8 @@
    AMC-CE Web Wiki - Ammunition & Shell Breakdown Component
    ========================================================================== */
 
-import { escapeHtml } from './dataLoader.js';
-import { FEATURE_TIPS } from './tooltip.js';
+import { escapeHtml, formatFragmentCompact, formatFragmentDetailed } from './dataLoader.js';
+import { FEATURE_TIPS, STAT_TIPS } from './tooltip.js';
 
 export function renderAmmoTab(turret) {
     const container = document.getElementById('tab-ammo');
@@ -14,10 +14,15 @@ export function renderAmmoTab(turret) {
         return;
     }
 
+    const ammoSetBar = turret.ammoSetLabel
+        ? `<div class="ammo-set-banner"><span class="sub-label" style="margin:0;">AMMO SET</span><span class="ammo-set-banner-val">${escapeHtml(turret.ammoSetLabel)}</span></div>`
+        : '';
+
     const cardsHtml = ammunitions.map(createAmmoCardHtml).join('');
     const tableHtml = createAmmoMatrixTableHtml(ammunitions);
 
     container.innerHTML = `
+        ${ammoSetBar}
         <div class="ammo-grid">${cardsHtml}</div>
         <div class="ammo-matrix-section">
             <div class="detail-panel-title">COMPARATIVE SHELL MATRIX</div>
@@ -34,6 +39,10 @@ function createAmmoCardHtml(ammo) {
     const bluntAp = p.armorPenetrationBlunt ? `${Math.round(p.armorPenetrationBlunt)} MPa` : null;
 
     const extras = [];
+    if (p.secondaryDamage?.length) {
+        const sdStr = p.secondaryDamage.map(sd => `+${sd.amount} ${escapeHtml(sd.def.replace(/_Secondary$/i, ''))}`).join(', ');
+        extras.push(`<div class="data-row"><span class="data-label">Sec. Damage</span><span class="data-val">${sdStr}</span></div>`);
+    }
     if (p.secondaryExplosive) {
         extras.push(`<div class="data-row"><span class="data-label">Sec. Blast</span><span class="data-val">${p.secondaryExplosive.damage} ${escapeHtml(p.secondaryExplosive.damageDef)} (R${p.secondaryExplosive.radius}m)</span></div>`);
     }
@@ -41,14 +50,18 @@ function createAmmoCardHtml(ammo) {
         extras.push(`<div class="data-row"><span class="data-label has-tip" data-tip="Silent area-of-effect impact suppression &amp; damage radius.">Damage Radius</span><span class="data-val">${p.damageRadius} cells</span></div>`);
     }
     if (p.fragments?.fragmentList?.length) {
-        const fragsStr = p.fragments.fragmentList.map(f => `${f.count}&times; ${escapeHtml(f.type.replace('Fragment_', ''))}`).join(', ');
-        extras.push(`<div class="data-row"><span class="data-label">Fragments</span><span class="data-val">${fragsStr}</span></div>`);
+        const fragsStr = p.fragments.fragmentList.map(f => escapeHtml(formatFragmentDetailed(f))).join('<br>');
+        extras.push(`<div class="data-row"><span class="data-label has-tip" data-tip="${escapeHtml(STAT_TIPS.FRAGS)}">Fragments</span><span class="data-val">${fragsStr}</span></div>`);
     }
     if (p.airburst) {
         const abDetail = p.airburst.type === 'Altitude'
             ? `Alt ${p.airburst.burstAltitude}m`
             : `Prox ${p.airburst.proximityRadius || 0}c`;
         extras.push(`<div class="data-row"><span class="data-label has-tip" data-tip="${escapeHtml(FEATURE_TIPS['Airburst / Flak'])}">Airburst</span><span class="data-val">${escapeHtml(p.airburst.type || 'Flak')} (${abDetail}, arm ${p.airburst.armingTicks || 0}t)</span></div>`);
+        if (p.airburst.subFragments?.length) {
+            const abFragsStr = p.airburst.subFragments.map(f => escapeHtml(formatFragmentDetailed(f))).join('<br>');
+            extras.push(`<div class="data-row"><span class="data-label has-tip" data-tip="${escapeHtml(STAT_TIPS.FRAGS)}">Airburst Frags</span><span class="data-val">${abFragsStr}</span></div>`);
+        }
     }
     if (p.guided) {
         const vls = p.guided.vlsLaunchAngle ? `VLS ${p.guided.vlsLaunchAngle}° · ` : '';
@@ -116,15 +129,27 @@ function createAmmoMatrixTableHtml(ammunitions) {
             p.shellingProps ? `SHL ${p.shellingProps.range}t` : null,
         ].filter(Boolean).join(' ');
 
+        const allFrags = [
+            ...(p.fragments?.fragmentList || []),
+            ...(p.airburst?.subFragments || []),
+        ];
+        const fragsCell = allFrags.length
+            ? allFrags.map(f => escapeHtml(formatFragmentCompact(f))).join(', ')
+            : '&mdash;';
+        const secDmgStr = (p.secondaryDamage || []).map(sd =>
+            `+${sd.amount} ${escapeHtml(sd.def.replace(/_Secondary$/i, ''))}`
+        ).join(' ');
+
         return `
             <tr>
                 <td><strong>${escapeHtml(ammo.label)}</strong></td>
                 <td>${escapeHtml(ammo.ammoClass)}</td>
                 <td>${p.speed || 0}</td>
-                <td><strong>${p.damageAmountBase || 0}</strong> ${escapeHtml(p.damageDef || '')}</td>
+                <td><strong>${p.damageAmountBase || 0}</strong> ${escapeHtml(p.damageDef || '')}${secDmgStr ? ` <span class="sec-dmg-note">(${secDmgStr})</span>` : ''}</td>
                 <td>${p.armorPenetrationSharp ? p.armorPenetrationSharp + 'mm' : '&mdash;'}</td>
                 <td>${p.armorPenetrationBlunt ? Math.round(p.armorPenetrationBlunt) + ' MPa' : '&mdash;'}</td>
                 <td>${p.explosionRadius ? p.explosionRadius + 'm' : '&mdash;'}</td>
+                <td>${fragsCell}</td>
                 <td>${specials || '&mdash;'}</td>
                 <td>$${ammo.marketValue || 0}</td>
                 <td>${workPerRound ? workPerRound + 't' : '&mdash;'}</td>
@@ -144,6 +169,7 @@ function createAmmoMatrixTableHtml(ammunitions) {
                         <th>SHARP AP</th>
                         <th>BLUNT AP</th>
                         <th>BLAST</th>
+                        <th>FRAGMENTS</th>
                         <th>SPECIAL</th>
                         <th>VALUE</th>
                         <th>WORK/RD</th>

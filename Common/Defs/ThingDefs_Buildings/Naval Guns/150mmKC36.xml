@@ -18,13 +18,13 @@
 		</graphicData>
 		<uiIconPath>Things/Icons/M150mmKC36_MenuIcon</uiIconPath>
 		<statBases>
-			<MaxHitPoints>2640</MaxHitPoints>
+			<MaxHitPoints>1640</MaxHitPoints>
 			<WorkToBuild>60000</WorkToBuild>
 			<Mass>1</Mass>
 			<Bulk>1</Bulk>
 		</statBases>
 		<costList>
-			<Steel>1100</Steel>
+			<Steel>1000</Steel>
 			<ComponentIndustrial>15</ComponentIndustrial>
 			<Plasteel>40</Plasteel>
 			<ComponentSpacer>5</ComponentSpacer>
@@ -112,7 +112,7 @@
 		<interactionCellOffset>(2,0,-2)</interactionCellOffset>
 		<modExtensions>
 			<li Class="CombatExtended.NonSnapTurretExtension">
-				<speed>0.4</speed>
+				<speed>0.35</speed>
 				<preferedAngleRange>30</preferedAngleRange>
 				<angleWeightMultiplier>1.5</angleWeightMultiplier>
 				<minAngleWeight>0.1</minAngleWeight>

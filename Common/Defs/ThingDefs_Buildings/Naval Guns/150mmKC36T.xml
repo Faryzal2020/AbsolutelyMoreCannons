@@ -24,9 +24,9 @@
 			<Bulk>1</Bulk>
 		</statBases>
 		<costList>
-			<Steel>1400</Steel>
+			<Steel>1200</Steel>
 			<ComponentIndustrial>20</ComponentIndustrial>
-			<Plasteel>100</Plasteel>
+			<Plasteel>50</Plasteel>
 			<ComponentSpacer>5</ComponentSpacer>
 		</costList>
 		<building>

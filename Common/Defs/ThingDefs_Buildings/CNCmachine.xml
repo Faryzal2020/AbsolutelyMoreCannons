@@ -123,11 +123,7 @@
 		<li>Machining</li>
     </researchPrerequisites>
     <designationCategory>Misc</designationCategory>
-    <minifiedDef>MinifiedThing</minifiedDef>
     <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
-    <thingCategories>
-    	<li>BuildingsMisc</li>
-    </thingCategories>
     <comps>
 		<li Class="CompProperties_Power">
 			<compClass>CompPowerTrader</compClass>

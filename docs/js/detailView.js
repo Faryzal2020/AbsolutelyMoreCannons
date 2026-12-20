@@ -2,7 +2,14 @@
    AMC-CE Web Wiki - Detail Modal View Renderer Component
    ========================================================================== */
 
-import { getThumbnailHtml, escapeHtml } from './dataLoader.js';
+import {
+    getThumbnailHtml,
+    escapeHtml,
+    formatCostItemFull,
+    formatSec,
+    getReloadInfo,
+    getCycleInfo,
+} from './dataLoader.js';
 import { renderAmmoTab } from './ammoView.js';
 import { FEATURE_TIPS, STAT_TIPS } from './tooltip.js';
 
@@ -171,8 +178,8 @@ function renderOverviewTab() {
     const op = t.specialized?.operation || {};
 
     const costsHtml = Object.entries(c.costList || {}).map(([item, count]) => `
-        <div class="cost-chip">
-            <span class="cost-chip-item">${escapeHtml(item)}</span>
+        <div class="cost-chip" data-tip="${escapeHtml(item)}">
+            <span class="cost-chip-item">${escapeHtml(formatCostItemFull(item))}</span>
             <span class="cost-chip-count">&times;${count}</span>
         </div>
     `).join('');
@@ -235,15 +242,47 @@ function renderBallisticsTab() {
     const rangeStr = verb.minRange ? `${verb.minRange} &ndash; ${verb.range} cells` : `${verb.range || 0} cells`;
     const rpmStr = verb.calculatedRPM ? `${verb.calculatedRPM} RPM` : '&mdash;';
     const chargesStr = (modeData.chargeSpeeds || []).length ? modeData.chargeSpeeds.join(', ') : 'Fixed';
+    const reloadInfo = getReloadInfo(modeData);
+    const cycleInfo = getCycleInfo(modeData, spec);
+
+    const reloadValStr = reloadInfo.isMagazine
+        ? (reloadInfo.oneAtATime
+            ? `${formatSec(reloadInfo.rld)} / rd (${reloadInfo.modeFull} &middot; ${formatSec(reloadInfo.fullReloadSec)} full)`
+            : `${formatSec(reloadInfo.rld)} (${reloadInfo.modeFull})`)
+        : `${formatSec(reloadInfo.rld)} / rd (${reloadInfo.modeFull})`;
+
+    const tiersHtml = cycleInfo.tiers.length
+        ? `<div class="cycle-tiers">${cycleInfo.tiers.map(tier => `
+            <div class="cycle-tier-chip" data-tip="${escapeHtml(`${tier.label}: ${tier.breakdown} = ${tier.total}`)}">
+                <span class="cycle-tier-lbl">${escapeHtml(tier.label)}</span>
+                <span class="cycle-tier-val">${escapeHtml(tier.total)}</span>
+            </div>
+        `).join('')}</div>`
+        : '';
+
+    const shellingRow = spec.shellingProps?.range > 0
+        ? row('Shelling Range', `${spec.shellingProps.range} world tiles (${spec.shellingProps.tilesPerTick} t/tick)`, STAT_TIPS.SHELLING)
+        : '';
 
     container.innerHTML = `
+        <div class="cycle-banner-panel" data-tip="${escapeHtml(cycleInfo.tip)}">
+            <div class="cycle-banner-head">
+                <span class="detail-panel-title" style="margin-bottom:0;padding-bottom:0;border-bottom:none;">TOTAL FIRING CYCLE (${currentMode.toUpperCase()})</span>
+                <span class="cycle-banner-total">${escapeHtml(cycleInfo.summary)}</span>
+            </div>
+            <div class="cycle-banner-formula">${escapeHtml(cycleInfo.detailFormula)}</div>
+            ${tiersHtml}
+        </div>
+
         <div class="detail-grid">
             <div class="detail-panel">
                 <div class="detail-panel-title">FIRE CONTROL (${currentMode.toUpperCase()})</div>
                 ${row('Range', rangeStr)}
-                ${row('Warmup', `${verb.warmupTime || 0} s`)}
+                ${shellingRow}
+                ${row('Warmup (Aiming)', `${verb.warmupTime || 0} s`)}
                 ${row('Turret Cooldown', `${modeData.turretCooldown || 0} s`, STAT_TIPS.CD)}
-                ${row('Magazine / Reload', `${modeData.magazineSize || 0} rds / ${modeData.reloadTime || 0} s`, `${STAT_TIPS.MAG} ${STAT_TIPS.RLD}`)}
+                ${row('Magazine', escapeHtml(reloadInfo.magLabel), STAT_TIPS.MAG)}
+                ${row('Reload', reloadValStr, reloadInfo.tip)}
                 ${row('Burst Count', `${verb.burstShotCount || 1} shots`)}
                 ${row('Shot Interval', `${verb.ticksBetweenBurstShots || 0} ticks (${((verb.ticksBetweenBurstShots || 0) / 60).toFixed(2)} s)`)}
                 ${row('Cyclic RoF', rpmStr)}

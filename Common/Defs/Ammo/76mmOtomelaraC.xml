@@ -18,6 +18,7 @@
 			<Ammo_76mmOtomelaraC_SAP>Bullet_76mmOtomelaraC_SAP</Ammo_76mmOtomelaraC_SAP>
 			<Ammo_76mmOtomelaraC_Airburst>Bullet_76mmOtomelaraC_Airburst</Ammo_76mmOtomelaraC_Airburst>
 			<Ammo_76mmOtomelaraC_Guided>Bullet_76mmOtomelaraC_Guided</Ammo_76mmOtomelaraC_Guided>
+			<Ammo_76mmOtomelaraC_GuidedFirefoam>Bullet_76mmOtomelaraC_GuidedFirefoam</Ammo_76mmOtomelaraC_GuidedFirefoam>
 		</ammoTypes>
 		<isMortarAmmoSet>true</isMortarAmmoSet>
 	</CombatExtended.AmmoSetDef>
@@ -30,6 +31,7 @@
 			<Ammo_76mmOtomelaraC_SAP>Bullet_76mmOtomelaraC_indirect_SAP</Ammo_76mmOtomelaraC_SAP>
 			<Ammo_76mmOtomelaraC_Airburst>Bullet_76mmOtomelaraC_indirect_Airburst</Ammo_76mmOtomelaraC_Airburst>
 			<Ammo_76mmOtomelaraC_Guided>Bullet_76mmOtomelaraC_indirect_Guided</Ammo_76mmOtomelaraC_Guided>
+			<Ammo_76mmOtomelaraC_GuidedFirefoam>Bullet_76mmOtomelaraC_indirect_GuidedFirefoam</Ammo_76mmOtomelaraC_GuidedFirefoam>
 		</ammoTypes>
 		<isMortarAmmoSet>true</isMortarAmmoSet>
 	</CombatExtended.AmmoSetDef>
@@ -38,7 +40,8 @@
 
 	<ThingDef Class="CombatExtended.AmmoDef" Name="Ammo76mmOtomelaraCBase" ParentName="MediumAmmoBase" Abstract="True">
 		<description>Ammunitions for 76mm/62 weapon type</description>
-		<tradeTags>
+		<tradeTags Inherit="False">
+			<li>CE_AmmoInjector</li>
 			<li>CE_AutoEnableTrade</li>
 			<li>CE_AutoEnableCrafting_CNCmachine</li>
 			<li>CE_AutoEnableCrafting_TableMachining</li>
@@ -69,6 +72,9 @@
 	  	ArmorPiercing, Sabot, IncendiaryAP, ExplosiveAP, IncendiaryFuel, GrenadeHE, GrenadeIncendiary, RocketHEAT, Antigrain, RadiationIonising -->
 		<isMortarAmmo>true</isMortarAmmo>
 		<detonateProjectile>Bullet_76mmOtomelaraC_HE</detonateProjectile>
+		<tradeTags>
+			<li>AMC_Ammo_NavalMedium</li>
+		</tradeTags>
 	</ThingDef>
 
 	<ThingDef Class="CombatExtended.AmmoDef" ParentName="Ammo76mmOtomelaraCBase">
@@ -88,6 +94,9 @@
 	  	ArmorPiercing, Sabot, IncendiaryAP, ExplosiveAP, IncendiaryFuel, GrenadeHE, GrenadeIncendiary, RocketHEAT, Antigrain, RadiationIonising -->
 		<isMortarAmmo>true</isMortarAmmo>
 		<detonateProjectile>Bullet_76mmOtomelaraC_SAP</detonateProjectile>
+		<tradeTags>
+			<li>AMC_Ammo_NavalMedium</li>
+		</tradeTags>
 	</ThingDef>
 
 	<ThingDef Class="CombatExtended.AmmoDef" ParentName="Ammo76mmOtomelaraCBase">
@@ -105,6 +114,9 @@
 		<ammoClass>GrenadeHETF</ammoClass>
 		<isMortarAmmo>true</isMortarAmmo>
 		<detonateProjectile>Bullet_76mmOtomelaraC_Airburst</detonateProjectile>
+		<tradeTags>
+			<li>AMC_Ammo_NavalMedium</li>
+		</tradeTags>
 	</ThingDef>
 
 	<ThingDef Class="CombatExtended.AmmoDef" ParentName="Ammo76mmOtomelaraCBase">
@@ -122,6 +134,29 @@
 		<ammoClass>AMC_Guided</ammoClass>
 		<isMortarAmmo>true</isMortarAmmo>
 		<detonateProjectile>Bullet_76mmOtomelaraC_Guided</detonateProjectile>
+		<tradeTags>
+			<li>AMC_Ammo_Guided</li>
+		</tradeTags>
+	</ThingDef>
+
+	<ThingDef Class="CombatExtended.AmmoDef" ParentName="Ammo76mmOtomelaraCBase">
+		<defName>Ammo_76mmOtomelaraC_GuidedFirefoam</defName>
+		<label>76x636mm (Guided Firefoam)</label>
+		<graphicData>
+			<texPath>Things/Projectile/76mmOtomelaraCFF</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<statBases>
+			<MarketValue>105.00</MarketValue>
+			<Mass>12.34</Mass>
+			<Bulk>12.32</Bulk>
+		</statBases>
+		<ammoClass>AMC_GuidedFoam</ammoClass>
+		<isMortarAmmo>true</isMortarAmmo>
+		<detonateProjectile>Bullet_76mmOtomelaraC_GuidedFirefoam</detonateProjectile>
+		<tradeTags>
+			<li>AMC_Ammo_Guided</li>
+		</tradeTags>
 	</ThingDef>
 
 	<!-- ================== Projectiles ================== -->
@@ -291,6 +326,36 @@
 				<sootScaleMultiplier>1.0</sootScaleMultiplier>
 			</li>
 		</modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="Base76mmOtomelaraCBullet">
+		<defName>Bullet_76mmOtomelaraC_GuidedFirefoam</defName>
+		<label>76x636mm shell (Guided Firefoam)</label>
+		<thingClass>CombatExtended.ProjectileCE_Explosive</thingClass>
+		<graphicData>
+			<texPath>Things/Projectile/FinShell</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<projectile Class="AbsolutelyMoreCannons.ProjectilePropertiesCE">
+			<soundExplode>Explosion_EMP</soundExplode>
+			<screenShakeFactor>0.1</screenShakeFactor>
+			<speed>168</speed>
+			<damageDef>Extinguish</damageDef>
+			<suppressionFactor>0.0</suppressionFactor>
+			<dangerFactor>0.0</dangerFactor>
+			<explosionRadius>4.5</explosionRadius>
+			<gravityFactor>5</gravityFactor>
+			<postExplosionSpawnThingDef>Filth_FireFoam</postExplosionSpawnThingDef>
+			<postExplosionSpawnChance>1</postExplosionSpawnChance>
+			<postExplosionSpawnThingCount>3</postExplosionSpawnThingCount>
+			<applyDamageToExplosionCellsNeighbors>true</applyDamageToExplosionCellsNeighbors>
+			<explosionEffect>ExtinguisherExplosion</explosionEffect>
+			<guidanceOnDescending>true</guidanceOnDescending>
+			<homingAcceleration>0.15</homingAcceleration>
+			<retargetRadius>20</retargetRadius>
+			<trajectoryWorker>AbsolutelyMoreCannons.VLSTrajectoryWorker</trajectoryWorker>
+			<guidanceDelay>1</guidanceDelay>
+		</projectile>
 	</ThingDef>
 
 	<!-- ================== Indirect ================== -->
@@ -471,6 +536,47 @@
 		</modExtensions>
 	</ThingDef>
 
+	<ThingDef ParentName="Base76mmOtomelaraCIndirectBullet">
+		<defName>Bullet_76mmOtomelaraC_indirect_GuidedFirefoam</defName>
+		<label>76x636mm shell (Guided Firefoam)</label>
+		<thingClass>CombatExtended.ProjectileCE_Explosive</thingClass>
+		<graphicData>
+			<texPath>Things/Projectile/FinShell</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<projectile Class="AbsolutelyMoreCannons.ProjectilePropertiesCE">
+			<speed>0</speed>
+			<flyOverhead>true</flyOverhead>
+			<dropsCasings>true</dropsCasings>
+			<casingMoteDefname>AMC_Casing_76mm</casingMoteDefname>
+			<soundAmbient>MortarRound_Ambient</soundAmbient>
+			<soundImpactAnticipate>AMC_Directfire_PreImpact</soundImpactAnticipate>
+			<soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
+			<gravityFactor>5</gravityFactor>
+			<shellingProps>
+				<tilesPerTick>0.15</tilesPerTick>
+				<range>80</range>
+				<damage>0</damage>
+			</shellingProps>
+			<soundExplode>Explosion_EMP</soundExplode>
+			<screenShakeFactor>0.1</screenShakeFactor>
+			<damageDef>Extinguish</damageDef>
+			<suppressionFactor>0.0</suppressionFactor>
+			<dangerFactor>0.0</dangerFactor>
+			<explosionRadius>4.5</explosionRadius>
+			<postExplosionSpawnThingDef>Filth_FireFoam</postExplosionSpawnThingDef>
+			<postExplosionSpawnChance>1</postExplosionSpawnChance>
+			<postExplosionSpawnThingCount>3</postExplosionSpawnThingCount>
+			<applyDamageToExplosionCellsNeighbors>true</applyDamageToExplosionCellsNeighbors>
+			<explosionEffect>ExtinguisherExplosion</explosionEffect>
+			<guidanceOnDescending>true</guidanceOnDescending>
+			<homingAcceleration>0.15</homingAcceleration>
+			<retargetRadius>20</retargetRadius>
+			<trajectoryWorker>AbsolutelyMoreCannons.VLSTrajectoryWorker</trajectoryWorker>
+			<guidanceDelay>4</guidanceDelay>
+		</projectile>
+	</ThingDef>
+
 	<!-- ==================== Recipes ========================== -->
 
 	<RecipeDef ParentName="AdvancedAmmoRecipeBase">
@@ -638,6 +744,52 @@
 			<Ammo_76mmOtomelaraC_Guided>10</Ammo_76mmOtomelaraC_Guided>
 		</products>
 		<workAmount>39600</workAmount>
+	</RecipeDef>
+
+	<RecipeDef ParentName="AdvancedAmmoRecipeBase">
+		<defName>MakeAmmo_76mmOtomelaraC_GuidedFirefoam</defName>
+		<label>make 76x636mm (Guided Firefoam) ammo x10</label>
+		<description>Craft 10 76x636mm (Guided Firefoam).</description>
+		<jobString>Making 76x636mm (Guided Firefoam).</jobString>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Steel</li>
+					</thingDefs>
+				</filter>
+				<count>248</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentIndustrial</li>
+					</thingDefs>
+				</filter>
+				<count>20</count>
+			</li>
+			<li>
+				<filter>
+					<categories>
+						<li>MeatRaw</li>
+					</categories>
+				</filter>
+				<count>20</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Steel</li>
+				<li>ComponentIndustrial</li>
+			</thingDefs>
+			<categories>
+				<li>MeatRaw</li>
+			</categories>
+		</fixedIngredientFilter>
+		<products>
+			<Ammo_76mmOtomelaraC_GuidedFirefoam>10</Ammo_76mmOtomelaraC_GuidedFirefoam>
+		</products>
+		<workAmount>37600</workAmount>
 	</RecipeDef>
 
 </Defs>

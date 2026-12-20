@@ -52,6 +52,8 @@
 				<muzzleVelocity>20</muzzleVelocity> <!-- cells per second initial velocity -->
 				<muzzleVelDuration>30~40</muzzleVelDuration> <!-- ticks for directional motion before transitioning to wind -->
 				<directionCone>4</directionCone>
+				<muzzleSmokeGrowth>8</muzzleSmokeGrowth> <!-- ticks required -->
+				<muzzleParticleSizeStart>1</muzzleParticleSizeStart>
 				<muzzleParticleSize>3~5</muzzleParticleSize> <!-- size multiplier (1.0 = default) -->
 				<muzzleSpawnDelay>1</muzzleSpawnDelay> <!-- ticks to delay spawn after firing -->
 				
@@ -75,7 +77,7 @@
 				<shockwaveEnabled>true</shockwaveEnabled>
 				<shockwaveFleckDef>AMC_ShockwaveSmoke</shockwaveFleckDef>
 				<shockwaveRadius>5</shockwaveRadius> <!-- radius in cells -->
-				<shockwaveDensity>50</shockwaveDensity> <!-- number of particles in the ring -->
+				<shockwaveDensity>30</shockwaveDensity> <!-- number of particles in the ring -->
 				<shockwaveOffset>(0, 0, 5)</shockwaveOffset> <!-- offset in cells (x, y, z) from turret center -->
 				<shockwaveParticleSize>1.5</shockwaveParticleSize> <!-- size multiplier (1.0 = default) -->
 				<shockwaveFadeOutSpeed>0.5</shockwaveFadeOutSpeed> <!-- fade out speed multiplier (1.0 = default) -->
@@ -127,7 +129,7 @@
 			<li Class="AbsolutelyMoreCannons.TurretBarrelExtension">
 				<barrelHeight>3</barrelHeight>
 				<controlMode>MachineActuated</controlMode>
-				<actuatorStrength>2.8</actuatorStrength>
+				<actuatorStrength>7</actuatorStrength>
 				<turretHeadWeight>8.0</turretHeadWeight>
 				<barrelGraphic>
 					<texPath>Things/Building/M30mmGAU8Avenger_Barrel</texPath>
@@ -226,7 +228,7 @@
 				<defaultProjectile>Bullet_30x173mmNATO_AP</defaultProjectile>
 				<warmupTime>0.3</warmupTime>
         		<minRange>5</minRange>
-				<range>110</range>
+				<range>300</range>
 				<!--<soundCast>AMC_Vulcan_Shot</soundCast> Replaced with AMC_Vulcan_BurstLoop -->
 				<soundCastTail>GunTail_Heavy</soundCastTail>
 				<muzzleFlashScale>1</muzzleFlashScale>
@@ -236,7 +238,7 @@
 				<!-- <ticksBetweenBurstShots>24</ticksBetweenBurstShots> Disabled for rotary gun-->
 				<!--<burstShotCount>8</burstShotCount> Disabled for rotary gun-->
 				<recoilPattern>Mounted</recoilPattern>
-		    	<ignorePartialLoSBlocker>false</ignorePartialLoSBlocker> <!--
+		    	<ignorePartialLoSBlocker>true</ignorePartialLoSBlocker> <!--
 				<requireLineOfSight>false</requireLineOfSight>
 				<circularError>10</circularError>
 				<indirectFirePenalty>0.125</indirectFirePenalty>
@@ -249,7 +251,7 @@
 				<hasStandardCommand>true</hasStandardCommand>
 				<defaultProjectile>Bullet_30x173mmNATO_AP</defaultProjectile>
 				<warmupTime>0.3</warmupTime>
-				<range>75</range>  <!-- Detection range for incoming projectiles -->
+				<range>300</range>
 				<ticksBetweenBurstShots>24</ticksBetweenBurstShots>
 				<burstShotCount>16</burstShotCount>
 				<recoilPattern>Mounted</recoilPattern>
@@ -266,7 +268,7 @@
 				<hasStandardCommand>true</hasStandardCommand>
 				<defaultProjectile>Bullet_30x173mmNATO_AP</defaultProjectile>
 				<warmupTime>0.3</warmupTime>
-				<range>75</range>
+				<range>300</range>
 				<ticksBetweenBurstShots>24</ticksBetweenBurstShots>
 				<burstShotCount>16</burstShotCount>
 				<recoilPattern>Mounted</recoilPattern>
@@ -339,6 +341,13 @@
 				<pitchDarkGlowThreshold>0.05</pitchDarkGlowThreshold>
 				<litPenaltyMultiplier>0</litPenaltyMultiplier>
 				<darkPenaltyMultiplier>0.35</darkPenaltyMultiplier>
+			</li>
+			<li Class="AbsolutelyMoreCannons.TurretProjectileOverrideExtension">
+				<texPath>Things/Projectile/Tracer_Red</texPath>
+				<graphicClass>Graphic_Random</graphicClass>
+				<drawSize>1.3</drawSize>
+				<castShadow>false</castShadow>
+				<speed>100</speed>
 			</li>
 		</modExtensions>
 	</ThingDef>

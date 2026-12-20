@@ -109,10 +109,6 @@
     <tradeTags>
       <li>CE_Turret</li>
     </tradeTags>
-    <minifiedDef>MinifiedThing</minifiedDef>
-    <thingCategories>
-      <li>AMCTurrets</li>
-    </thingCategories>
   </ThingDef>
 
   <ThingDef Name="AMCTurretMannedBase" ParentName="AMCTurretBase" Abstract="True">

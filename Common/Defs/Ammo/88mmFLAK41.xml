@@ -24,11 +24,13 @@
 
 	<ThingDef Class="CombatExtended.AmmoDef" Name="Ammo88mmFLAK41Base" ParentName="MediumAmmoBase" Abstract="True">
 		<description>Ammunitions for 8.8cm L72 weapon type</description>
-		<tradeTags>
+		<tradeTags Inherit="False">
+			<li>CE_AmmoInjector</li>
 			<li>CE_AutoEnableTrade</li>
 			<li>CE_AutoEnableCrafting_CNCmachine</li>
 			<li>CE_AutoEnableCrafting_TableMachining</li>
 			<li MayRequire="AMandRP10.ND">CE_AutoEnableCrafting_ArtilleryMachining</li>
+			<li>AMC_Ammo_CannonLight</li>
 		</tradeTags>
 		<thingCategories>
 			<li>Ammo88mmFLAK41Shells</li>

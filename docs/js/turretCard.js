@@ -2,7 +2,17 @@
    AMC-CE Web Wiki - Compact Turret Card Renderer (Right-Side North Thumbnail)
    ========================================================================== */
 
-import { getThumbnailHtml, escapeHtml, formatCompactNum } from './dataLoader.js';
+import {
+    getThumbnailHtml,
+    escapeHtml,
+    formatCompactNum,
+    formatCostItemShort,
+    formatCostItemFull,
+    formatFragmentCompact,
+    formatFragmentDetailed,
+    getReloadInfo,
+    getCycleInfo,
+} from './dataLoader.js';
 import { FEATURE_TIPS, STAT_TIPS } from './tooltip.js';
 
 /**
@@ -21,7 +31,6 @@ export function createTurretCard(turret, onSelectCard) {
     const direct = turret.modes?.direct;
     const indirect = turret.modes?.indirect;
     const activeMode = direct || indirect || {};
-    const verb = activeMode.verb || {};
 
     const safeLabel = escapeHtml(turret.label);
 
@@ -37,27 +46,32 @@ export function createTurretCard(turret, onSelectCard) {
             ? `<span class="micro-stamp" data-tip="Indirect artillery fire mode only.">IND</span>`
             : '';
 
-    // Range & cadence strip
+    // Range & cadence strip (includes DIR, IND, SHL shelling range, BST/RPM, TRV)
     const rangeHtml = buildRangeStrip(direct, indirect, spec);
 
     // Protection concise value + tooltip
     const protInfo = getProtectionSummary(spec);
 
+    // Reload & Magazine info (explicit Full Mag vs Each Rd)
+    const reloadInfo = getReloadInfo(activeMode);
+
     // Compact 4x2 specs
     const hpStr = formatCompactNum(c.maxHitPoints || 0);
     const workStr = formatCompactNum(c.workToBuild || 0);
-    const steelStr = c.steelCost ? formatCompactNum(c.steelCost) : '—';
     const powerStr = c.basePowerConsumption > 0 ? `${c.basePowerConsumption}W` : '0W';
-    const magRldStr = activeMode.magazineSize
-        ? `${activeMode.magazineSize}/${activeMode.reloadTime ?? 0}s`
-        : '—';
-    const cdStr = `${activeMode.turretCooldown ?? 0}s`;
     const sizeStr = Array.isArray(c.size) ? `${c.size[0]}×${c.size[1]}` : '3×3';
+    const cdStr = `${activeMode.turretCooldown ?? 0}s`;
 
-    // Compact shell list (top 3)
-    const ammoHtml = buildCompactAmmoList(turret.ammunition);
+    // Cycle strip (total cycle = warmup + burst + CD, or reload + warmup for non-mag)
+    const cycleHtml = buildCycleStrip(direct, indirect, spec);
 
-    // Concise system tags with tooltips (no verbose text!)
+    // Full construction costlist strip
+    const costHtml = buildCostStrip(c.costList);
+
+    // Full shell list with ammo set label, shelling range, and fragments + damages
+    const ammoHtml = buildCompactAmmoList(turret.ammunition, turret.ammoSetLabel);
+
+    // Concise system tags with tooltips
     const sysTagsHtml = buildSystemTags(turret);
 
     // Right-side AMC-layered North-facing thumbnail (50% zoomed in via CSS)
@@ -87,26 +101,28 @@ export function createTurretCard(turret, onSelectCard) {
                 <div class="kv-cell" data-tip="${escapeHtml(STAT_TIPS.WORK)}">
                     <span class="kv-k">WORK</span><span class="kv-v">${workStr}</span>
                 </div>
-                <div class="kv-cell" data-tip="${escapeHtml(STAT_TIPS.STEEL)}">
-                    <span class="kv-k">STEEL</span><span class="kv-v">${steelStr}</span>
-                </div>
                 <div class="kv-cell" data-tip="${escapeHtml(STAT_TIPS.PWR)}">
                     <span class="kv-k">PWR</span><span class="kv-v">${powerStr}</span>
                 </div>
-                <div class="kv-cell" data-tip="${escapeHtml(STAT_TIPS.MAG + ' / ' + STAT_TIPS.RLD)}">
-                    <span class="kv-k">MAG/RLD</span><span class="kv-v">${magRldStr}</span>
+                <div class="kv-cell" data-tip="${escapeHtml(STAT_TIPS.SIZE)}">
+                    <span class="kv-k">SIZE</span><span class="kv-v">${sizeStr}</span>
+                </div>
+                <div class="kv-cell" data-tip="${escapeHtml(STAT_TIPS.MAG)}">
+                    <span class="kv-k">MAG</span><span class="kv-v">${escapeHtml(reloadInfo.magLabel)}</span>
+                </div>
+                <div class="kv-cell" data-tip="${escapeHtml(reloadInfo.tip)}">
+                    <span class="kv-k">RELOAD</span><span class="kv-v">${escapeHtml(reloadInfo.rldShort)} <span class="rld-mode-tag">${escapeHtml(reloadInfo.modeTag)}</span></span>
                 </div>
                 <div class="kv-cell" data-tip="${escapeHtml(STAT_TIPS.CD)}">
                     <span class="kv-k">CD</span><span class="kv-v">${cdStr}</span>
-                </div>
-                <div class="kv-cell" data-tip="${escapeHtml(STAT_TIPS.SIZE)}">
-                    <span class="kv-k">SIZE</span><span class="kv-v">${sizeStr}</span>
                 </div>
                 <div class="kv-cell" data-tip="${escapeHtml(protInfo.tip)}">
                     <span class="kv-k">CREW</span><span class="kv-v">${escapeHtml(protInfo.val)}</span>
                 </div>
             </div>
 
+            ${cycleHtml}
+            ${costHtml}
             ${ammoHtml}
 
             <div class="card-sys-row">
@@ -157,6 +173,9 @@ function buildRangeStrip(direct, indirect, spec) {
         const rng = v.minRange > 0 ? `${v.minRange}–${v.range}c` : `${v.range || 0}c`;
         items.push(`<span class="rng-seg" data-tip="Indirect high-arc artillery range in map cells."><b>IND</b> ${rng}</span>`);
     }
+    if (spec.shellingProps?.range > 0) {
+        items.push(`<span class="rng-seg rng-seg-accent" data-tip="Cross-map shelling range: ${spec.shellingProps.range} world tiles (${spec.shellingProps.tilesPerTick} tiles/tick)."><b>SHL</b> ${spec.shellingProps.range}t</span>`);
+    }
 
     // Burst / RPM
     const primaryVerb = (direct || indirect)?.verb || {};
@@ -203,40 +222,120 @@ function getProtectionSummary(spec) {
     };
 }
 
-function buildCompactAmmoList(ammunitions) {
+function buildCycleStrip(direct, indirect, spec) {
+    const dCycle = direct ? getCycleInfo(direct, spec) : null;
+    const iCycle = indirect ? getCycleInfo(indirect, spec) : null;
+
+    if (!dCycle && !iCycle) return '';
+
+    const bothDistinct = dCycle && iCycle && (dCycle.summary !== iCycle.summary || dCycle.formula !== iCycle.formula);
+    if (bothDistinct) {
+        return `
+            <div class="card-info-strip card-cycle-strip" data-tip="${escapeHtml(`Direct: ${dCycle.tip} | Indirect: ${iCycle.tip}`)}">
+                <span class="strip-lbl">CYCLE</span>
+                <span class="strip-val">
+                    <b>DIR</b> ${escapeHtml(dCycle.summary)} <span class="strip-sub">(${escapeHtml(dCycle.formula)})</span>
+                    <span class="strip-sep">&middot;</span>
+                    <b>IND</b> ${escapeHtml(iCycle.summary)} <span class="strip-sub">(${escapeHtml(iCycle.formula)})</span>
+                </span>
+            </div>
+        `;
+    }
+
+    const cycle = dCycle || iCycle;
+    const modeNote = cycle.isNonMag ? ' <span class="cycle-mode-pill">NO MAG</span>' : '';
+    return `
+        <div class="card-info-strip card-cycle-strip" data-tip="${escapeHtml(cycle.tip)}">
+            <span class="strip-lbl">CYCLE</span>
+            <span class="strip-val">
+                <strong>${escapeHtml(cycle.summary)}</strong>
+                <span class="strip-sub">(${escapeHtml(cycle.formula)})</span>${modeNote}
+            </span>
+        </div>
+    `;
+}
+
+function buildCostStrip(costList) {
+    const entries = Object.entries(costList || {});
+    if (!entries.length) return '';
+
+    const fullTip = entries.map(([k, v]) => `${formatCostItemFull(k)} ×${v}`).join(', ');
+    const itemsHtml = entries.map(([k, v]) =>
+        `<span class="cost-inline-item" data-tip="${escapeHtml(`${formatCostItemFull(k)}: ${v}`)}"><strong>${formatCompactNum(v)}</strong> ${escapeHtml(formatCostItemShort(k))}</span>`
+    ).join('<span class="strip-sep">&middot;</span>');
+
+    return `
+        <div class="card-info-strip card-cost-strip" data-tip="${escapeHtml(`Construction Cost: ${fullTip}`)}">
+            <span class="strip-lbl">COST</span>
+            <span class="strip-val cost-inline-list">${itemsHtml}</span>
+        </div>
+    `;
+}
+
+function buildCompactAmmoList(ammunitions, ammoSetLabel) {
     if (!ammunitions || ammunitions.length === 0) return '';
 
-    const rows = ammunitions.slice(0, 3).map(ammo => {
+    const headerHtml = ammoSetLabel
+        ? `<div class="ammo-mini-head"><span class="strip-lbl">AMMO</span><span class="ammo-set-name">${escapeHtml(ammoSetLabel)}</span></div>`
+        : '';
+
+    const rows = ammunitions.map(ammo => {
         const p = ammo.projectile || {};
         const dmg = p.damageAmountBase || 0;
         const ap = p.armorPenetrationSharp ? `${p.armorPenetrationSharp}mm` : null;
         const rad = p.explosionRadius ? `R${p.explosionRadius}` : null;
+        const secDmg = (p.secondaryDamage || []).map(sd =>
+            `+${sd.amount} ${sd.def.replace(/_Secondary$/i, '')}`
+        ).join(' ');
 
         const flags = [];
         if (p.nuclear) flags.push(`<span class="ammo-flag" data-tip="${escapeHtml(FEATURE_TIPS['Nuclear'])}">NUK</span>`);
         if (p.airburst) flags.push(`<span class="ammo-flag" data-tip="Airburst (${escapeHtml(p.airburst.type || 'Flak')})">AB</span>`);
         if (p.guided) flags.push(`<span class="ammo-flag" data-tip="${escapeHtml(FEATURE_TIPS['Guided / VLS'])}">GLD</span>`);
-        if (p.shellingProps) flags.push(`<span class="ammo-flag" data-tip="Cross-map shelling up to ${p.shellingProps.range} world tiles.">SHL</span>`);
+        if (p.shellingProps) flags.push(`<span class="ammo-flag" data-tip="Cross-map shelling up to ${p.shellingProps.range} world tiles (${p.shellingProps.tilesPerTick} t/tick).">SHL ${p.shellingProps.range}t</span>`);
 
         const shortName = shortenAmmoLabel(ammo.label, ammo.ammoClass);
-        const metrics = [`${dmg} ${p.damageDef || ''}`.trim(), ap, rad].filter(Boolean).join(' · ');
+        const primaryMetric = dmg > 0 ? `${dmg} ${p.damageDef || ''}`.trim() : (p.airburst ? 'Airburst' : `${p.damageDef || '0'}`);
+        const metrics = [primaryMetric, secDmg || null, ap, rad].filter(Boolean).join(' · ');
+
+        // Fragments & airburst sub-fragments with damages
+        const fragLines = [];
+        const stdFrags = p.fragments?.fragmentList || [];
+        if (stdFrags.length) {
+            const compact = stdFrags.map(formatFragmentCompact).join(', ');
+            const detailed = stdFrags.map(formatFragmentDetailed).join('; ');
+            fragLines.push(`
+                <div class="ammo-frag-sub" data-tip="${escapeHtml(`Fragments: ${detailed}`)}">
+                    <span class="frag-tag">FRAGS</span> ${escapeHtml(compact)}
+                </div>
+            `);
+        }
+        const abFrags = p.airburst?.subFragments || [];
+        if (abFrags.length) {
+            const compact = abFrags.map(formatFragmentCompact).join(', ');
+            const detailed = abFrags.map(formatFragmentDetailed).join('; ');
+            fragLines.push(`
+                <div class="ammo-frag-sub" data-tip="${escapeHtml(`Airburst Fragments: ${detailed}`)}">
+                    <span class="frag-tag">AB FRAGS</span> ${escapeHtml(compact)}
+                </div>
+            `);
+        }
 
         return `
-            <div class="ammo-mini-row">
-                <span class="ammo-mini-name" data-tip="${escapeHtml(ammo.label)} (${escapeHtml(ammo.ammoClass)})">${escapeHtml(shortName)}</span>
-                <span class="ammo-mini-right">
-                    ${flags.join('')}
-                    <span class="ammo-mini-val">${escapeHtml(metrics)}</span>
-                </span>
+            <div class="ammo-mini-entry">
+                <div class="ammo-mini-row">
+                    <span class="ammo-mini-name" data-tip="${escapeHtml(ammo.label)} (${escapeHtml(ammo.ammoClass)})">${escapeHtml(shortName)}</span>
+                    <span class="ammo-mini-right">
+                        ${flags.join('')}
+                        <span class="ammo-mini-val">${escapeHtml(metrics)}</span>
+                    </span>
+                </div>
+                ${fragLines.join('')}
             </div>
         `;
     }).join('');
 
-    const extra = ammunitions.length > 3
-        ? `<div class="ammo-mini-more">+${ammunitions.length - 3} more shell types</div>`
-        : '';
-
-    return `<div class="card-ammo-mini">${rows}${extra}</div>`;
+    return `<div class="card-ammo-mini">${headerHtml}${rows}</div>`;
 }
 
 function shortenAmmoLabel(label, ammoClass) {

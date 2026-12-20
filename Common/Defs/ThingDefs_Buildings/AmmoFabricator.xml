@@ -191,6 +191,12 @@
             <equivalenceValue>1.0</equivalenceValue>
             <canSubstitute>true</canSubstitute>
           </li>
+          <li>
+            <thingCategory>MeatRaw</thingCategory>
+            <category>Fuel</category>
+            <equivalenceValue>0</equivalenceValue>
+            <canSubstitute>false</canSubstitute>
+          </li>
         </materials>
 
         <!-- 4 Upgrade Levels configurable via XML -->

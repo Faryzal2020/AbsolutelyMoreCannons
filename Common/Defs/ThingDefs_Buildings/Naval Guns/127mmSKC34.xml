@@ -112,7 +112,7 @@
 		<interactionCellOffset>(1,0,-2)</interactionCellOffset>
 		<modExtensions>
 			<li Class="CombatExtended.NonSnapTurretExtension">
-				<speed>0.4</speed>
+				<speed>0.35</speed>
 				<preferedAngleRange>30</preferedAngleRange>
 				<angleWeightMultiplier>1.5</angleWeightMultiplier>
 				<minAngleWeight>0.1</minAngleWeight>

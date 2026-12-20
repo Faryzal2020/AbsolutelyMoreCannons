@@ -23,15 +23,15 @@
 		</graphicData>
 		<uiIconPath>Things/Icons/M100mmModel1953_MenuIcon</uiIconPath>
 		<statBases>
-			<MaxHitPoints>2650</MaxHitPoints>
+			<MaxHitPoints>2050</MaxHitPoints>
 			<WorkToBuild>31500</WorkToBuild>
 			<Mass>1</Mass>
 			<Bulk>1</Bulk>
 		</statBases>
 		<costList>
-			<Steel>1000</Steel>
-      		<ComponentIndustrial>30</ComponentIndustrial>
-			<Plasteel>50</Plasteel>
+			<Steel>900</Steel>
+      		<ComponentIndustrial>15</ComponentIndustrial>
+			<Plasteel>40</Plasteel>
       		<ComponentSpacer>8</ComponentSpacer>
 		</costList>
 		<building>
@@ -164,6 +164,9 @@
 						</points>
 					</flashIntensityCurve>
 				</firingAnimation>
+				<turretHeadWeight>9</turretHeadWeight>
+				<actuatorStrength>2.8</actuatorStrength>
+				<controlMode>MachineActuated</controlMode>
 			</li>
 			<li Class="AbsolutelyMoreCannons.TurretSuppressionImmunityExtension">
 				<preventOperatorSuppression>true</preventOperatorSuppression>
@@ -250,17 +253,17 @@
 		</graphicData>
 		<uiIconPath>Things/Icons/M100mmModel1953_MenuIcon</uiIconPath>
 		<statBases>
-			<MaxHitPoints>2650</MaxHitPoints>
+			<MaxHitPoints>2050</MaxHitPoints>
 			<WorkToBuild>31500</WorkToBuild>
 			<Mass>1</Mass>
 			<Bulk>1</Bulk>
 			<Beauty>-10</Beauty>
 		</statBases>
 		<costList>
-			<Steel>1000</Steel>
-      		<ComponentIndustrial>30</ComponentIndustrial>
-			<Plasteel>50</Plasteel>
-      		<ComponentSpacer>8</ComponentSpacer>
+				<Steel>900</Steel>
+				<ComponentIndustrial>15</ComponentIndustrial>
+				<Plasteel>40</Plasteel>
+				<ComponentSpacer>8</ComponentSpacer>
 		</costList>
 		<building>
 			<turretGunDef>Turret_100mmModel1953_indirect_Weapon</turretGunDef>
@@ -351,7 +354,7 @@
 		<modExtensions>
 			<li Class="CombatExtended.NonSnapTurretExtension">
 				<!-- Turn speed in degrees per tick (e.g. 0.5 = 30°/sec, 1.0 = 60°/sec, 2.0 = 120°/sec) -->
-				<speed>0.4</speed> 
+				<speed>0.5</speed> 
 				<!-- Angle range (in degrees) preferred for target selection -->
 				<preferedAngleRange>30</preferedAngleRange>
 				<!-- Multiplier for angle weighting in target scoring -->
@@ -361,6 +364,9 @@
 			</li>
 			<li Class="AbsolutelyMoreCannons.TurretBarrelExtension">
 				<barrelHeight>2.1</barrelHeight>
+				<controlMode>MachineActuated</controlMode>
+				<actuatorStrength>2.8</actuatorStrength>
+				<turretHeadWeight>9.0</turretHeadWeight>
 				<barrelGraphic>
 					<texPath>Things/Building/M100mmModel1953_Barrel_Indirect</texPath>
 					<graphicClass>Graphic_Single</graphicClass>

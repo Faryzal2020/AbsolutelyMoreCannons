@@ -30,7 +30,7 @@
 		</statBases>
 		<costList>
 			<Steel>900</Steel>
-			<ComponentIndustrial>20</ComponentIndustrial>
+			<ComponentIndustrial>12</ComponentIndustrial>
 			<Plasteel>30</Plasteel>
 			<ComponentSpacer>5</ComponentSpacer>
 		</costList>
@@ -121,7 +121,7 @@
 		<interactionCellOffset>(2,0,-3)</interactionCellOffset>
 		<modExtensions>
 			<li Class="CombatExtended.NonSnapTurretExtension">
-				<speed>0.3</speed>
+				<speed>0.4</speed>
 				<preferedAngleRange>30</preferedAngleRange>
 				<angleWeightMultiplier>1.5</angleWeightMultiplier>
 				<minAngleWeight>0.1</minAngleWeight>
@@ -261,10 +261,10 @@
 			<Beauty>-10</Beauty>
 		</statBases>
 		<costList>
-			<Steel>900</Steel>
-			<ComponentIndustrial>20</ComponentIndustrial>
-			<Plasteel>30</Plasteel>
-			<ComponentSpacer>5</ComponentSpacer>
+				<Steel>900</Steel>
+				<ComponentIndustrial>12</ComponentIndustrial>
+				<Plasteel>30</Plasteel>
+				<ComponentSpacer>5</ComponentSpacer>
 		</costList>
 		<building>
 			<turretGunDef>Turret_127mmMark16_indirect_Weapon</turretGunDef>

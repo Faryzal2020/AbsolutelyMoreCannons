@@ -189,6 +189,15 @@
     margin-right: 0.18rem;
 }
 
+.rng-seg-accent {
+    color: var(--signal);
+    font-weight: 600;
+}
+
+.rng-seg-accent b {
+    color: var(--signal);
+}
+
 /* Compact 4x2 Key-Value Spec Grid */
 .card-kv-grid {
     display: grid;
@@ -233,13 +242,140 @@
     text-overflow: ellipsis;
 }
 
+.rld-mode-tag {
+    font-size: 0.56rem;
+    font-weight: 700;
+    color: var(--ink-secondary);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-rule);
+    padding: 0 0.2rem;
+    margin-left: 0.12rem;
+    letter-spacing: 0.02em;
+    vertical-align: 1px;
+}
+
+/* Compact Info Strips (Total Cycle & Full Cost List) */
+.card-info-strip {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    padding: 0.24rem 0.65rem;
+    border-bottom: 1px solid var(--border-hair);
+    font-family: var(--font-mono);
+    font-size: 0.67rem;
+    line-height: 1.3;
+    cursor: help;
+}
+
+.card-cycle-strip {
+    background: var(--bg-subtle);
+}
+
+.card-cost-strip {
+    background: var(--bg-sheet);
+}
+
+.strip-lbl {
+    font-size: 0.58rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+    letter-spacing: 0.06em;
+    flex-shrink: 0;
+}
+
+.strip-val {
+    color: var(--ink-primary);
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.1rem 0.3rem;
+}
+
+.strip-val b {
+    font-size: 0.6rem;
+    color: var(--ink-muted);
+    font-weight: 700;
+}
+
+.strip-sub {
+    color: var(--ink-secondary);
+    font-size: 0.64rem;
+}
+
+.strip-sep {
+    color: var(--ink-muted);
+}
+
+.cycle-mode-pill {
+    font-size: 0.54rem;
+    font-weight: 700;
+    color: var(--signal);
+    border: 1px solid var(--signal);
+    padding: 0 0.2rem;
+    letter-spacing: 0.04em;
+}
+
+.cost-inline-item {
+    white-space: nowrap;
+    color: var(--ink-secondary);
+}
+
+.cost-inline-item strong {
+    color: var(--ink-primary);
+    font-weight: 700;
+}
+
 /* Compact Shell Rows */
 .card-ammo-mini {
     padding: 0.28rem 0.65rem;
     border-bottom: 1px solid var(--border-hair);
     display: flex;
     flex-direction: column;
-    gap: 0.14rem;
+    gap: 0.18rem;
+}
+
+.ammo-mini-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    padding-bottom: 0.1rem;
+    border-bottom: 1px dotted var(--border-hair);
+}
+
+.ammo-set-name {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ammo-mini-entry {
+    display: flex;
+    flex-direction: column;
+    gap: 0.06rem;
+}
+
+.ammo-frag-sub {
+    font-family: var(--font-mono);
+    font-size: 0.61rem;
+    color: var(--ink-secondary);
+    padding-left: 0.45rem;
+    border-left: 2px solid var(--border-rule);
+    line-height: 1.25;
+    cursor: help;
+}
+
+.frag-tag {
+    font-size: 0.55rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+    letter-spacing: 0.04em;
+    margin-right: 0.2rem;
 }
 
 .ammo-mini-row {

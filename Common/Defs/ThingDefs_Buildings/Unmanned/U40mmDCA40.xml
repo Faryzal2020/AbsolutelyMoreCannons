@@ -85,6 +85,7 @@
 				<shockwaveGradientParticleSize>true</shockwaveGradientParticleSize>
 			</li>
 			<li Class="AbsolutelyMoreCannons.CompProperties_TurretFCS" />
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretPreserveAmmo" />
 			<li Class="AbsolutelyMoreCannons.CompProperties_TurretAmmoCookOff">
 				<maxExplosiveRadius>5.5</maxExplosiveRadius>
 				<maxDamage>165</maxDamage>

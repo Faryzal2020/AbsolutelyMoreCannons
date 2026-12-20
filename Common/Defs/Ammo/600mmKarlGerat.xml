@@ -15,7 +15,8 @@
 		<label>60cm Karl Gerat ammunitions</label>
 		<ammoTypes>
 			<Ammo_600mmKarlGerat_HE>Bullet_600mmKarlGerat_HE</Ammo_600mmKarlGerat_HE>
-			<Ammo_600mmKarlGeratLeichte_HE>Bullet_600mmKarlGeratLeichte_HE</Ammo_600mmKarlGeratLeichte_HE>
+			<Ammo_600mmKarlGerat_Bomblets>Bullet_600mmKarlGerat_Bomblets</Ammo_600mmKarlGerat_Bomblets>
+			<Ammo_600mmKarlGerat_Napalm>Bullet_600mmKarlGerat_Napalm</Ammo_600mmKarlGerat_Napalm>
 		</ammoTypes>
 		<isMortarAmmoSet>true</isMortarAmmoSet>
 	</CombatExtended.AmmoSetDef>
@@ -25,7 +26,8 @@
 		<label>60cm Karl Gerat ammunitions</label>
 		<ammoTypes>
 			<Ammo_600mmKarlGerat_HE>Bullet_600mmKarlGerat_indirect_HE</Ammo_600mmKarlGerat_HE>
-			<Ammo_600mmKarlGeratLeichte_HE>Bullet_600mmKarlGeratLeichte_indirect_HE</Ammo_600mmKarlGeratLeichte_HE>
+			<Ammo_600mmKarlGerat_Bomblets>Bullet_600mmKarlGerat_indirect_Bomblets</Ammo_600mmKarlGerat_Bomblets>
+			<Ammo_600mmKarlGerat_Napalm>Bullet_600mmKarlGerat_indirect_Napalm</Ammo_600mmKarlGerat_Napalm>
 		</ammoTypes>
 		<isMortarAmmoSet>true</isMortarAmmoSet>
 	</CombatExtended.AmmoSetDef>
@@ -34,7 +36,8 @@
 
 	<ThingDef Class="CombatExtended.AmmoDef" Name="Ammo600mmKarlGeratBase" ParentName="MediumAmmoBase" Abstract="True">
 		<description>Ammunitions for 60cm Karl Gerat weapon type</description>
-		<tradeTags>
+		<tradeTags Inherit="False">
+			<li>CE_AmmoInjector</li>
 			<li>CE_AutoEnableTrade</li>
 			<li>CE_AutoEnableCrafting_CNCmachine</li>
 			<li>CE_AutoEnableCrafting_TableMachining</li>
@@ -65,25 +68,49 @@
 	  	ArmorPiercing, Sabot, IncendiaryAP, ExplosiveAP, IncendiaryFuel, GrenadeHE, GrenadeIncendiary, RocketHEAT, Antigrain, RadiationIonising -->
 		<isMortarAmmo>true</isMortarAmmo>
 		<detonateProjectile>Bullet_600mmKarlGerat_HE</detonateProjectile>
+		<tradeTags>
+			<li>AMC_Ammo_Siege</li>
+		</tradeTags>
 	</ThingDef>
 
 	<ThingDef Class="CombatExtended.AmmoDef" ParentName="Ammo600mmKarlGeratBase">
-		<defName>Ammo_600mmKarlGeratLeichte_HE</defName>
-		<label>60cm Lch.Btgr (HE)</label>
+		<defName>Ammo_600mmKarlGerat_Bomblets</defName>
+		<label>60cm Karl Gerat (Bomblets)</label>
 		<graphicData>
-			<texPath>Things/Projectile/600mmKarlGeratLeichteHE</texPath>
+			<texPath>Things/Projectile/600mmKarlGeratBB</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<statBases>
-			<MarketValue>2581.62</MarketValue>
-			<Mass>170</Mass>
-			<Bulk>1688.83</Bulk>
+			<MarketValue>3100.0</MarketValue>
+			<Mass>205</Mass>
+			<Bulk>2129.91</Bulk>
 		</statBases>
-		<ammoClass>GrenadeHE</ammoClass>
-	  	<!-- ammo class choices:
-	  	ArmorPiercing, Sabot, IncendiaryAP, ExplosiveAP, IncendiaryFuel, GrenadeHE, GrenadeIncendiary, RocketHEAT, Antigrain, RadiationIonising -->
+		<ammoClass>GrenadeHETF</ammoClass>
 		<isMortarAmmo>true</isMortarAmmo>
-		<detonateProjectile>Bullet_600mmKarlGeratLeichte_HE</detonateProjectile>
+		<detonateProjectile>Bullet_600mmKarlGerat_Bomblets</detonateProjectile>
+		<tradeTags>
+			<li>AMC_Ammo_SiegeSpecial</li>
+		</tradeTags>
+	</ThingDef>
+
+	<ThingDef Class="CombatExtended.AmmoDef" ParentName="Ammo600mmKarlGeratBase">
+		<defName>Ammo_600mmKarlGerat_Napalm</defName>
+		<label>60cm Karl Gerat (Napalm)</label>
+		<graphicData>
+			<texPath>Things/Projectile/600mmKarlGeratNP</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<statBases>
+			<MarketValue>2400.0</MarketValue>
+			<Mass>190</Mass>
+			<Bulk>2129.91</Bulk>
+		</statBases>
+		<ammoClass>GrenadeIncendiary</ammoClass>
+		<isMortarAmmo>true</isMortarAmmo>
+		<detonateProjectile>Bullet_600mmKarlGerat_Napalm</detonateProjectile>
+		<tradeTags>
+			<li>AMC_Ammo_SiegeSpecial</li>
+		</tradeTags>
 	</ThingDef>
 
 	<!-- ================== Projectiles ================== -->
@@ -91,7 +118,7 @@
 	<ThingDef Name="Base600mmKarlGeratBullet" ParentName="BaseExplosiveBullet" Abstract="true">
 		<graphicData>
 			<shaderType>TransparentPostLight</shaderType>
-			<drawSize>1.1</drawSize>
+			<drawSize>2</drawSize>
 		</graphicData>
 		<projectile Class="CombatExtended.ProjectilePropertiesCE">
 			<flyOverhead>false</flyOverhead>
@@ -138,37 +165,76 @@
 	</ThingDef>
 
 	<ThingDef ParentName="Base600mmKarlGeratBullet">
-		<defName>Bullet_600mmKarlGeratLeichte_HE</defName>
-		<label>60cm Lch.Btgr shell (HE)</label>
+		<defName>Bullet_600mmKarlGerat_Bomblets</defName>
+		<label>60cm Karl Gerat shell (Bomblets)</label>
+		<thingClass>AbsolutelyMoreCannons.ProjectileCE_Airburst</thingClass>
+		<graphicData>
+			<texPath>Things/Projectile/LargeShell</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<projectile Class="CombatExtended.ProjectilePropertiesCE">
+			<soundExplode>MortarBomb_Explode</soundExplode>
+			<speed>58</speed>
+			<damageDef>Bomb</damageDef>
+			<damageAmountBase>0</damageAmountBase>
+			<explosionRadius>0</explosionRadius>
+			<aimHeightOffset>1.4</aimHeightOffset>
+		</projectile>
+		<comps>
+			<li Class="AbsolutelyMoreCannons.CompProperties_AirburstFragments">
+				<fragments>
+					<li>
+						<thingDef>Airburst_Bomblet</thingDef>
+						<count>40</count>
+						<spawnImpactSmoke>false</spawnImpactSmoke>
+					</li>
+				</fragments>
+				<fragShadowChance>0.6</fragShadowChance>
+				<fragAngleRange>-20~10</fragAngleRange>
+				<fragXZAngleRange>-35~35</fragXZAngleRange>
+				<useEllipticalCone>true</useEllipticalCone>
+				<usePolarDiskSampling>true</usePolarDiskSampling>
+				<airburstSound>Explosion_Bomb</airburstSound>
+				<airburstFlashEffect>AMC_MuzzleFlashLight</airburstFlashEffect>
+				<airburstFlashScale>12.0</airburstFlashScale>
+				<airburstSmokeScale>1.5</airburstSmokeScale>
+			</li>
+		</comps>
+		<modExtensions>
+			<li Class="AbsolutelyMoreCannons.AirburstExtension">
+				<armingTicks>12</armingTicks>
+				<type>Flak</type>
+				<proximityRadius>6</proximityRadius>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="Base600mmKarlGeratBullet">
+		<defName>Bullet_600mmKarlGerat_Napalm</defName>
+		<label>60cm Karl Gerat shell (Napalm)</label>
 		<thingClass>CombatExtended.ProjectileCE_Explosive</thingClass>
 		<graphicData>
 			<texPath>Things/Projectile/LargeShell</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<projectile Class="CombatExtended.ProjectilePropertiesCE">
-            <soundExplode>MortarBomb_Explode</soundExplode>
-			<screenShakeFactor>1.0</screenShakeFactor>
-			<speed>69</speed>
-			<damageDef>BombSuper</damageDef>
-			<damageAmountBase>3349</damageAmountBase>
-			<explosionRadius>14.5</explosionRadius>
+			<soundExplode>MortarIncendiary_Explode</soundExplode>
+			<screenShakeFactor>0.8</screenShakeFactor>
+			<speed>58</speed>
+			<damageDef>Flame</damageDef>
+			<damageAmountBase>60</damageAmountBase>
+			<explosionRadius>20</explosionRadius>
+			<preExplosionSpawnThingDef>Filth_Fuel</preExplosionSpawnThingDef>
+			<preExplosionSpawnChance>0.65</preExplosionSpawnChance>
 			<applyDamageToExplosionCellsNeighbors>true</applyDamageToExplosionCellsNeighbors>
+			<ai_IsIncendiary>true</ai_IsIncendiary>
 		</projectile>
-		<comps>
-			<li Class="CombatExtended.CompProperties_Fragments">
-				<fragments>
-					<Fragment_Large>10</Fragment_Large>
-					<Fragment_Small>80</Fragment_Small>
-				</fragments>
-				<fragAngleRange>-90~-10</fragAngleRange>
-			</li>
-		</comps>
 		<modExtensions>
 			<li Class="AbsolutelyMoreCannons.ImpactGroundDecalExtension">
-				<spawnCrater>true</spawnCrater>
+				<spawnCrater>false</spawnCrater>
 				<spawnSoot>true</spawnSoot>
 				<craterScaleMultiplier>0.8</craterScaleMultiplier>
-				<sootScaleMultiplier>1.0</sootScaleMultiplier>
+				<sootScaleMultiplier>1.2</sootScaleMultiplier>
 			</li>
 		</modExtensions>
 	</ThingDef>
@@ -234,39 +300,80 @@
 	</ThingDef>
 
 	<ThingDef ParentName="Base600mmKarlGeratIndirectBullet">
-		<defName>Bullet_600mmKarlGeratLeichte_indirect_HE</defName>
-		<label>60cm Lch.Btgr shell (HE)</label>
+		<defName>Bullet_600mmKarlGerat_indirect_Bomblets</defName>
+		<label>60cm Karl Gerat shell (Bomblets)</label>
+		<thingClass>AbsolutelyMoreCannons.ProjectileCE_Airburst</thingClass>
+		<graphicData>
+			<texPath>Things/Projectile/LargeShell</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<projectile Class="CombatExtended.ProjectilePropertiesCE">
+			<soundExplode>MortarBomb_Explode</soundExplode>
+			<screenShakeFactor>1.5</screenShakeFactor>
+			<damageDef>Bomb</damageDef>
+			<damageAmountBase>0</damageAmountBase>
+			<explosionRadius>0</explosionRadius>
+			<shellingProps>
+				<damage>0.72</damage>
+			</shellingProps>
+		</projectile>
+		<comps>
+			<li Class="AbsolutelyMoreCannons.CompProperties_AirburstFragments">
+				<fragments>
+					<li>
+						<thingDef>Airburst_Bomblet</thingDef>
+						<count>40</count>
+						<spawnImpactSmoke>false</spawnImpactSmoke>
+					</li>
+				</fragments>
+				<fragShadowChance>0.6</fragShadowChance>
+				<fragAngleRange>-80~80</fragAngleRange>
+				<fragXZAngleRange>-80~80</fragXZAngleRange>
+				<useEllipticalCone>true</useEllipticalCone>
+				<usePolarDiskSampling>true</usePolarDiskSampling>
+				<airburstSound>Explosion_Bomb</airburstSound>
+				<airburstFlashEffect>AMC_MuzzleFlashLight</airburstFlashEffect>
+				<airburstFlashScale>15.0</airburstFlashScale>
+				<airburstSmokeScale>1.5</airburstSmokeScale>
+			</li>
+		</comps>
+		<modExtensions>
+			<li Class="AbsolutelyMoreCannons.AirburstExtension">
+				<armingTicks>60</armingTicks>
+				<type>Altitude</type>
+				<burstAltitude>20.0</burstAltitude>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+	<ThingDef ParentName="Base600mmKarlGeratIndirectBullet">
+		<defName>Bullet_600mmKarlGerat_indirect_Napalm</defName>
+		<label>60cm Karl Gerat shell (Napalm)</label>
 		<thingClass>CombatExtended.ProjectileCE_Explosive</thingClass>
 		<graphicData>
 			<texPath>Things/Projectile/LargeShell</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<projectile Class="CombatExtended.ProjectilePropertiesCE">
-            <soundExplode>MortarBomb_Explode</soundExplode>
+			<soundExplode>MortarIncendiary_Explode</soundExplode>
 			<screenShakeFactor>2.0</screenShakeFactor>
-			<damageDef>BombSuper</damageDef>
-			<damageAmountBase>3349</damageAmountBase>
-			<explosionRadius>14.5</explosionRadius>
+			<damageDef>Flame</damageDef>
+			<damageAmountBase>60</damageAmountBase>
+			<explosionRadius>10</explosionRadius>
+			<preExplosionSpawnThingDef>Filth_Fuel</preExplosionSpawnThingDef>
+			<preExplosionSpawnChance>0.65</preExplosionSpawnChance>
 			<applyDamageToExplosionCellsNeighbors>true</applyDamageToExplosionCellsNeighbors>
+			<ai_IsIncendiary>true</ai_IsIncendiary>
 			<shellingProps>
-				<damage>0.72</damage>
+				<damage>0.65</damage>
 			</shellingProps>
 		</projectile>
-		<comps>
-			<li Class="CombatExtended.CompProperties_Fragments">
-				<fragments>
-					<Fragment_Large>10</Fragment_Large>
-					<Fragment_Small>80</Fragment_Small>
-				</fragments>
-				<fragAngleRange>-90~-10</fragAngleRange>
-			</li>
-		</comps>
 		<modExtensions>
 			<li Class="AbsolutelyMoreCannons.ImpactGroundDecalExtension">
-				<spawnCrater>true</spawnCrater>
+				<spawnCrater>false</spawnCrater>
 				<spawnSoot>true</spawnSoot>
 				<craterScaleMultiplier>0.8</craterScaleMultiplier>
-				<sootScaleMultiplier>1.0</sootScaleMultiplier>
+				<sootScaleMultiplier>1.2</sootScaleMultiplier>
 			</li>
 		</modExtensions>
 	</ThingDef>
@@ -318,10 +425,10 @@
 	</RecipeDef>
 
 	<RecipeDef ParentName="AdvancedAmmoRecipeBase">
-		<defName>MakeAmmo_600mmKarlGeratLeichte_HE</defName>
-		<label>make 60cm Lch.Btgr (HE) ammo x1</label>
-		<description>Craft 1 60cm Lch.Btgr (HE).</description>
-		<jobString>Making 60cm Lch.Btgr (HE).</jobString>
+		<defName>MakeAmmo_600mmKarlGerat_Bomblets</defName>
+		<label>make 60cm Karl Gerat (Bomblets) ammo x1</label>
+		<description>Craft 1 60cm Karl Gerat (Bomblets).</description>
+		<jobString>Making 60cm Karl Gerat (Bomblets).</jobString>
 		<ingredients>
 			<li>
 				<filter>
@@ -329,7 +436,51 @@
 						<li>Steel</li>
 					</thingDefs>
 				</filter>
-				<count>340</count>
+				<count>380</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentIndustrial</li>
+					</thingDefs>
+				</filter>
+				<count>4</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>FSX</li>
+					</thingDefs>
+				</filter>
+				<count>200</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Steel</li>
+				<li>ComponentIndustrial</li>
+				<li>FSX</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<products>
+			<Ammo_600mmKarlGerat_Bomblets>1</Ammo_600mmKarlGerat_Bomblets>
+		</products>
+		<workAmount>150000</workAmount>
+	</RecipeDef>
+
+	<RecipeDef ParentName="AdvancedAmmoRecipeBase">
+		<defName>MakeAmmo_600mmKarlGerat_Napalm</defName>
+		<label>make 60cm Karl Gerat (Napalm) ammo x1</label>
+		<description>Craft 1 60cm Karl Gerat (Napalm).</description>
+		<jobString>Making 60cm Karl Gerat (Napalm).</jobString>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Steel</li>
+					</thingDefs>
+				</filter>
+				<count>280</count>
 			</li>
 			<li>
 				<filter>
@@ -342,23 +493,23 @@
 			<li>
 				<filter>
 					<thingDefs>
-						<li>FSX</li>
+						<li>Chemfuel</li>
 					</thingDefs>
 				</filter>
-				<count>199</count>
+				<count>300</count>
 			</li>
 		</ingredients>
 		<fixedIngredientFilter>
 			<thingDefs>
 				<li>Steel</li>
 				<li>ComponentIndustrial</li>
-				<li>FSX</li>
+				<li>Chemfuel</li>
 			</thingDefs>
 		</fixedIngredientFilter>
 		<products>
-			<Ammo_600mmKarlGeratLeichte_HE>1</Ammo_600mmKarlGeratLeichte_HE>
+			<Ammo_600mmKarlGerat_Napalm>1</Ammo_600mmKarlGerat_Napalm>
 		</products>
-		<workAmount>114200</workAmount>
+		<workAmount>110000</workAmount>
 	</RecipeDef>
 
 </Defs>

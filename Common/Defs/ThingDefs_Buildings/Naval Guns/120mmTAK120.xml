@@ -23,16 +23,16 @@
 		</graphicData>
 		<uiIconPath>Things/Icons/M120mmTAK120_MenuIcon</uiIconPath>
 		<statBases>
-			<MaxHitPoints>2900</MaxHitPoints>
+			<MaxHitPoints>2200</MaxHitPoints>
 			<WorkToBuild>35000</WorkToBuild>
 			<Mass>30</Mass>
 			<Bulk>200</Bulk>
 		</statBases>
 		<costList>
-			<Steel>1100</Steel>
-			<ComponentIndustrial>40</ComponentIndustrial>
+			<Steel>950</Steel>
+			<ComponentIndustrial>20</ComponentIndustrial>
 			<Plasteel>50</Plasteel>
-			<ComponentSpacer>10</ComponentSpacer>
+			<ComponentSpacer>8</ComponentSpacer>
 		</costList>
 		<building>
 			<turretGunDef>Turret_120mmTAK120_Weapon</turretGunDef>
@@ -119,7 +119,7 @@
 		<modExtensions>
 			<li Class="CombatExtended.NonSnapTurretExtension">
 				<!-- Turn speed in degrees per tick (e.g. 0.5 = 30°/sec, 1.0 = 60°/sec, 2.0 = 120°/sec) -->
-				<speed>0.3</speed> 
+				<speed>0.4</speed> 
 				<!-- Angle range (in degrees) preferred for target selection -->
 				<preferedAngleRange>30</preferedAngleRange>
 				<!-- Multiplier for angle weighting in target scoring -->
@@ -129,6 +129,9 @@
 			</li>
 			<li Class="AbsolutelyMoreCannons.TurretBarrelExtension">
 			<barrelHeight>2.3</barrelHeight>
+				<controlMode>MachineActuated</controlMode>
+				<actuatorStrength>2.8</actuatorStrength>
+				<turretHeadWeight>10.0</turretHeadWeight>
 			<selectableBurstCounts>
 				<li>3</li>
 				<li>6</li>
@@ -257,18 +260,18 @@
 		</graphicData>
 		<uiIconPath>Things/Icons/M120mmTAK120_MenuIcon</uiIconPath>
 		<statBases>
-			<MaxHitPoints>2900</MaxHitPoints>
+			<MaxHitPoints>2200</MaxHitPoints>
 			<WorkToBuild>35000</WorkToBuild>
 			<Mass>30</Mass>
 			<Bulk>200</Bulk>
 			<Beauty>-10</Beauty>
 		</statBases>
 		<costList>
-      <Steel>1100</Steel>
-      <ComponentIndustrial>40</ComponentIndustrial>
-      <Plasteel>50</Plasteel>
-      <ComponentSpacer>10</ComponentSpacer>
-    </costList>
+				<Steel>950</Steel>
+				<ComponentIndustrial>20</ComponentIndustrial>
+				<Plasteel>50</Plasteel>
+				<ComponentSpacer>8</ComponentSpacer>
+		</costList>
 		<building>
 			<turretGunDef>Turret_120mmTAK120_indirect_Weapon</turretGunDef>
 			<ai_combatDangerous>true</ai_combatDangerous>
@@ -412,6 +415,9 @@
 						</points>
 					</flashIntensityCurve>
 				</firingAnimation>
+				<turretHeadWeight>10</turretHeadWeight>
+				<actuatorStrength>2.8</actuatorStrength>
+				<controlMode>MachineActuated</controlMode>
 			</li>
 			<li Class="AbsolutelyMoreCannons.TurretSuppressionImmunityExtension">
 				<preventOperatorSuppression>true</preventOperatorSuppression>

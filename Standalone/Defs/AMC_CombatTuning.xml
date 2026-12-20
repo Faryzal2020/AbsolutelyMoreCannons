@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <!-- Standalone mode only. The conversion constants of AMC's combat model without Combat Extended: AMC's XML keeps Combat
      Extended's units (armour penetration in mm RHA and MPa, speed in cells per second), and these turn them into
-     vanilla's. Starting values (phase 5 plan, question 5), to be tuned by playtest:
+     vanilla's. Starting values, to be tuned anytime:
        sharpPenetrationScale  vanilla armour penetration per mm RHA (vanilla power armour's 1.06 is about CE's 20 mm)
        bluntPenetrationScale  vanilla armour penetration per MPa (power armour's blunt 0.45 is CE's 45 MPa)
        damageScale            multiplier on every damage amount
