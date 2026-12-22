@@ -65,7 +65,7 @@ function createAmmoCardHtml(ammo) {
     }
     if (p.guided) {
         const vls = p.guided.vlsLaunchAngle ? `VLS ${p.guided.vlsLaunchAngle}° · ` : '';
-        extras.push(`<div class="data-row"><span class="data-label has-tip" data-tip="${escapeHtml(FEATURE_TIPS['Guided / VLS'])}">Guidance</span><span class="data-val">${vls}Acc ${p.guided.homingAcceleration} / Retgt ${p.guided.retargetRadius}c</span></div>`);
+        extras.push(`<div class="data-row"><span class="data-label has-tip" data-tip="${escapeHtml(FEATURE_TIPS['Guided / VLS'])}">Guidance</span><span class="data-val">${vls}Turn ${p.guided.homingTurnRate}${p.guided.homingAcceleration ? ` (acc ${p.guided.homingAcceleration})` : ''} / Retgt ${p.guided.retargetRadius}c</span></div>`);
     }
     if (p.nuclear) {
         const n = p.nuclear;

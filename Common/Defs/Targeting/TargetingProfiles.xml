@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- AP types: armoured targets first, thickest first. No upper limit here: one limit cannot fit every calibre. -->
+  <AbsolutelyMoreCannons.TargetingProfileDef>
+    <defName>AMC_Targeting_AntiArmor</defName>
+    <label>anti-armour</label>
+    <ammoTypes>
+      <li>ArmorPiercing</li>
+      <li>ExplosiveAP</li>
+      <li>Sabot</li>
+      <li>IncendiaryAP</li>
+      <li>RocketHEAT</li>
+    </ammoTypes>
+    <rules>
+      <li Class="AbsolutelyMoreCannons.TargetRule_Armor">
+        <sharpAtLeast>15</sharpAtLeast>
+        <order>ThickestFirst</order>
+      </li>
+    </rules>
+  </AbsolutelyMoreCannons.TargetingProfileDef>
+
+  <!-- HE, airburst and guided: soft targets first. -->
+  <AbsolutelyMoreCannons.TargetingProfileDef>
+    <defName>AMC_Targeting_SoftTargets</defName>
+    <label>soft targets</label>
+    <ammoTypes>
+      <li>GrenadeHE</li>
+      <li>GrenadeHETF</li>
+      <li>AMC_Guided</li>
+    </ammoTypes>
+    <rules>
+      <li Class="AbsolutelyMoreCannons.TargetRule_Armor">
+        <sharpAtMost>15</sharpAtMost>
+      </li>
+    </rules>
+  </AbsolutelyMoreCannons.TargetingProfileDef>
+
+  <!-- Firefoam: fires in the home area, nothing else. -->
+  <AbsolutelyMoreCannons.TargetingProfileDef>
+    <defName>AMC_Targeting_Firefighting</defName>
+    <label>firefighting</label>
+    <ammoTypes>
+      <li>AMC_GuidedFoam</li>
+      <li>FoamFuel</li>
+    </ammoTypes>
+    <candidates>
+      <li Class="AbsolutelyMoreCannons.TargetSource_ThingsOfDef">
+        <defs>
+          <li>Fire</li>
+        </defs>
+      </li>
+    </candidates>
+    <rules>
+      <li Class="AbsolutelyMoreCannons.TargetRule_InHomeArea">
+        <mode>AttackOnly</mode>
+      </li>
+    </rules>
+  </AbsolutelyMoreCannons.TargetingProfileDef>
+
+</Defs>

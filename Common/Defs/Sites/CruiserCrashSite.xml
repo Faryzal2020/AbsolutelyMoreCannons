@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <SitePartDef>
+    <defName>AMC_CruiserCrashSite</defName>
+    <label>mechanoid cruiser crash site</label>
+    <description>The scorched wreckage of a downed mechanoid cruiser. Surviving mechanoids remain active around the hull, alongside persona cores, spacer components, plasteel, and exotic salvage.</description>
+    <workerClass>AbsolutelyMoreCannons.SitePartWorker_CruiserCrashSite</workerClass>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/ItemStash</expandingIconTexture>
+    <wantsThreatPoints>true</wantsThreatPoints>
+    <minThreatPoints>400</minThreatPoints>
+    <arrivedLetter>Your caravan has reached the downed mechanoid cruiser. Surviving mechanoids are still active around the smoking wreckage—neutralize them to claim the salvage.</arrivedLetter>
+    <arrivedLetterDef>ThreatBig</arrivedLetterDef>
+    <tags>
+      <li>AMC_CruiserCrashSite</li>
+    </tags>
+  </SitePartDef>
+
+  <GenStepDef>
+    <defName>AMC_CruiserCrashSite</defName>
+    <linkWithSite>AMC_CruiserCrashSite</linkWithSite>
+    <order>450</order>
+    <genStep Class="AbsolutelyMoreCannons.GenStep_CruiserCrashSite" />
+  </GenStepDef>
+
+  <ThingSetMakerDef>
+    <defName>AMC_CruiserCrashExoticPool</defName>
+    <root Class="ThingSetMaker_RandomOption">
+      <options>
+        <li>
+          <weight>3.5</weight>
+          <thingSetMaker Class="ThingSetMaker_MarketValue">
+            <fixedParams>
+              <qualityGenerator>Reward</qualityGenerator>
+              <allowNonStackableDuplicates>False</allowNonStackableDuplicates>
+              <filter>
+                <thingSetMakerTagsToAllow>
+                  <li>RewardStandardCore</li>
+                </thingSetMakerTagsToAllow>
+              </filter>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+        <li>
+          <weight>3.0</weight>
+          <thingSetMaker Class="ThingSetMaker_MarketValue">
+            <fixedParams>
+              <qualityGenerator>Reward</qualityGenerator>
+              <allowNonStackableDuplicates>False</allowNonStackableDuplicates>
+              <filter>
+                <tradeTagsToAllow>
+                  <li>ExoticMisc</li>
+                </tradeTagsToAllow>
+              </filter>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+        <li>
+          <weight>2.0</weight>
+          <thingSetMaker Class="ThingSetMaker_MarketValue">
+            <fixedParams>
+              <qualityGenerator>Reward</qualityGenerator>
+              <allowNonStackableDuplicates>False</allowNonStackableDuplicates>
+              <filter>
+                <categories>
+                  <li>Artifacts</li>
+                </categories>
+              </filter>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+        <li>
+          <weight>2.0</weight>
+          <thingSetMaker Class="ThingSetMaker_MarketValue">
+            <fixedParams>
+              <qualityGenerator>Reward</qualityGenerator>
+              <allowNonStackableDuplicates>False</allowNonStackableDuplicates>
+              <filter>
+                <thingSetMakerTagsToAllow>
+                  <li>RewardStandardMidFreq</li>
+                  <li>RewardStandardLowFreq</li>
+                </thingSetMakerTagsToAllow>
+              </filter>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+        <li>
+          <weight>1.5</weight>
+          <thingSetMaker Class="ThingSetMaker_MarketValue">
+            <fixedParams>
+              <qualityGenerator>Super</qualityGenerator>
+              <allowNonStackableDuplicates>False</allowNonStackableDuplicates>
+              <filter>
+                <thingSetMakerTagsToAllow>
+                  <li>RewardStandardQualitySuper</li>
+                </thingSetMakerTagsToAllow>
+              </filter>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+      </options>
+    </root>
+  </ThingSetMakerDef>
+
+</Defs>

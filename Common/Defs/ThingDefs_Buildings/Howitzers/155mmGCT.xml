@@ -134,9 +134,9 @@
 			<drawOnTop>false</drawOnTop>
 			<barrelAmount>1</barrelAmount>
 			<recoilAnimation>
-				<maxDistance>1</maxDistance>
-				<recoilDuration>30</recoilDuration>
-				<returnDuration>35</returnDuration>
+				<maxDistance>0.7</maxDistance>
+				<recoilDuration>20</recoilDuration>
+				<returnDuration>25</returnDuration>
 				<useRecoilCurve>true</useRecoilCurve>
 				<useReturnCurve>false</useReturnCurve>
 				<affectsRotation>false</affectsRotation>
@@ -352,9 +352,9 @@
 				<drawOnTop>false</drawOnTop>
 				<barrelAmount>1</barrelAmount>
 				<recoilAnimation>
-					<maxDistance>0.6</maxDistance>
-					<recoilDuration>30</recoilDuration>
-					<returnDuration>35</returnDuration>
+					<maxDistance>0.2</maxDistance>
+					<recoilDuration>20</recoilDuration>
+					<returnDuration>25</returnDuration>
 					<useRecoilCurve>true</useRecoilCurve>
 					<useReturnCurve>false</useReturnCurve>
 					<affectsRotation>false</affectsRotation>

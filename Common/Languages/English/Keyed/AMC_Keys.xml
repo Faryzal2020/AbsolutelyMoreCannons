@@ -410,5 +410,46 @@
   <AMC_ArtilleryException_Clear>Clear artillery exception zone</AMC_ArtilleryException_Clear>
   <AMC_Settings_ArtilleryExceptionAllTurrets>Apply Artillery exception zone for non-AMC turrets</AMC_Settings_ArtilleryExceptionAllTurrets>
   <AMC_Settings_ArtilleryExceptionAllTurretsTip>Off: Only AMC turrets respect the artillery exception zone. On: Non-AMC turrets respect the artillery exception zone.</AMC_Settings_ArtilleryExceptionAllTurretsTip>
+  <AMC_Settings_AmmoDecidesTargets>Ammunition decides targets</AMC_Settings_AmmoDecidesTargets>
+  <AMC_Settings_AmmoDecidesTargetsTip>On: a turret picks its targets by the rules of the ammunition it has loaded: armour-piercing rounds go for armoured targets, firefoam rounds only for fires. This also applies to other mods' ammunition of the same types. Off: every round is fired at the same targets.</AMC_Settings_AmmoDecidesTargetsTip>
+  <!-- Ammunition targeting profiles: the turret's inspect text names the loaded round's profile -->
+  <AMC_Targeting_Inspect>Targeting: {0}</AMC_Targeting_Inspect>
   <AMC_ArtilleryException_ClearDesc>Remove cells from the artillery exception zone, allowing turrets loaded with explosive or fragmentation shells to target enemies there again.</AMC_ArtilleryException_ClearDesc>
+
+  <!-- Mechanoid Cruiser flyby vibe-tuning dev settings -->
+  <AMC_Settings_HeaderCruiserFlyby>Mechanoid Cruiser Flyby (Vibe Tuning)</AMC_Settings_HeaderCruiserFlyby>
+  <AMC_Settings_CruiserPassSpeed>Cruiser pass speed: {0} cells/s</AMC_Settings_CruiserPassSpeed>
+  <AMC_Settings_CruiserEngagedSpeed>Cruiser engaged speed: {0} cells/s</AMC_Settings_CruiserEngagedSpeed>
+  <AMC_Settings_CruiserLeaveSpeed>Cruiser leave speed: {0} cells/s</AMC_Settings_CruiserLeaveSpeed>
+  <AMC_Settings_CruiserDefeatSpeed>Cruiser defeat drift speed: {0} cells/s</AMC_Settings_CruiserDefeatSpeed>
+  <AMC_Settings_CruiserWidthScale>Shadow width: {0}% of map width</AMC_Settings_CruiserWidthScale>
+  <AMC_Settings_CruiserVerticalFraction>Shadow vertical center: {0}% of map height</AMC_Settings_CruiserVerticalFraction>
+  <AMC_Settings_CruiserOpacity>Shadow opacity: {0}%</AMC_Settings_CruiserOpacity>
+  <AMC_Settings_CruiserAudioEntry>Passing audio entry threshold: {0}%</AMC_Settings_CruiserAudioEntry>
+  <AMC_Settings_CruiserAudioDelay>Passing audio extra delay: {0} ticks ({1}s)</AMC_Settings_CruiserAudioDelay>
+  <AMC_Settings_CruiserDefeatAudioDelay>Defeat audio delay: {0} ticks ({1}s)</AMC_Settings_CruiserDefeatAudioDelay>
+  <AMC_Settings_CruiserEngagedDuration>Engaged duration: {0}s</AMC_Settings_CruiserEngagedDuration>
+  <AMC_Settings_CruiserEngineFade>Engine loop fade-out window: {0}s</AMC_Settings_CruiserEngineFade>
+  <AMC_Settings_CruiserAudioVolume>Cruiser audio volume: {0}%</AMC_Settings_CruiserAudioVolume>
+  <AMC_Settings_CruiserResetDefaults>Reset Cruiser Defaults</AMC_Settings_CruiserResetDefaults>
+
+  <!-- Mechanoid Cruiser flyby gameplay UI and letters -->
+  <AMC_Cruiser_CondLabelApproaching>Mechanoid cruiser passing</AMC_Cruiser_CondLabelApproaching>
+  <AMC_Cruiser_CondLabelEngaged>Mechanoid cruiser ({0}% HP)</AMC_Cruiser_CondLabelEngaged>
+  <AMC_Cruiser_CondLabelLeaving>Mechanoid cruiser departing</AMC_Cruiser_CondLabelLeaving>
+  <AMC_Cruiser_CondLabelDefeated>Mechanoid cruiser going down</AMC_Cruiser_CondLabelDefeated>
+  <AMC_Cruiser_CondTooltipHP>Hull integrity: {0} / {1}</AMC_Cruiser_CondTooltipHP>
+  <AMC_Cruiser_CondTooltipBatteries>Engaged batteries: {0}</AMC_Cruiser_CondTooltipBatteries>
+  <AMC_Cruiser_CondTooltipTimeLeft>Departure in: {0}s</AMC_Cruiser_CondTooltipTimeLeft>
+  <AMC_Cruiser_LetterApproachLabel>Mechanoid cruiser overhead</AMC_Cruiser_LetterApproachLabel>
+  <AMC_Cruiser_LetterApproachText>A massive mechanoid cruiser is passing over the sector nearby, it might have some patrol on the ground. \n\n Note: It is possible to attack the cruiser with an artillery turret in indirect mode. But better not to poke the giant without any proper preparations.</AMC_Cruiser_LetterApproachText>
+  <AMC_Cruiser_LetterProvokedLabel>Cruiser retaliating!</AMC_Cruiser_LetterProvokedLabel>
+  <AMC_Cruiser_LetterProvokedText>Your artillery has struck the mechanoid cruiser! It's now slowing down and firing salvos at the colony with its auxiliary small 406mm guns.</AMC_Cruiser_LetterProvokedText>
+  <AMC_Cruiser_LetterDefeatedLabel>Mechanoid cruiser destroyed</AMC_Cruiser_LetterDefeatedLabel>
+  <AMC_Cruiser_LetterDefeatedText>Heavy hits have crippled the mechanoid cruiser. Its burning hull is drifting down toward the horizon.</AMC_Cruiser_LetterDefeatedText>
+  <AMC_Cruiser_LetterDefeatedCrashSiteText>Heavy hits have crippled the mechanoid cruiser and crashes nearby. Might worth to check for any loots.</AMC_Cruiser_LetterDefeatedCrashSiteText>
+  <AMC_Cruiser_CrashSiteThreatLabel>Surviving mechanoid guards</AMC_Cruiser_CrashSiteThreatLabel>
+  <AMC_Cruiser_EngageLabel>Engage cruiser</AMC_Cruiser_EngageLabel>
+  <AMC_Cruiser_EngageDesc>Order this turret to fire at the Mechanoid Cruiser overhead.</AMC_Cruiser_EngageDesc>
+  <AMC_Cruiser_DisabledRoofed>Cannot engage the cruiser under a roof.</AMC_Cruiser_DisabledRoofed>
 </LanguageData>

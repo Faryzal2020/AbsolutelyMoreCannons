@@ -305,7 +305,7 @@
 			<gravityFactor>5</gravityFactor>
 			<applyDamageToExplosionCellsNeighbors>true</applyDamageToExplosionCellsNeighbors>
 			<guidanceOnDescending>true</guidanceOnDescending>
-			<homingAcceleration>0.15</homingAcceleration>
+			<homingTurnRate>0.15</homingTurnRate>
 			<retargetRadius>20</retargetRadius>
 			<trajectoryWorker>AbsolutelyMoreCannons.VLSTrajectoryWorker</trajectoryWorker>
 			<guidanceDelay>1</guidanceDelay>
@@ -351,8 +351,9 @@
 			<applyDamageToExplosionCellsNeighbors>true</applyDamageToExplosionCellsNeighbors>
 			<explosionEffect>ExtinguisherExplosion</explosionEffect>
 			<guidanceOnDescending>true</guidanceOnDescending>
-			<homingAcceleration>0.15</homingAcceleration>
-			<retargetRadius>20</retargetRadius>
+			<homingTurnRate>0.1</homingTurnRate>
+			<homingAcceleration>0.01</homingAcceleration>
+			<retargetRadius>25</retargetRadius>
 			<trajectoryWorker>AbsolutelyMoreCannons.VLSTrajectoryWorker</trajectoryWorker>
 			<guidanceDelay>1</guidanceDelay>
 		</projectile>
@@ -514,7 +515,7 @@
 			<explosionRadius>0.5</explosionRadius>
 			<applyDamageToExplosionCellsNeighbors>true</applyDamageToExplosionCellsNeighbors>
 			<guidanceOnDescending>true</guidanceOnDescending>
-			<homingAcceleration>0</homingAcceleration>
+			<homingTurnRate>0.15</homingTurnRate>
 			<retargetRadius>20</retargetRadius>
 			<trajectoryWorker>AbsolutelyMoreCannons.VLSTrajectoryWorker</trajectoryWorker>
 			<guidanceDelay>4</guidanceDelay>
@@ -570,7 +571,7 @@
 			<applyDamageToExplosionCellsNeighbors>true</applyDamageToExplosionCellsNeighbors>
 			<explosionEffect>ExtinguisherExplosion</explosionEffect>
 			<guidanceOnDescending>true</guidanceOnDescending>
-			<homingAcceleration>0.15</homingAcceleration>
+			<homingTurnRate>0.15</homingTurnRate>
 			<retargetRadius>20</retargetRadius>
 			<trajectoryWorker>AbsolutelyMoreCannons.VLSTrajectoryWorker</trajectoryWorker>
 			<guidanceDelay>4</guidanceDelay>

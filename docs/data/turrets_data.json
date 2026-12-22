@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20",
+  "generatedAt": "2026-12-21",
   "categoryOrder": [
     "Autocannons",
     "Cannons",
@@ -8832,7 +8832,8 @@
             "airburst": null,
             "guided": {
               "guidanceOnDescending": true,
-              "homingAcceleration": 0.15,
+              "homingTurnRate": 0.15,
+              "homingAcceleration": 0.0,
               "retargetRadius": 20.0,
               "guidanceDelay": 1.0,
               "vlsLaunchAngle": 0.0,
@@ -8889,7 +8890,8 @@
             "airburst": null,
             "guided": {
               "guidanceOnDescending": true,
-              "homingAcceleration": 0.15,
+              "homingTurnRate": 0.15,
+              "homingAcceleration": 0.0,
               "retargetRadius": 20.0,
               "guidanceDelay": 1.0,
               "vlsLaunchAngle": 0.0,

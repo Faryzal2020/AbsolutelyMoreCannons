@@ -6,7 +6,7 @@
 	<ThingDef ParentName="AMCTurretMannedBase"> <!-- AMCTurretAutoBase -->
 		<defName>Turret_30mmGAU8Avenger_Base</defName>
 		<label>GAU-8 Avenger</label>
-    	<description>Manned direct-fire rotary cannon. Uses 30x173mm ammo.\nRange: 5–110 | Mag: 1500 (1200–3900 RPM, burst 20/50/100) | Traverse: 120°/s\nCrew: Exposed (suppression-immune) | Traits: CIWS (110 tiles), Cook-off risk</description>
+    	<description>Manned direct-fire rotary cannon. Uses 30x173mm ammo.\nRange: 5–300 | Mag: 1500 (1200–3900 RPM, burst 20/50/100) | Traverse: 120°/s\nCrew: Exposed (suppression-immune) | Traits: CIWS (300 tiles), Cook-off risk</description>
 		<constructionSkillPrerequisite>6</constructionSkillPrerequisite>
 		<graphicData>
 			<texPath>Things/Building/M30mmGAU8Avenger</texPath>

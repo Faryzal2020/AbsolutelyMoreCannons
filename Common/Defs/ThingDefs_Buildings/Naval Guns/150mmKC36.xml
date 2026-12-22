@@ -6,7 +6,7 @@
 	<ThingDef ParentName="AMCTurretMannedBase">
 		<defName>Turret_150mmKC36_Base</defName>
 		<label>15cm Tbts KC/36</label>
-		<description>Manned direct-fire naval gun. Uses 150mm/48 ammo.\nRange: 8–220 | Single-shot (10s reload) | Traverse: 24°/s\nCrew: Open-top shield (100°, 30mm RHA, suppression-immune)</description>
+		<description>Manned direct-fire naval gun. Uses 150mm/48 ammo.\nRange: 8–220 | Single-shot (10s reload) | Traverse: 21°/s\nCrew: Open-top shield (100°, 30mm RHA, suppression-immune)</description>
 		<constructionSkillPrerequisite>5</constructionSkillPrerequisite>
 		<graphicData>
 			<texPath>Things/Building/M150mmKC36</texPath>

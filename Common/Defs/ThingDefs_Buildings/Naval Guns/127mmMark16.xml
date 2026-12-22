@@ -11,7 +11,7 @@
 	<ThingDef ParentName="AMCTurretMannedBase">
 		<defName>Turret_127mmMark16_Base</defName>
 		<label>5"/54 (12.7 cm) Mark 16</label>
-		<description>Manned dual-mode (Direct / Indirect) naval gun. Uses 127mm/54 ammo.\nRange: 8–210 (Indirect 25+, World 56 tiles) | Mag: 50 (3.5s cooldown) | Traverse: 18°/s\nCrew: Exposed (suppression-immune) | Traits: Cook-off risk</description>
+		<description>Manned dual-mode (Direct / Indirect) naval gun. Uses 127mm/54 ammo.\nRange: 8–210 (Indirect 25+, World 56 tiles) | Mag: 50 (3.5s cooldown) | Traverse: 24°/s\nCrew: Exposed (suppression-immune) | Traits: Cook-off risk</description>
 		<constructionSkillPrerequisite>6</constructionSkillPrerequisite>
 		<graphicData>
 			<texPath>Things/Building/M127mmMark16</texPath>
@@ -242,7 +242,7 @@
 	<ThingDef ParentName="AMCArtilleryBase">
 		<defName>Turret_127mmMark16_indirect_Base</defName>
 		<label>5"/54 (12.7 cm) Mark 16 (indirect)</label>
-		<description>Manned dual-mode (Direct / Indirect) naval gun. Uses 127mm/54 ammo.\nRange: 8–210 (Indirect 25+, World 56 tiles) | Mag: 50 (3.5s cooldown) | Traverse: 18°/s\nCrew: Exposed (suppression-immune) | Traits: Cook-off risk</description>
+		<description>Manned dual-mode (Direct / Indirect) naval gun. Uses 127mm/54 ammo.\nRange: 8–210 (Indirect 25+, World 56 tiles) | Mag: 50 (3.5s cooldown) | Traverse: 24°/s\nCrew: Exposed (suppression-immune) | Traits: Cook-off risk</description>
 		<constructionSkillPrerequisite>6</constructionSkillPrerequisite>
 		<graphicData>
 			<texPath>Things/Building/M127mmMark16</texPath>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Defs>
+
+	<!-- Cruiser-only 406mm APHE caliber: intentionally NOT craftable, NOT tradeable, and NOT lootable until custom item art is ready. -->
+
+	<!-- ==================== AmmoSet ========================== -->
+
+	<CombatExtended.AmmoSetDef>
+		<defName>AmmoSet_406mmCruiser_indirect_Shells</defName>
+		<label>406mm mechanoid cruiser shells</label>
+		<ammoTypes>
+			<Ammo_406mmCruiser_APHE>Bullet_406mmCruiser_indirect_APHE</Ammo_406mmCruiser_APHE>
+		</ammoTypes>
+		<isMortarAmmoSet>true</isMortarAmmoSet>
+	</CombatExtended.AmmoSetDef>
+
+	<!-- ==================== Ammo ========================== -->
+
+	<ThingDef Class="CombatExtended.AmmoDef" ParentName="HeavyAmmoBase">
+		<defName>Ammo_406mmCruiser_APHE</defName>
+		<label>406mm cruiser shell (APHE)</label>
+		<description>Heavy armor-piercing high-explosive naval ordnance fired by Mechanoid Cruisers during orbital sweep bombardments.</description>
+		<graphicData>
+			<texPath>Things/Projectile/LargeShell</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<statBases>
+			<MarketValue>0</MarketValue>
+			<Mass>680</Mass>
+			<Bulk>520</Bulk>
+		</statBases>
+		<tradeability>None</tradeability>
+		<tradeTags Inherit="False" />
+		<thingCategories Inherit="False" />
+		<generateCommonality>0</generateCommonality>
+		<destroyOnDrop>true</destroyOnDrop>
+		<stackLimit>10</stackLimit>
+		<ammoClass>ExplosiveAP</ammoClass>
+		<isMortarAmmo>true</isMortarAmmo>
+		<detonateProjectile>Bullet_406mmCruiser_indirect_APHE</detonateProjectile>
+		<cookOffFlashScale>25</cookOffFlashScale>
+		<cookOffSound>MortarBomb_Explode</cookOffSound>
+	</ThingDef>
+
+	<!-- ================== Projectile ================== -->
+
+	<ThingDef ParentName="BaseExplosiveBullet">
+		<defName>Bullet_406mmCruiser_indirect_APHE</defName>
+		<label>406mm cruiser shell (APHE)</label>
+		<thingClass>CombatExtended.ProjectileCE_Explosive</thingClass>
+		<graphicData>
+			<texPath>Things/Projectile/LargeShell</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<shaderType>TransparentPostLight</shaderType>
+			<drawSize>1.1</drawSize>
+		</graphicData>
+		<projectile Class="CombatExtended.ProjectilePropertiesCE">
+			<speed>0</speed>
+			<flyOverhead>true</flyOverhead>
+			<dropsCasings>false</dropsCasings>
+			<gravityFactor>4</gravityFactor>
+			<soundAmbient>MortarRound_Ambient</soundAmbient>
+			<soundImpactAnticipate>AMC_Directfire_PreImpact</soundImpactAnticipate>
+			<soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
+			<soundExplode>MortarBomb_Explode</soundExplode>
+			<damageDef>Bomb</damageDef>
+			<damageAmountBase>420</damageAmountBase>
+			<armorPenetrationSharp>45</armorPenetrationSharp>
+			<armorPenetrationBlunt>950</armorPenetrationBlunt>
+			<explosionRadius>4.2</explosionRadius>
+			<applyDamageToExplosionCellsNeighbors>true</applyDamageToExplosionCellsNeighbors>
+			<screenShakeFactor>0.8</screenShakeFactor>
+			<shellingProps>
+				<tilesPerTick>0.15</tilesPerTick>
+				<range>80</range>
+				<damage>0.45</damage>
+			</shellingProps>
+		</projectile>
+		<comps>
+			<li Class="CombatExtended.CompProperties_Fragments">
+				<fragments>
+					<Fragment_Large>50</Fragment_Large>
+					<Fragment_Small>20</Fragment_Small>
+				</fragments>
+				<fragAngleRange>0~15</fragAngleRange>
+			</li>
+		</comps>
+		<modExtensions>
+			<li Class="AbsolutelyMoreCannons.ImpactGroundDecalExtension">
+				<spawnCrater>true</spawnCrater>
+				<spawnSoot>true</spawnSoot>
+				<craterScaleMultiplier>1.1</craterScaleMultiplier>
+				<sootScaleMultiplier>1.2</sootScaleMultiplier>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+</Defs>

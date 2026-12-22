@@ -11,7 +11,7 @@
 	<ThingDef ParentName="AMCTurretMannedBase"> 
 		<defName>Turret_120mmTAK120_Base</defName>
 		<label>12cm/46 TAK120</label>
-    	<description>Manned dual-mode (Direct / Indirect) naval gun. Uses 120mm/46 ammo.\nRange: 8–200 (Indirect 25+, World 46 tiles) | Mag: 52 (80 RPM, burst 3/6) | Traverse: 18°/s\nCrew: Exposed (suppression-immune) | Traits: Cook-off risk</description>
+    	<description>Manned dual-mode (Direct / Indirect) naval gun. Uses 120mm/46 ammo.\nRange: 8–200 (Indirect 25+, World 46 tiles) | Mag: 52 (80 RPM, burst 3/6) | Traverse: 24°/s\nCrew: Exposed (suppression-immune) | Traits: Cook-off risk</description>
 		<constructionSkillPrerequisite>7</constructionSkillPrerequisite>
 		<graphicData>
 			<texPath>Things/Building/M120mmTAK120</texPath>
@@ -45,7 +45,7 @@
 		<comps>
 			<li Class="CompProperties_Power">
 				<compClass>CompPowerTrader</compClass>
-				<basePowerConsumption>800</basePowerConsumption>
+				<basePowerConsumption>700</basePowerConsumption>
 			</li>
 
       		<li Class="AbsolutelyMoreCannons.CompProperties_TurretBarrel" />
@@ -248,7 +248,7 @@
 	<ThingDef ParentName="AMCArtilleryBase">
 		<defName>Turret_120mmTAK120_indirect_Base</defName>
 		<label>12cm/46 TAK120 (indirect)</label>
-    <description>Manned dual-mode (Direct / Indirect) naval gun. Uses 120mm/46 ammo.\nRange: 8–200 (Indirect 25+, World 46 tiles) | Mag: 52 (80 RPM, burst 3/6) | Traverse: 18°/s\nCrew: Exposed (suppression-immune) | Traits: Cook-off risk</description>
+    <description>Manned dual-mode (Direct / Indirect) naval gun. Uses 120mm/46 ammo.\nRange: 8–200 (Indirect 25+, World 46 tiles) | Mag: 52 (80 RPM, burst 3/6) | Traverse: 24°/s\nCrew: Exposed (suppression-immune) | Traits: Cook-off risk</description>
 		<constructionSkillPrerequisite>7</constructionSkillPrerequisite>
 		<graphicData>
 			<texPath>Things/Building/M120mmTAK120</texPath>
@@ -284,7 +284,7 @@
 		<comps>
 			<li Class="CompProperties_Power">
 				<compClass>CompPowerTrader</compClass>
-				<basePowerConsumption>800</basePowerConsumption>
+				<basePowerConsumption>700</basePowerConsumption>
 			</li>
 
       		<li Class="AbsolutelyMoreCannons.CompProperties_TurretBarrel" />

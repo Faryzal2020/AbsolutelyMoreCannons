@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <GameConditionDef>
+    <defName>AMC_MechanoidCruiserOverhead</defName>
+    <label>mechanoid cruiser overhead</label>
+    <description>A massive mechanoid cruiser is sweeping low over the colony.</description>
+    <conditionClass>AbsolutelyMoreCannons.GameCondition_MechanoidCruiser</conditionClass>
+    <canBePermanent>false</canBePermanent>
+    <letterDef>ThreatSmall</letterDef>
+  </GameConditionDef>
+
+  <IncidentDef>
+    <defName>AMC_MechanoidCruiserFlyby</defName>
+    <label>mechanoid cruiser sweep</label>
+    <category>ThreatBig</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>AbsolutelyMoreCannons.IncidentWorker_MechanoidCruiser</workerClass>
+    <baseChance>0.8</baseChance>
+    <earliestDay>45</earliestDay>
+    <minThreatPoints>1200</minThreatPoints>
+    <minRefireDays>25</minRefireDays>
+    <letterDef>ThreatSmall</letterDef>
+  </IncidentDef>
+
+  <DutyDef>
+    <defName>AMC_CruiserSweepMarch</defName>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="JobGiver_AIFightEnemies">
+          <targetAcquireRadius>16</targetAcquireRadius>
+          <targetKeepRadius>20</targetKeepRadius>
+          <needLOSToAcquireNonPawnTargets>true</needLOSToAcquireNonPawnTargets>
+        </li>
+        <li Class="AbsolutelyMoreCannons.JobGiver_CruiserSweepExit" />
+        <li Class="JobGiver_ExitMapBest">
+          <defaultLocomotion>Walk</defaultLocomotion>
+          <forceCanDigIfCantReachMapEdge>true</forceCanDigIfCantReachMapEdge>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+</Defs>

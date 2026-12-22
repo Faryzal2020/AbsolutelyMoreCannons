@@ -20,7 +20,6 @@
     </li>
   </modDependencies>
   <incompatibleWith>
-    <li>Faryzal2020.AMC2_copy</li>
     <li>Faryzal2020.AMC</li>
     <li>Faryzal2020.AMCCE</li>
   </incompatibleWith>

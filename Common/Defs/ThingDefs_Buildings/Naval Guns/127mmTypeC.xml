@@ -11,7 +11,7 @@
 	<ThingDef ParentName="AMCTurretMannedBase">
 		<defName>Turret_127mmTypeC_Base</defName>
 		<label>12.7cm 3rd Year Type C</label>
-		<description>Manned dual-mode (Direct / Indirect) naval gun. Uses 127mm/50 ammo.\nRange: 7–200 (Indirect 25+, World 46 tiles) | Mag: 80 (2-rd burst, 180 RPM) | Traverse: 21°/s\nCrew: Enclosed (100% bullet, 100% blast, suppression-immune) | Traits: Twin-barrel, Cook-off risk</description>
+		<description>Manned dual-mode (Direct / Indirect) naval gun. Uses 127mm/50 ammo.\nRange: 7–200 (Indirect 25+, World 46 tiles) | Mag: 80 (2-rd burst, 180 RPM) | Traverse: 21°/s\nCrew: Enclosed (100% bullet, 80% blast, suppression-immune) | Traits: Twin-barrel, Cook-off risk</description>
 		<constructionSkillPrerequisite>6</constructionSkillPrerequisite>
 		<graphicData>
 			<texPath>Things/Building/M127mmTypeC</texPath>
@@ -51,7 +51,7 @@
 			</li>
 			<li Class="CompProperties_Power">
 				<compClass>CompPowerTrader</compClass>
-				<basePowerConsumption>700</basePowerConsumption>
+				<basePowerConsumption>600</basePowerConsumption>
 			</li>
 			<li Class="AbsolutelyMoreCannons.CompProperties_TurretBarrel" />
 			<li Class="AbsolutelyMoreCannons.CompProperties_TurretPreserveAmmo" />
@@ -244,7 +244,7 @@
 	<ThingDef ParentName="AMCArtilleryBase">
 		<defName>Turret_127mmTypeC_indirect_Base</defName>
 		<label>12.7cm 3rd Year Type C (indirect)</label>
-		<description>Manned dual-mode (Direct / Indirect) naval gun. Uses 127mm/50 ammo.\nRange: 7–200 (Indirect 25+, World 46 tiles) | Mag: 80 (2-rd burst, 180 RPM) | Traverse: 21°/s\nCrew: Enclosed (100% bullet, 100% blast, suppression-immune) | Traits: Twin-barrel, Cook-off risk</description>
+		<description>Manned dual-mode (Direct / Indirect) naval gun. Uses 127mm/50 ammo.\nRange: 7–200 (Indirect 25+, World 46 tiles) | Mag: 80 (2-rd burst, 180 RPM) | Traverse: 21°/s\nCrew: Enclosed (100% bullet, 80% blast, suppression-immune) | Traits: Twin-barrel, Cook-off risk</description>
 		<constructionSkillPrerequisite>6</constructionSkillPrerequisite>
 		<graphicData>
 			<texPath>Things/Building/M127mmTypeC</texPath>
@@ -290,7 +290,7 @@
 			</li>
 			<li Class="CompProperties_Power">
 				<compClass>CompPowerTrader</compClass>
-				<basePowerConsumption>700</basePowerConsumption>
+				<basePowerConsumption>600</basePowerConsumption>
 			</li>
 			<li Class="AbsolutelyMoreCannons.CompProperties_TurretBarrel" />
 			<li Class="AbsolutelyMoreCannons.CompProperties_TurretPreserveAmmo" />

@@ -78,6 +78,17 @@
 	  	ArmorPiercing, Sabot, IncendiaryAP, ExplosiveAP, IncendiaryFuel, GrenadeHE, GrenadeIncendiary, RocketHEAT, Antigrain, RadiationIonising -->
 		<isMortarAmmo>false</isMortarAmmo>
 		<cookOffProjectile>Bullet_40x365mm_AP</cookOffProjectile>
+		<modExtensions>
+			<li Class="AbsolutelyMoreCannons.AmmoTargetingExtension">
+				<rules>
+					<li Class="AbsolutelyMoreCannons.TargetRule_Armor">
+						<mode>Prioritize</mode>
+						<sharpAtMost>90</sharpAtMost>
+						<order>ThickestFirst</order>
+					</li>
+				</rules>
+			</li>
+		</modExtensions>
 	</ThingDef>
 
 	<!-- ================== Projectiles ================== -->

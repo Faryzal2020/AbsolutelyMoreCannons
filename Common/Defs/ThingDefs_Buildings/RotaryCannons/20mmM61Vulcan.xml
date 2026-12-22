@@ -6,7 +6,7 @@
 	<ThingDef ParentName="AMCTurretMannedBase"> <!-- AMCTurretAutoBase -->
 		<defName>Turret_20mmM61Vulcan_Base</defName>
 		<label>M61 Vulcan</label>
-    	<description>Manned direct-fire rotary cannon. Uses 20x102mm NATO (Vulcan) ammo.\nRange: 4–75 | Mag: 1500 (1500–3000 RPM, burst 20/50/100) | Traverse: 120°/s\nCrew: Open-top shield (360°, 10mm RHA, suppression-immune) | Traits: CIWS (75 tiles), Cook-off risk</description>
+    	<description>Manned direct-fire rotary cannon. Uses 20x102mm NATO (Vulcan) ammo.\nRange: 4–300 | Mag: 1500 (1500–3000 RPM, burst 20/50/100) | Traverse: 120°/s\nCrew: Open-top shield (360°, 10mm RHA, suppression-immune) | Traits: CIWS (300 tiles), Cook-off risk</description>
 		<constructionSkillPrerequisite>6</constructionSkillPrerequisite>
 		<graphicData>
 			<texPath>Things/Building/M20mmM61Vulcan</texPath>
@@ -262,7 +262,7 @@
 				<hasStandardCommand>true</hasStandardCommand>
 				<defaultProjectile>Bullet_20x102mmNATO_AP</defaultProjectile>
 				<warmupTime>0.3</warmupTime>
-				<range>300</range>
+				<range>400</range>
 				<ticksBetweenBurstShots>24</ticksBetweenBurstShots>
 				<burstShotCount>16</burstShotCount>
 				<recoilPattern>Mounted</recoilPattern>
@@ -279,7 +279,7 @@
 				<hasStandardCommand>true</hasStandardCommand>
 				<defaultProjectile>Bullet_20x102mmNATO_AP</defaultProjectile>
 				<warmupTime>0.3</warmupTime>
-				<range>200</range>
+				<range>400</range>
 				<ticksBetweenBurstShots>24</ticksBetweenBurstShots>
 				<burstShotCount>16</burstShotCount>
 				<recoilPattern>Mounted</recoilPattern>
