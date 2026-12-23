@@ -1,0 +1,16 @@
+# Changelog
+
+Released: 2.0.1
+Unreleased: 2.0.2
+
+## 2.0.2 - Unreleased
+
+## 2.0.1 - 2026-12-24
+- Mortars and indirect turrets now lead moving targets.
+- Improved nuclear explosion effect.
+- Fixed Save Our Ship 2 compatibility; AMC turrets can be placed on ship hulls.
+- Improved the Mechanoid Cruiser event; Increased HP, added mechanoid drops, increased salvo frequency, and added new attack type during engagement. Also the cruiser stays targetable until its shadow clears the colony.
+- Added AMC crafting recipes in Vanilla Furniture Expanded - Production's large machining table and Vanilla Gravship Expanded's compact machining table.
+
+## 2.0.0 - 2026-12-22
+- Initial release of Absolutely More Cannons 2 for RimWorld 1.6 and 1.7, supporting both Combat Extended and Standalone modes.

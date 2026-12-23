@@ -406,12 +406,15 @@
 
   <!-- Artillery exception zone: the two tools in the Zone menu -->
   <AMC_ArtilleryException_Expand>Artillery exception zone</AMC_ArtilleryException_Expand>
-  <AMC_ArtilleryException_ExpandDesc>Enemies in this zone will not be targeted by AMC turrets loaded with explosive or fragmentation shells, except when manually targeted. Non-AMC turrets also respect this zone by default; this behavior can be changed in AMC mod settings.</AMC_ArtilleryException_ExpandDesc>
+  <AMC_ArtilleryException_ExpandDesc>Enemies in this zone, or moving to where a shell would land in it, will not be targeted by AMC turrets loaded with explosive or fragmentation shells, except when manually targeted. Non-AMC turrets also respect this zone by default; this behavior can be changed in AMC mod settings.</AMC_ArtilleryException_ExpandDesc>
   <AMC_ArtilleryException_Clear>Clear artillery exception zone</AMC_ArtilleryException_Clear>
   <AMC_Settings_ArtilleryExceptionAllTurrets>Apply Artillery exception zone for non-AMC turrets</AMC_Settings_ArtilleryExceptionAllTurrets>
   <AMC_Settings_ArtilleryExceptionAllTurretsTip>Off: Only AMC turrets respect the artillery exception zone. On: Non-AMC turrets respect the artillery exception zone.</AMC_Settings_ArtilleryExceptionAllTurretsTip>
   <AMC_Settings_AmmoDecidesTargets>Ammunition decides targets</AMC_Settings_AmmoDecidesTargets>
   <AMC_Settings_AmmoDecidesTargetsTip>On: a turret picks its targets by the rules of the ammunition it has loaded: armour-piercing rounds go for armoured targets, firefoam rounds only for fires. This also applies to other mods' ammunition of the same types. Off: every round is fired at the same targets.</AMC_Settings_AmmoDecidesTargetsTip>
+  <AMC_Settings_LeadMovingTargets>Artillery leads moving targets</AMC_Settings_LeadMovingTargets>
+  <AMC_Settings_LeadMovingTargetsTip>On: Mortars and indirect turrets aim where a moving target will be when the shell lands. Off: They aim where the target is now.</AMC_Settings_LeadMovingTargetsTip>
+  <AMC_Settings_LeadErrorScale>Lead error: {0}%</AMC_Settings_LeadErrorScale>
   <!-- Ammunition targeting profiles: the turret's inspect text names the loaded round's profile -->
   <AMC_Targeting_Inspect>Targeting: {0}</AMC_Targeting_Inspect>
   <AMC_ArtilleryException_ClearDesc>Remove cells from the artillery exception zone, allowing turrets loaded with explosive or fragmentation shells to target enemies there again.</AMC_ArtilleryException_ClearDesc>
@@ -428,7 +431,7 @@
   <AMC_Settings_CruiserAudioEntry>Passing audio entry threshold: {0}%</AMC_Settings_CruiserAudioEntry>
   <AMC_Settings_CruiserAudioDelay>Passing audio extra delay: {0} ticks ({1}s)</AMC_Settings_CruiserAudioDelay>
   <AMC_Settings_CruiserDefeatAudioDelay>Defeat audio delay: {0} ticks ({1}s)</AMC_Settings_CruiserDefeatAudioDelay>
-  <AMC_Settings_CruiserEngagedDuration>Engaged duration: {0}s</AMC_Settings_CruiserEngagedDuration>
+  <AMC_Settings_CruiserEngagedDuration>Engaged loiter duration: {0}s</AMC_Settings_CruiserEngagedDuration>
   <AMC_Settings_CruiserEngineFade>Engine loop fade-out window: {0}s</AMC_Settings_CruiserEngineFade>
   <AMC_Settings_CruiserAudioVolume>Cruiser audio volume: {0}%</AMC_Settings_CruiserAudioVolume>
   <AMC_Settings_CruiserResetDefaults>Reset Cruiser Defaults</AMC_Settings_CruiserResetDefaults>
@@ -444,7 +447,12 @@
   <AMC_Cruiser_LetterApproachLabel>Mechanoid cruiser overhead</AMC_Cruiser_LetterApproachLabel>
   <AMC_Cruiser_LetterApproachText>A massive mechanoid cruiser is passing over the sector nearby, it might have some patrol on the ground. \n\n Note: It is possible to attack the cruiser with an artillery turret in indirect mode. But better not to poke the giant without any proper preparations.</AMC_Cruiser_LetterApproachText>
   <AMC_Cruiser_LetterProvokedLabel>Cruiser retaliating!</AMC_Cruiser_LetterProvokedLabel>
-  <AMC_Cruiser_LetterProvokedText>Your artillery has struck the mechanoid cruiser! It's now slowing down and firing salvos at the colony with its auxiliary small 406mm guns.</AMC_Cruiser_LetterProvokedText>
+  <AMC_Cruiser_LetterProvokedText>Your artillery has struck the mechanoid cruiser! It's now slowing down and firing salvos at the colony with its auxiliary 406mm guns, while preparing mechanoid drop pod assaults.</AMC_Cruiser_LetterProvokedText>
+  <AMC_Cruiser_LetterDropPodsLabel>Cruiser drop pod assault</AMC_Cruiser_LetterDropPodsLabel>
+  <AMC_Cruiser_LetterDropPodsText>The mechanoid cruiser has launched mechanoid drop pods onto the area!</AMC_Cruiser_LetterDropPodsText>
+  <AMC_Cruiser_MsgDropPodsWave>The mechanoid cruiser has launched another wave of mechanoid drop pods.</AMC_Cruiser_MsgDropPodsWave>
+  <AMC_Cruiser_LetterMainGunLabel>Cruiser charging main railgun!</AMC_Cruiser_LetterMainGunLabel>
+  <AMC_Cruiser_LetterMainGunText>The Mechanoid Cruiser is heavily damaged! Its main cannons seems to be rotating towards the colony.</AMC_Cruiser_LetterMainGunText>
   <AMC_Cruiser_LetterDefeatedLabel>Mechanoid cruiser destroyed</AMC_Cruiser_LetterDefeatedLabel>
   <AMC_Cruiser_LetterDefeatedText>Heavy hits have crippled the mechanoid cruiser. Its burning hull is drifting down toward the horizon.</AMC_Cruiser_LetterDefeatedText>
   <AMC_Cruiser_LetterDefeatedCrashSiteText>Heavy hits have crippled the mechanoid cruiser and crashes nearby. Might worth to check for any loots.</AMC_Cruiser_LetterDefeatedCrashSiteText>

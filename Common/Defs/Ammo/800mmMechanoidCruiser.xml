@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Defs>
+
+	<!-- Cruiser-only 800mm high-velocity railgun main caliber: NOT craftable, NOT tradeable, and NOT lootable. -->
+
+	<!-- ==================== AmmoSet ========================== -->
+
+	<CombatExtended.AmmoSetDef>
+		<defName>AmmoSet_800mmCruiser_Railgun_Shells</defName>
+		<label>800mm mechanoid cruiser railgun slugs</label>
+		<ammoTypes>
+			<Ammo_800mmCruiser_Railgun>Bullet_800mmCruiser_Railgun</Ammo_800mmCruiser_Railgun>
+		</ammoTypes>
+		<isMortarAmmoSet>true</isMortarAmmoSet>
+	</CombatExtended.AmmoSetDef>
+
+	<!-- ==================== Ammo ========================== -->
+
+	<ThingDef Class="CombatExtended.AmmoDef" ParentName="HeavyAmmoBase">
+		<defName>Ammo_800mmCruiser_Railgun</defName>
+		<label>800mm cruiser railgun slug</label>
+		<description>Colossal 800mm hypervelocity kinetic-thermonuclear slug fired by a Mechanoid Cruiser's axial main railgun. Unblockable penetration with a localized nuclear impact blast.</description>
+		<graphicData>
+			<texPath>Things/Projectile/LargeShell</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<statBases>
+			<MarketValue>0</MarketValue>
+			<Mass>2400</Mass>
+			<Bulk>1800</Bulk>
+		</statBases>
+		<tradeability>None</tradeability>
+		<tradeTags Inherit="False" />
+		<thingCategories Inherit="False" />
+		<generateCommonality>0</generateCommonality>
+		<destroyOnDrop>true</destroyOnDrop>
+		<stackLimit>5</stackLimit>
+		<ammoClass>Antigrain</ammoClass>
+		<isMortarAmmo>true</isMortarAmmo>
+		<detonateProjectile>Bullet_800mmCruiser_Railgun</detonateProjectile>
+		<cookOffFlashScale>30</cookOffFlashScale>
+		<cookOffSound>AMC_NukeExplosionSound</cookOffSound>
+	</ThingDef>
+
+	<!-- ================== Projectile ================== -->
+
+	<ThingDef ParentName="BaseExplosiveBullet">
+		<defName>Bullet_800mmCruiser_Railgun</defName>
+		<label>800mm cruiser railgun slug</label>
+		<thingClass>CombatExtended.ProjectileCE_Explosive</thingClass>
+		<graphicData>
+			<texPath>Things/Projectile/LargeShell</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<shaderType>TransparentPostLight</shaderType>
+			<drawSize>1.6</drawSize>
+		</graphicData>
+		<projectile Class="CombatExtended.ProjectilePropertiesCE">
+			<speed>180</speed>
+			<flyOverhead>true</flyOverhead>
+			<dropsCasings>false</dropsCasings>
+			<gravityFactor>16</gravityFactor>
+			<soundAmbient>MortarRound_Ambient</soundAmbient>
+			<soundImpactAnticipate>AMC_Directfire_PreImpact</soundImpactAnticipate>
+			<soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
+			<soundExplode>AMC_NukeExplosionSound</soundExplode>
+			<damageDef>BombSuper</damageDef>
+			<!-- 30% explosive power of player's 406mm W23 nuclear shell (50000 dmg, 50 radius) with unblockable penetration -->
+			<damageAmountBase>15000</damageAmountBase>
+			<armorPenetrationSharp>9999</armorPenetrationSharp>
+			<armorPenetrationBlunt>999999</armorPenetrationBlunt>
+			<explosionRadius>15</explosionRadius>
+			<explosionChanceToStartFire>1</explosionChanceToStartFire>
+			<explosionDamageFalloff>true</explosionDamageFalloff>
+			<applyDamageToExplosionCellsNeighbors>true</applyDamageToExplosionCellsNeighbors>
+			<explosionEffect>AMC_NukeEffect</explosionEffect>
+			<doExplosionVFX>false</doExplosionVFX>
+			<postExplosionSpawnThingDef>Filth_Ash</postExplosionSpawnThingDef>
+			<postExplosionSpawnChance>0.05</postExplosionSpawnChance>
+			<postExplosionSpawnThingCount>1</postExplosionSpawnThingCount>
+			<screenShakeFactor>5</screenShakeFactor>
+			<shellingProps>
+				<tilesPerTick>0.45</tilesPerTick>
+				<range>120</range>
+				<damage>0.65</damage>
+			</shellingProps>
+		</projectile>
+		<comps>
+			<li Class="CombatExtended.CompProperties_Fragments">
+				<fragments>
+					<Fragment_Large>12</Fragment_Large>
+					<Fragment_Small>24</Fragment_Small>
+				</fragments>
+			</li>
+		</comps>
+		<modExtensions>
+			<li Class="AbsolutelyMoreCannons.ImpactGroundDecalExtension">
+				<spawnCrater>true</spawnCrater>
+				<spawnSoot>true</spawnSoot>
+				<craterScaleMultiplier>1.2</craterScaleMultiplier>
+				<sootScaleMultiplier>1.6</sootScaleMultiplier>
+				<craterOpacity>0.8</craterOpacity>
+				<sootOpacity>0.7</sootOpacity>
+				<craterSolidTicks>180000</craterSolidTicks>
+				<craterFadeTicks>3600</craterFadeTicks>
+				<sootSolidTicks>90000</sootSolidTicks>
+				<sootFadeTicks>1800</sootFadeTicks>
+			</li>
+			<li Class="AbsolutelyMoreCannons.NuclearDetonationExtension">
+				<!-- 30% scaled 4-zone nuclear detonation profile relative to Bullet_406mm2A3_indirect_Nuclear -->
+				<zone1CoreRadius>7</zone1CoreRadius>
+				<zone1PropagationSpeed>1.15</zone1PropagationSpeed>
+				<zone1StripRoofs>true</zone1StripRoofs>
+
+				<zone2InnerRadius>7</zone2InnerRadius>
+				<zone2OuterRadius>23</zone2OuterRadius>
+				<zone2WaveSpeed>1.15</zone2WaveSpeed>
+				<zone2MaxDamage>660</zone2MaxDamage>
+				<zone2MinDamage>150</zone2MinDamage>
+				<zone2BuildingDamageMultiplier>2</zone2BuildingDamageMultiplier>
+				<zone2RoofCollapseRadius>16</zone2RoofCollapseRadius>
+
+				<zone3DelayTicks>1</zone3DelayTicks>
+				<zone3ThermalRadius>29</zone3ThermalRadius>
+				<zone3MaxThermalDamage>29</zone3MaxThermalDamage>
+				<zone3MinThermalDamage>5</zone3MinThermalDamage>
+				<zone3MaxFireChance>0.65</zone3MaxFireChance>
+				<zone3EmpRadius>32</zone3EmpRadius>
+				<zone3EmpDamage>75</zone3EmpDamage>
+
+				<zone4StartDelayTicks>120</zone4StartDelayTicks>
+				<zone4DurationTicks>5400</zone4DurationTicks>
+				<zone4TickInterval>60</zone4TickInterval>
+				<zone4FalloutRadius>18</zone4FalloutRadius>
+				<zone4BaseToxicSeverityPerPulse>0.011</zone4BaseToxicSeverityPerPulse>
+				<zone4InnerRadBurnChance>0.25</zone4InnerRadBurnChance>
+			</li>
+		</modExtensions>
+	</ThingDef>
+
+</Defs>

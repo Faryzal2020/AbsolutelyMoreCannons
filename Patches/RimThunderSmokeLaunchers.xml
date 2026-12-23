@@ -5,7 +5,7 @@
     RT_GrenadeLauncher). Give them 2 reloads aboard AMC's raid vehicles instead of the magazine-size ratio (which would
     load ~17 reloads for a 3-round launcher). Loads in both modes; does nothing when RimThunder Core is not active.
     RimWorld's PatchOperationFindMod matches by mod name ("RimThunder - Core"), with the packageId ("RimThunder.Core")
-    listed beside it as in Patches/SaveOurShip2.xml.
+    listed beside it.
   -->
   <Operation Class="PatchOperationFindMod">
     <mods>

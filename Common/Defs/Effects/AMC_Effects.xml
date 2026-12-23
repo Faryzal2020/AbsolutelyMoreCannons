@@ -1,9 +1,12 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <Defs>
 
   <EffecterDef>
     <defName>AMC_NukeEffect</defName>
     <children>
+      <li>
+        <subEffecterClass>AbsolutelyMoreCannons.SubEffecter_NuclearFlash</subEffecterClass>
+      </li>
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
         <moteDef>AMC_Mote_NuclearFlash</moteDef>
