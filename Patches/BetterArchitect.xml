@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!--
+    Compatibility with Better Architect Menu (ferny.BetterArchitect), loaded in both Combat Extended and Standalone
+    modes. Merges AMC2's turrets into Fight -> Weapons (hiding the empty AMC tab), places autoloaders under
+    Fight -> Ammunition, CNC Machine and Automated Ammo Fabricator under Make -> Produce, CNC Module under
+    Make -> Linkables, and exposes the Artillery Exception zone tools alongside Fight -> Weapons.
+  -->
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Better Architect Menu</li>
+      <li>ferny.BetterArchitect</li>
+    </mods>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <!-- Nest AMC under Security so Better Architect Menu hides it once empty (idempotent if patched upstream) -->
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/DesignationCategoryDef[defName="AMC"]/modExtensions/li[@Class="BetterArchitect.NestedCategoryExtension"]</xpath>
+          <nomatch Class="PatchOperationAddModExtension">
+            <xpath>Defs/DesignationCategoryDef[defName="AMC"]</xpath>
+            <value>
+              <li Class="BetterArchitect.NestedCategoryExtension">
+                <parentCategory>Security</parentCategory>
+              </li>
+            </value>
+          </nomatch>
+        </li>
+
+        <!-- Turrets: AMC -> Fight / Weapons -->
+        <li Class="PatchOperationReplace">
+          <success>Always</success>
+          <xpath>Defs/ThingDef[@Name="AMCTurretBase" or @Name="AMCArtilleryBase" or designationCategory="AMC"]/designationCategory</xpath>
+          <value>
+            <designationCategory>Ferny_Weapons</designationCategory>
+          </value>
+        </li>
+
+        <!-- Autoloaders: Security -> Fight / Ammunition -->
+        <li Class="PatchOperationReplace">
+          <success>Always</success>
+          <xpath>Defs/ThingDef[@Name="AMC_AutoloaderBase"]/designationCategory</xpath>
+          <value>
+            <designationCategory>Ferny_AmmunitionNetwork</designationCategory>
+          </value>
+        </li>
+
+        <!-- CNC Machine & Ammo Fabricator: Production -> Make / Produce -->
+        <li Class="PatchOperationReplace">
+          <success>Always</success>
+          <xpath>Defs/ThingDef[defName="CNCmachine" or defName="AMC_AmmoFabricator"]/designationCategory</xpath>
+          <value>
+            <designationCategory>Ferny_Production</designationCategory>
+          </value>
+        </li>
+
+        <!-- CNC Module: Misc -> Make / Linkables -->
+        <li Class="PatchOperationReplace">
+          <success>Always</success>
+          <xpath>Defs/ThingDef[defName="CNCmodule"]/designationCategory</xpath>
+          <value>
+            <designationCategory>Ferny_Auxiliaries</designationCategory>
+          </value>
+        </li>
+
+        <!-- Artillery Exception zone tools: also expose in Fight / Weapons Orders sidebar (stays in Zone too) -->
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/DesignationCategoryDef[defName="Ferny_Weapons"]/specialDesignatorClasses/li[.="AbsolutelyMoreCannons.Designator_ArtilleryExceptionExpand"]</xpath>
+          <nomatch Class="PatchOperationAdd">
+            <success>Always</success>
+            <xpath>Defs/DesignationCategoryDef[defName="Ferny_Weapons"]/specialDesignatorClasses</xpath>
+            <value>
+              <li>AbsolutelyMoreCannons.Designator_ArtilleryExceptionExpand</li>
+              <li>AbsolutelyMoreCannons.Designator_ArtilleryExceptionClear</li>
+            </value>
+          </nomatch>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+</Patch>

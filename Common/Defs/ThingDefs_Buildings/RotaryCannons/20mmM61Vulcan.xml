@@ -178,7 +178,7 @@
 				<firingAnimation>
 					<enabled>true</enabled>
 					<projectileSpawnOffset>5.5</projectileSpawnOffset>
-					<durationTicks>2</durationTicks>  <!-- 2 seconds (120 ticks) for debugging -->
+					<durationTicks>2</durationTicks>   
 					<burstSound>AMC_Vulcan_BurstLoop</burstSound>
 					<drawFlash>true</drawFlash>
 					<flashColor>(1,0.8,0.45,1)</flashColor>  <!-- Orange/yellow -->

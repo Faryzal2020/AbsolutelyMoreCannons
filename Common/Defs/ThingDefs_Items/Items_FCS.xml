@@ -47,6 +47,10 @@
         <spreadMultiplier>0.85</spreadMultiplier>
         <aimTimeMultiplier>0.95</aimTimeMultiplier>
         <cooldownMultiplier>1.00</cooldownMultiplier>
+        <!-- What a turret whose def sets neither stat fires with when nobody is at it (a manned turret with the
+             automation upgrade): the same on every module; the multipliers above are where the modules differ. -->
+        <fallbackAimingAccuracy>0.85</fallbackAimingAccuracy>
+        <fallbackShootingAccuracyTurret>1.8</fallbackShootingAccuracyTurret>
       </li>
     </modExtensions>
   </ThingDef>
@@ -123,6 +127,10 @@
         <aimTimeMultiplier>0.75</aimTimeMultiplier>
         <cooldownMultiplier>0.90</cooldownMultiplier>
         <trackingAbility>true</trackingAbility>
+        <!-- What a turret whose def sets neither stat fires with when nobody is at it (a manned turret with the
+             automation upgrade): the same on every module; the multipliers above are where the modules differ. -->
+        <fallbackAimingAccuracy>0.85</fallbackAimingAccuracy>
+        <fallbackShootingAccuracyTurret>1.8</fallbackShootingAccuracyTurret>
       </li>
     </modExtensions>
   </ThingDef>
@@ -216,6 +224,10 @@
         <aimTimeMultiplier>0.50</aimTimeMultiplier>
         <cooldownMultiplier>0.75</cooldownMultiplier>
         <trackingAbility>true</trackingAbility>
+        <!-- What a turret whose def sets neither stat fires with when nobody is at it (a manned turret with the
+             automation upgrade): the same on every module; the multipliers above are where the modules differ. -->
+        <fallbackAimingAccuracy>0.85</fallbackAimingAccuracy>
+        <fallbackShootingAccuracyTurret>1.8</fallbackShootingAccuracyTurret>
       </li>
     </modExtensions>
   </ThingDef>

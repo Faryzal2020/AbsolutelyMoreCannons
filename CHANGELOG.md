@@ -1,9 +1,13 @@
 # Changelog
 
-Released: 2.0.1
-Unreleased: 2.0.2
+Released: 2.0.2
+Unreleased: 2.0.3
 
-## 2.0.2 - Unreleased
+## 2.0.3 - Unreleased
+
+## 2.0.2 - 2026-12-24
+- Added compatibility with Better Architect Menu.
+- Added "Automation upgrade" feature: you can upgrade a manned turret into an automated turret with some materials and FCS module. Upgraded turrets can still be controlled by a pawn.
 
 ## 2.0.1 - 2026-12-24
 - Mortars and indirect turrets now lead moving targets.

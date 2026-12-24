@@ -117,10 +117,19 @@
     </placeWorkers>
     <hasInteractionCell>True</hasInteractionCell>
     <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <inspectorTabs>
+      <li>AbsolutelyMoreCannons.ITab_TurretAutomation</li>
+    </inspectorTabs>
     <comps>
       <li Class="CompProperties_Mannable">
         <manWorkType>Violent</manWorkType>
       </li>
+      <!-- The automation upgrade: lets the turret also fire with nobody at it (docs/xml_reference_guide.md). The FCS
+           comp stays locked (no command, no bonus) until the turret is upgraded. -->
+      <li Class="AbsolutelyMoreCannons.CompProperties_TurretAutomation">
+        <researchPrerequisite>AMC_FCS_Integration</researchPrerequisite>
+      </li>
+      <li Class="AbsolutelyMoreCannons.CompProperties_TurretFCS" />
     </comps>
     <tradeability>None</tradeability>
     <building>
@@ -158,11 +167,20 @@
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
     <designationCategory>AMC</designationCategory>
     <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <inspectorTabs>
+      <li>AbsolutelyMoreCannons.ITab_TurretAutomation</li>
+    </inspectorTabs>
     <comps>
       <li Class="CompProperties_Forbiddable"/>
       <li Class="CompProperties_Mannable">
         <manWorkType>Violent</manWorkType>
       </li>
+      <!-- The automation upgrade: lets the turret also fire with nobody at it (docs/xml_reference_guide.md). The FCS
+           comp stays locked (no command, no bonus) until the turret is upgraded. -->
+      <li Class="AbsolutelyMoreCannons.CompProperties_TurretAutomation">
+        <researchPrerequisite>AMC_FCS_Integration</researchPrerequisite>
+      </li>
+      <li Class="AbsolutelyMoreCannons.CompProperties_TurretFCS" />
       <li Class="AbsolutelyMoreCannons.CompProperties_TurretViewTransfer"/>
       <li Class="AbsolutelyMoreCannons.CompProperties_TurretPrioritizeClosest">
         <defaultPrioritizeClosest>true</defaultPrioritizeClosest>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- The automation upgrade of a manned turret (CompTurretAutomation): colonists carry its materials and the chosen
+       FCS module to the turret, then a constructor does the work. -->
+
+  <JobDef>
+    <defName>AMC_Job_HaulToTurretUpgrade</defName>
+    <driverClass>AbsolutelyMoreCannons.JobDriver_HaulToTurretUpgrade</driverClass>
+    <reportString>Hauling TargetB to TargetA for its automation upgrade.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>AMC_WorkGiver_HaulToTurretUpgrade</defName>
+    <label>deliver turret automation upgrade materials</label>
+    <giverClass>AbsolutelyMoreCannons.WorkGiver_HaulToTurretUpgrade</giverClass>
+    <workType>Hauling</workType>
+    <priorityInType>79</priorityInType>
+    <verb>deliver upgrade materials to</verb>
+    <gerund>delivering upgrade materials to</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <JobDef>
+    <defName>AMC_Job_UpgradeTurret</defName>
+    <driverClass>AbsolutelyMoreCannons.JobDriver_UpgradeTurret</driverClass>
+    <reportString>Installing automation upgrade on TargetA.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>AMC_WorkGiver_UpgradeTurret</defName>
+    <label>install turret automation upgrade</label>
+    <giverClass>AbsolutelyMoreCannons.WorkGiver_UpgradeTurret</giverClass>
+    <workType>Construction</workType>
+    <priorityInType>95</priorityInType>
+    <verb>install automation upgrade on</verb>
+    <gerund>installing automation upgrade on</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+</Defs>

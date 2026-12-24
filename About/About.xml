@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
   <name>Absolutely More Cannons 2</name>
   <author>Faryzal2020</author>
@@ -8,10 +8,10 @@
     <li>1.6</li>
   </supportedVersions>
   <description>
-	Absolutely More Cannons 2 for RimWorld 1.7, compatible with 1.6.
+	Absolutely More Cannons 2 for RimWorld 1.7, compatible with 1.6. Works without CE too!
 	</description>
   <packageId>Faryzal2020.AMC2</packageId>
-	<modVersion>2.0.1</modVersion>
+	<modVersion>2.0.2</modVersion>
   <modDependencies>
     <li>
       <packageId>brrainz.harmony</packageId>
@@ -31,6 +31,7 @@
     <li>PrivateGER.Nukes.Shells</li>
     <li>IssacZhuang.MuzzleFlash_copy</li>
     <li>IssacZhuang.MuzzleFlash</li>
+    <li>ferny.BetterArchitect</li>
   </loadAfter>
   <forceLoadAfter>
     <li>IssacZhuang.MuzzleFlash</li>

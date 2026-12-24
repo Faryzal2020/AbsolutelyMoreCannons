@@ -150,7 +150,7 @@
 				<firingAnimation>
 					<enabled>true</enabled>
 					<projectileSpawnOffset>1.5</projectileSpawnOffset>
-					<durationTicks>4</durationTicks>  <!-- 2 seconds (120 ticks) for debugging -->
+					<durationTicks>4</durationTicks>   
 					<drawFlash>true</drawFlash>
 					<flashColor>(1,0.8,0.45,1)</flashColor>  <!-- Orange/yellow -->
 					<flashSize>10</flashSize>

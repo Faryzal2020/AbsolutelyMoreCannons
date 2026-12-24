@@ -156,6 +156,71 @@
   <AMC_FCS_InspectCooldown>Burst cooldown: {0}%</AMC_FCS_InspectCooldown>
   <AMC_FCS_InspectTracking>Tracking: Continuous Mid-Burst Active</AMC_FCS_InspectTracking>
 
+  <!-- Fire control system on a manned turret with the automation upgrade: the turret also works with a gunner and no module (both modes) -->
+  <AMC_FCS_DescEmptyRetrofit>No FCS Module loaded: Manned only</AMC_FCS_DescEmptyRetrofit>
+  <AMC_FCS_InspectAwaitingHaulRetrofit>FCS required: {0} (Awaiting haul)</AMC_FCS_InspectAwaitingHaulRetrofit>
+  <AMC_FCS_InspectMissingRetrofit>&lt;color=#FFCC66&gt;No FCS Module: needs a gunner&lt;/color&gt;</AMC_FCS_InspectMissingRetrofit>
+  <AMC_FCS_InspectStandbyManned>On standby while manned</AMC_FCS_InspectStandbyManned>
+
+  <!-- Turret automation upgrade (manned turret to unmanned): tab label, inspect lines and messages (both modes) -->
+  <AMC_TabTurretAutomation>Upgrade</AMC_TabTurretAutomation>
+  <AMC_Automation_CountOf>{0}x {1}</AMC_Automation_CountOf>
+  <AMC_Automation_InspectWaiting>Automation upgrade: waiting for {0}</AMC_Automation_InspectWaiting>
+  <AMC_Automation_InspectWork>Automation upgrade: {0}% installed (needs Construction {1})</AMC_Automation_InspectWork>
+  <AMC_Automation_InspectState>Automation: {0}</AMC_Automation_InspectState>
+  <AMC_Automation_StateNotUpgraded>Not installed</AMC_Automation_StateNotUpgraded>
+  <AMC_Automation_StateManned>Manned by {0}</AMC_Automation_StateManned>
+  <AMC_Automation_StateAutonomous>Autonomous ({0})</AMC_Automation_StateAutonomous>
+  <AMC_Automation_StateNoFcs>Standby: no FCS module</AMC_Automation_StateNoFcs>
+  <AMC_Automation_StateNoPower>Offline: no power</AMC_Automation_StateNoPower>
+  <AMC_Automation_Started>Automation upgrade of {0} started with {1}.</AMC_Automation_Started>
+  <AMC_Automation_Cancelled>Automation upgrade of {0} cancelled.</AMC_Automation_Cancelled>
+  <AMC_Automation_Upgraded>{0} is now an automated turret.</AMC_Automation_Upgraded>
+  <AMC_Automation_UpgradedBy>{1} finished the automation upgrade of {0}</AMC_Automation_UpgradedBy>
+  <AMC_Automation_NeedsSkill>Automation upgrade needs Construction {0} (has {1})</AMC_Automation_NeedsSkill>
+
+  <!-- Turret automation upgrade: the "Automation" tab (both modes) -->
+  <AMC_Automation_Title>Automation upgrade</AMC_Automation_Title>
+  <AMC_Automation_Intro>Modify this turret to accept FCS Module and capable of operating without a pawn.</AMC_Automation_Intro>
+  <AMC_Automation_Available>Available</AMC_Automation_Available>
+  <AMC_Automation_Unavailable>Unavailable</AMC_Automation_Unavailable>
+  <AMC_Automation_CheckResearch>Research: {0}</AMC_Automation_CheckResearch>
+  <AMC_Automation_CheckResearchNone>Research: none needed</AMC_Automation_CheckResearchNone>
+  <AMC_Automation_CheckMaterial>{0}: need {2}</AMC_Automation_CheckMaterial>
+  <AMC_Automation_CheckFcs>An FCS module on the map</AMC_Automation_CheckFcs>
+  <AMC_Automation_CheckSkill>Construction {0} needed (best colonist: {1})</AMC_Automation_CheckSkill>
+  <AMC_Automation_CheckSkillNobody>Construction {0} needed (no colonist can build)</AMC_Automation_CheckSkillNobody>
+  <AMC_Automation_WorkAndPower>Work: {0} s at normal construction speed.\nPower: {1}</AMC_Automation_WorkAndPower>
+  <AMC_Automation_PowerChange>{0} W normal, {1} W auto mode</AMC_Automation_PowerChange>
+  <AMC_Automation_ButtonUpgrade>Upgrade to unmanned</AMC_Automation_ButtonUpgrade>
+  <AMC_Automation_ButtonNeedsResearch>Research needed: {0}</AMC_Automation_ButtonNeedsResearch>
+  <AMC_Automation_Upgrading>Upgrading</AMC_Automation_Upgrading>
+  <AMC_Automation_Delivered>{0}: {1} / {2} delivered</AMC_Automation_Delivered>
+  <AMC_Automation_WorkProgress>Installed: {0}%</AMC_Automation_WorkProgress>
+  <AMC_Automation_SkillNeeded>Needs a colonist with Construction {0}.</AMC_Automation_SkillNeeded>
+  <AMC_Automation_WorkedBy>{0} is upgrading the turret</AMC_Automation_WorkedBy>
+  <AMC_Automation_WaitingForBuilder>Waiting for a builder.</AMC_Automation_WaitingForBuilder>
+  <AMC_Automation_WaitingForMaterials>Waiting for materials.</AMC_Automation_WaitingForMaterials>
+  <AMC_Automation_ButtonCancel>Cancel upgrade</AMC_Automation_ButtonCancel>
+  <AMC_Automation_ButtonCancelTip>Stops the upgrade. No material will be lost.</AMC_Automation_ButtonCancelTip>
+  <AMC_Automation_Installed>Installed</AMC_Automation_Installed>
+  <AMC_Automation_Power>Power: {0}</AMC_Automation_Power>
+  <AMC_Automation_UnmannedAccuracy>In Auto mode: turret shooting accuracy {0}, aiming accuracy {1}</AMC_Automation_UnmannedAccuracy>
+  <AMC_Automation_Rules>Upgraded turret will have performance according to the installed FCS when in auto mode, and the FCS would deactivate when manned by a pawn.</AMC_Automation_Rules>
+  <AMC_Automation_FcsCommandNote>The FCS module is changed with the FCS command on the turret.</AMC_Automation_FcsCommandNote>
+
+  <!-- Turret automation upgrade: the window that starts it (both modes) -->
+  <AMC_AutomationDialog_Title>Automation upgrade: {0}</AMC_AutomationDialog_Title>
+  <AMC_AutomationDialog_Materials>Materials</AMC_AutomationDialog_Materials>
+  <AMC_AutomationDialog_Material>{0}x {1} ({2} in storage)</AMC_AutomationDialog_Material>
+  <AMC_AutomationDialog_Work>Needs a colonist with Construction {0}. Work: {1} s at normal construction speed.\nPower: {2}</AMC_AutomationDialog_Work>
+  <AMC_AutomationDialog_ChooseFcs>FCS module to install.</AMC_AutomationDialog_ChooseFcs>
+  <AMC_AutomationDialog_FcsRow>{0} (on the map: {1})</AMC_AutomationDialog_FcsRow>
+  <AMC_AutomationDialog_NoModuleChosen>Choose an FCS module.</AMC_AutomationDialog_NoModuleChosen>
+  <AMC_AutomationDialog_ModuleNotOnMap>No {0} on the map.</AMC_AutomationDialog_ModuleNotOnMap>
+  <AMC_AutomationDialog_Confirm>Start upgrade</AMC_AutomationDialog_Confirm>
+  <AMC_AutomationDialog_Cancel>Cancel</AMC_AutomationDialog_Cancel>
+
   <!-- Prioritize closest: command, and the status shown in the targeting viewer (both modes) -->
   <AMC_PrioritizeClosest_Label>Prioritize Closest</AMC_PrioritizeClosest_Label>
   <AMC_PrioritizeClosest_Desc>When enabled, the gunner evaluates closer targets in a {0}° forward focus cone (±{1}°) after each burst, balancing target distance against turret rotation time. After rotating to a new target, the gunner commits to it for {2}s unless it dies. When no target is present, the vision cone widens by ±{3}°/s back to 360°.</AMC_PrioritizeClosest_Desc>

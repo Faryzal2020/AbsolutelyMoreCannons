@@ -164,7 +164,7 @@
 				<firingAnimation>
 					<enabled>true</enabled>
 					<projectileSpawnOffset>5.5</projectileSpawnOffset>
-					<durationTicks>2</durationTicks>  <!-- 2 seconds (120 ticks) for debugging -->
+					<durationTicks>2</durationTicks>   
 					<startBurstSound>AMC_Avenger_StartBurst</startBurstSound>
 					<burstLoopDelayTicks>38</burstLoopDelayTicks>
 					<burstSound>AMC_Avenger_BurstLoop</burstSound>

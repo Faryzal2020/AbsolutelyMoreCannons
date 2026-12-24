@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+
+  <!-- Manned turrets that need no power as built get the automation upgrade's own power comp: asleep (no draw, no
+       wire, no power text) until the turret is upgraded, then an ordinary power consumer of upgradedPowerConsumption
+       watts. A turret def that already has a power comp is left as it is (its draw rises by the automation comp's
+       powerMultiplier once upgraded). See docs/xml_reference_guide.md. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[@ParentName="AMCTurretMannedBase" or @ParentName="AMCArtilleryBase"][not(comps/li[@Class="CompProperties_Power"])][not(comps/li[@Class="AbsolutelyMoreCannons.CompProperties_Power_TurretAutomation"])]/comps</xpath>
+    <value>
+      <li Class="AbsolutelyMoreCannons.CompProperties_Power_TurretAutomation">
+        <compClass>AbsolutelyMoreCannons.CompPowerTrader_TurretAutomation</compClass>
+        <basePowerConsumption>0</basePowerConsumption>
+        <upgradedPowerConsumption>200</upgradedPowerConsumption>
+        <requiresPowerBeforeUpgrade>false</requiresPowerBeforeUpgrade>
+      </li>
+    </value>
+  </Operation>
+
+</Patch>

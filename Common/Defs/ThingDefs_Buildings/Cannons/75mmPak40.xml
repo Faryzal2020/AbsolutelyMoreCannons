@@ -41,7 +41,7 @@
 				<temperatureProtection>0</temperatureProtection> <!-- open top: no climate protection -->
 				<hidePawnGraphics>false</hidePawnGraphics>
 				<!-- Open-top seat & gun shield (placeholder values, tune in game) -->
-				<seatOffset>(0.6,0,-0.9)</seatOffset>  <!-- turret-top frame: +Z along barrel, +X barrel's right -->
+				<seatOffset>(-0.6,0,-0.9)</seatOffset>  <!-- turret-top frame: +Z along barrel, +X barrel's right -->
 				<shieldArc>100</shieldArc>             
 				<shieldHeight>1.1</shieldHeight>      <!-- shield top above ground (barrelHeight 1.2 - 0.25) -->
 				<shieldArmor>20</shieldArmor>          <!-- mm RHA: stops rifle FMJ (CE 6-7), not AP / .50 -->
@@ -59,10 +59,13 @@
 				<muzzleFleckDef>AMC_MuzzleSmoke</muzzleFleckDef>
 				<muzzleParticleCount>2</muzzleParticleCount>
 				<muzzleSpawnDuration>5</muzzleSpawnDuration> <!-- ticks to spread out particle spawning -->
-				<muzzleOffset>(0, 0, 4)</muzzleOffset> <!-- offset in cells (x, y, z) from turret center -->
+				<muzzleOffset>(0, 0, 3.4)</muzzleOffset> <!-- offset in cells (x, y, z) from turret center -->
 				<muzzleVelocity>15</muzzleVelocity> <!-- cells per second initial velocity -->
 				<muzzleVelDuration>30</muzzleVelDuration> <!-- ticks for directional motion before transitioning to wind -->
-				<muzzleParticleSize>1.5</muzzleParticleSize> <!-- size multiplier (1.0 = default) -->
+				<directionCone>5</directionCone>
+				<muzzleSmokeGrowth>8</muzzleSmokeGrowth> <!-- ticks required -->
+				<muzzleParticleSizeStart>0.8</muzzleParticleSizeStart>
+				<muzzleParticleSize>1~2</muzzleParticleSize> <!-- size multiplier (1.0 = default) -->
 				<muzzleSpawnDelay>1</muzzleSpawnDelay> <!-- ticks to delay spawn after firing -->
 				<muzzleBrakeType>true</muzzleBrakeType>
 				
@@ -103,7 +106,7 @@
 		<researchPrerequisites>
 			<li>Research_75mmPak40</li>
 		</researchPrerequisites>
-    	<interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    	<interactionCellOffset>(-1,0,1)</interactionCellOffset>
 		<modExtensions>
 			<li Class="CombatExtended.NonSnapTurretExtension">
 				<!-- Turn speed in degrees per tick (e.g. 0.5 = 30°/sec, 1.0 = 60°/sec, 2.0 = 120°/sec) -->
@@ -149,7 +152,7 @@
 			<firingAnimation>
 				<enabled>true</enabled>
 				<projectileSpawnOffset>3.5</projectileSpawnOffset>
-				<durationTicks>10</durationTicks>  <!-- 2 seconds (120 ticks) for debugging -->
+				<durationTicks>10</durationTicks>   
 				<drawFlash>true</drawFlash>
 				<flashColor>(1,0.7,0.3,1)</flashColor>  <!-- Orange/yellow -->
 				<flashSize>22</flashSize>
@@ -165,6 +168,20 @@
 					</points>
 				</flashIntensityCurve>
 			</firingAnimation>
+		</li>
+		<li Class="AbsolutelyMoreCannons.TurretAutomationExtension">
+			<!-- <baseOverlay>
+				<texPath>Things/Building/Overlays/YourBaseOverlay</texPath>
+				<drawSize>(1.2, 1.2)</drawSize>
+				<offset>(0.8, 0, -0.6)</offset>
+				<altitudeOffset>0.015</altitudeOffset>
+			</baseOverlay> -->
+			<topOverlay>
+				<texPath>Things/Building/Overlays/M75mmPak40</texPath>
+				<offset>(0, 0, 0)</offset>
+				<altitudeOffset>0.03</altitudeOffset>	
+				<drawOnTop>true</drawOnTop>
+			</topOverlay>
 		</li>
 		</modExtensions>
 	</ThingDef>

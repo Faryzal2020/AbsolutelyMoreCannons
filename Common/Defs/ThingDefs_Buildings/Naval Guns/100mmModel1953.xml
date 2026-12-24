@@ -148,7 +148,7 @@
 				<firingAnimation>
 					<enabled>true</enabled>
 					<projectileSpawnOffset>4.5</projectileSpawnOffset>
-					<durationTicks>10</durationTicks>  <!-- 2 seconds (120 ticks) for debugging -->
+					<durationTicks>10</durationTicks>   
 					<drawFlash>true</drawFlash>
 					<flashColor>(1,0.7,0.3,1)</flashColor>  <!-- Orange/yellow -->
 					<flashSize>27</flashSize>
@@ -391,7 +391,7 @@
 				<firingAnimation>
 					<enabled>true</enabled>
 					<projectileSpawnOffset>2</projectileSpawnOffset>
-					<durationTicks>10</durationTicks>  <!-- 2 seconds (120 ticks) for debugging -->
+					<durationTicks>10</durationTicks>   
 					<drawFlash>true</drawFlash>
 					<flashColor>(1,0.7,0.3,1)</flashColor>  <!-- Orange/yellow -->
 					<flashSize>27</flashSize>

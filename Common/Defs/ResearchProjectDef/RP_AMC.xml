@@ -114,6 +114,20 @@
   </ResearchProjectDef>
 
   <ResearchProjectDef>
+    <defName>AMC_FCS_Integration</defName>
+    <label>FCS integration</label>
+    <description>Lets you upgrade a manned turret to accept FCS Module. Upgraded turret can be manned by a pawn and can also operates by itself when powered and has FCS installed.</description>
+    <baseCost>1200</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>Automated_FCS</li>
+    </prerequisites>
+    <researchViewX>8</researchViewX>
+    <researchViewY>1.5</researchViewY>
+    <tab>AMC_General</tab>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
     <defName>Automated_FCS_2</defName>
     <label>advanced fcs</label>
     <description>Unlocks the Advanced FCS Module, an upgraded fire control package that grants unmanned turrets superior tracking, tighter dispersion, and faster target engagement.</description>
