@@ -103,7 +103,7 @@
 					<Fragment_Large>40</Fragment_Large>
 					<Fragment_Small>6</Fragment_Small>
 				</fragments>
-				<fragAngleRange>-90~-10</fragAngleRange>
+				<fragAngleRange>0~6</fragAngleRange>
 			</li>
 		</comps>
 		<modExtensions>
@@ -163,7 +163,7 @@
 					<Fragment_Large>40</Fragment_Large>
 					<Fragment_Small>6</Fragment_Small>
 				</fragments>
-				<fragAngleRange>-90~-10</fragAngleRange>
+				<fragAngleRange>0~6</fragAngleRange>
 			</li>
 		</comps>
 		<modExtensions>

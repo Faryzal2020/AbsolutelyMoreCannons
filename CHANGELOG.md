@@ -1,9 +1,12 @@
 # Changelog
 
-Released: 2.0.2
-Unreleased: 2.0.3
+Released: 2.0.3
+Unreleased: 2.0.4
 
-## 2.0.3 - Unreleased
+## 2.0.4 - Unreleased
+
+## 2.0.3 - 2026-12-26
+- Fixed wrong angle of the fragment distribution in most HE shells that causes them to not release fragments.
 
 ## 2.0.2 - 2026-12-24
 - Added compatibility with Better Architect Menu.
