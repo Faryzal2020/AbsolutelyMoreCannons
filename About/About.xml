@@ -11,7 +11,7 @@
 	Absolutely More Cannons 2 for RimWorld 1.7, compatible with 1.6. Works without CE too!
 	</description>
   <packageId>Faryzal2020.AMC2</packageId>
-	<modVersion>2.0.2</modVersion>
+	<modVersion>2.0.3</modVersion>
   <modDependencies>
     <li>
       <packageId>brrainz.harmony</packageId>
