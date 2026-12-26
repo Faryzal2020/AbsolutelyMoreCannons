@@ -1,9 +1,14 @@
 # Changelog
 
-Released: 2.0.3
-Unreleased: 2.0.4
+Released: 2.0.4
+Unreleased: 2.0.5
 
-## 2.0.4 - Unreleased
+## 2.0.5 - Unreleased
+
+## 2.0.4 - 2026-12-26
+- Improved CIWS performance for the gatling turrets.
+- Fixed CE-mode CIWS projectile graphics alignment.
+- Added CE Aimbot 2.0 compatibility.
 
 ## 2.0.3 - 2026-12-26
 - Fixed wrong angle of the fragment distribution in most HE shells that causes them to not release fragments.
