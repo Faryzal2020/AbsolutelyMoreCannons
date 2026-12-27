@@ -1,9 +1,13 @@
 # Changelog
 
-Released: 2.0.4
-Unreleased: 2.0.5
+Released: 2.0.5
+Unreleased: 2.0.6
 
-## 2.0.5 - Unreleased
+## 2.0.6 - Unreleased
+
+## 2.0.5 - 2026-12-27
+- Changed turrets that has no internal magazine to get some internal ammunition storage when upgraded to automated turret; BS-3, Flak 41, etc.
+- Redrawn texture for the 100mm BS-3 AT gun, and added the texture when it gets its automation upgrade.
 
 ## 2.0.4 - 2026-12-26
 - Improved CIWS performance for the gatling turrets.

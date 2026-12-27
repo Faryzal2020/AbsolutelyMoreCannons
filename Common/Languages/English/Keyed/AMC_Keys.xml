@@ -192,6 +192,9 @@
   <AMC_Automation_CheckSkillNobody>Construction {0} needed (no colonist can build)</AMC_Automation_CheckSkillNobody>
   <AMC_Automation_WorkAndPower>Work: {0} s at normal construction speed.\nPower: {1}</AMC_Automation_WorkAndPower>
   <AMC_Automation_PowerChange>{0} W normal, {1} W auto mode</AMC_Automation_PowerChange>
+  <AMC_Automation_AmmoChange>Magazine: {0} -&gt; {1}</AMC_Automation_AmmoChange>
+  <AMC_Automation_CooldownChange>Cooldown: {0}s -&gt; {1}s</AMC_Automation_CooldownChange>
+  <AMC_Automation_AmmoAndCooldownChange>Magazine: {0} -&gt; {1} | Cooldown: {2}s -&gt; {3}s</AMC_Automation_AmmoAndCooldownChange>
   <AMC_Automation_ButtonUpgrade>Upgrade to unmanned</AMC_Automation_ButtonUpgrade>
   <AMC_Automation_ButtonNeedsResearch>Research needed: {0}</AMC_Automation_ButtonNeedsResearch>
   <AMC_Automation_Upgrading>Upgrading</AMC_Automation_Upgrading>

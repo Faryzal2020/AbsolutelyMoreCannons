@@ -182,6 +182,7 @@
 				<altitudeOffset>0.03</altitudeOffset>	
 				<drawOnTop>true</drawOnTop>
 			</topOverlay>
+			<upgradedMagazineSize>10</upgradedMagazineSize>
 		</li>
 		</modExtensions>
 	</ThingDef>

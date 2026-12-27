@@ -156,6 +156,21 @@
     		<preferedAngleRange>15</preferedAngleRange>
     		<minAngleWeight>0.1</minAngleWeight>
     	</li>
+		<li Class="AbsolutelyMoreCannons.TurretAutomationExtension">
+			<!-- <baseOverlay>
+				<texPath>Things/Building/Overlays/YourBaseOverlay</texPath>
+				<drawSize>(1.2, 1.2)</drawSize>
+				<offset>(0.8, 0, -0.6)</offset>
+				<altitudeOffset>0.015</altitudeOffset>
+			</baseOverlay> -->
+			<topOverlay>
+				<texPath>Things/Building/Overlays/M75mmPak40</texPath>
+				<offset>(0, 0, 0)</offset>
+				<altitudeOffset>0.03</altitudeOffset>	
+				<drawOnTop>true</drawOnTop>
+			</topOverlay>
+			<upgradedMagazineSize>10</upgradedMagazineSize>
+		</li>
     </modExtensions>
 	</ThingDef>
 	

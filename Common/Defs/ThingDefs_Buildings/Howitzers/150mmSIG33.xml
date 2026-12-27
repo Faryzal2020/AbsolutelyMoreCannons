@@ -15,7 +15,7 @@
 		<constructionSkillPrerequisite>2</constructionSkillPrerequisite>
 		<graphicData>
 			<texPath>Things/Building/M150mmSIG33</texPath>
-			<drawSize>(11,11)</drawSize>
+			<drawSize>(8,8)</drawSize>
 			<shadowData>
 				<volume>(0.27,0.25,0.4)</volume>
 				<offset>(0,0,-0.1)</offset>
@@ -35,7 +35,7 @@
 		</costList>
 		<building>
 			<turretGunDef>Turret_150mmSIG33_Weapon</turretGunDef>
-      		<turretTopDrawSize>11</turretTopDrawSize>
+      		<turretTopDrawSize>9</turretTopDrawSize>
 			<turretBurstCooldownTime>0</turretBurstCooldownTime>
 			<spawnedConceptLearnOpportunity>CE_MortarDirectFire</spawnedConceptLearnOpportunity>
 		</building>
@@ -126,7 +126,7 @@
 				<drawSize>(3,3)</drawSize>
 			</underBarrelGraphic>
 			<barrelOffset>(0,0,0.0)</barrelOffset>
-			<barrelDrawSize>11.0</barrelDrawSize>
+			<barrelDrawSize>9.0</barrelDrawSize>
 			<drawOnTop>false</drawOnTop>
 			<barrelAmount>1</barrelAmount>
 			<recoilAnimation>
@@ -165,6 +165,21 @@
     			<preferedAngleRange>15</preferedAngleRange>
     			<minAngleWeight>0.1</minAngleWeight>
     		</li>
+		<li Class="AbsolutelyMoreCannons.TurretAutomationExtension">
+			<!-- <baseOverlay>
+				<texPath>Things/Building/Overlays/YourBaseOverlay</texPath>
+				<drawSize>(1.2, 1.2)</drawSize>
+				<offset>(0.8, 0, -0.6)</offset>
+				<altitudeOffset>0.015</altitudeOffset>
+			</baseOverlay> -->
+			<topOverlay>
+				<texPath>Things/Building/Overlays/M75mmPak40</texPath>
+				<offset>(0, 0, 0)</offset>
+				<altitudeOffset>0.03</altitudeOffset>	
+				<drawOnTop>true</drawOnTop>
+			</topOverlay>
+			<upgradedMagazineSize>10</upgradedMagazineSize>
+		</li>
     	</modExtensions>
 	</ThingDef>
 	
@@ -222,7 +237,7 @@
 		<constructionSkillPrerequisite>2</constructionSkillPrerequisite>
 		<graphicData>
 			<texPath>Things/Building/M150mmSIG33</texPath>
-			<drawSize>(11,11)</drawSize>
+			<drawSize>(8,8)</drawSize>
 			<shadowData>
 				<volume>(0.27,0.25,0.4)</volume>
 				<offset>(0,0,-0.1)</offset>
@@ -246,7 +261,7 @@
 			<ai_combatDangerous>true</ai_combatDangerous>
 			<turretBurstCooldownTime>0</turretBurstCooldownTime>
 			<spawnedConceptLearnOpportunity>CE_MortarDirectFire</spawnedConceptLearnOpportunity>
-			<turretTopDrawSize>11</turretTopDrawSize>
+			<turretTopDrawSize>9</turretTopDrawSize>
 		</building>
 		<designatorDropdown>Group_AMC_150mmSIG33</designatorDropdown>
 		<comps>
@@ -332,7 +347,7 @@
 				<drawSize>(3,3)</drawSize>
 			</underBarrelGraphic>
 			<barrelOffset>(0,0,0.0)</barrelOffset>
-			<barrelDrawSize>11.0</barrelDrawSize>
+			<barrelDrawSize>9.0</barrelDrawSize>
 			<drawOnTop>false</drawOnTop>
 			<barrelAmount>1</barrelAmount>
 			<recoilAnimation>
