@@ -29,7 +29,7 @@ export const FEATURE_TIPS = {
     'Night Vision': 'Weapon-mounted night optics reduce darkness aiming penalties.',
     'Low-Light Optics': 'High-magnification optics cut CE ambient lighting penalty until target enters pitch darkness.',
     'Elevated LoS': 'Transfers operator sightline origin to turret and ignores self-occlusion from nearby cover.',
-    'Ammo Cook-Off': 'Internal magazine risks catastrophic detonation if penetrated or burning below HP threshold.',
+    'Ammo Cook-Off': 'Internal magazine can detonate when a hit gets through the rack armour, or when fire reaches the ammunition of a damaged turret.',
 };
 
 export const STAT_TIPS = {
@@ -54,7 +54,9 @@ export const STAT_TIPS = {
     'ACTUATOR': 'Mount actuator/bracing strength: speeds traverse acceleration and settles recoil jolt faster.',
     'HEAD_WT': 'Rotational inertia of turret head assembly; heavier heads accelerate and brake slower.',
     'CTRL_MODE': 'MachineActuated ignores pawn skill on recoil; DirectMechanical scales recoil control with pawn ShootingAccuracy.',
-    'BASE_RACK': 'Naval deep base ammo rack: 65% lower cook-off chance and +50% penetration threshold required.',
+    'RACK_ARMOUR': 'A bullet or shell needs at least this much penetration to reach the ammunition. Anything weaker can never set the magazine off.',
+    'COOKOFF_RISK': 'Chance of a cook-off if the turret is destroyed entirely by hits that reach the ammunition, with a full magazine. Each hit carries the share that matches the share of health it removes.',
+    'BLAST_FIRE': 'Blast share: one explosion must deal at least this share of max HP to reach the ammunition. Fire sealing: how well the turret keeps fire from the ammunition at full health; it weakens as the turret is damaged.',
     'EMP': 'Unmanned electronics can be temporarily stunned by EMP.',
 };
 

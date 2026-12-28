@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21",
+  "generatedAt": "2026-12-28",
   "categoryOrder": [
     "Autocannons",
     "Cannons",
@@ -59,6 +59,7 @@
       "badges": [
         "Open-Top Shield",
         "Suppression Immune",
+        "FCS Compatible",
         "Selectable Burst",
         "Mid-Burst Tracking",
         "Elevated LoS",
@@ -71,6 +72,7 @@
         "mass": 1.0,
         "bulk": 1.0,
         "flammability": 0.7,
+        "flameDamageMultiplier": 1.0,
         "beauty": -10.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
@@ -92,7 +94,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": false,
           "empVulnerable": false,
           "breakdownable": false
@@ -114,12 +116,11 @@
         "cookOff": {
           "maxExplosiveRadius": 3.5,
           "maxDamage": 90,
-          "minPenForCookOff": 10.0,
-          "highPenForCookOff": 35.0,
-          "hitPointsPercentThreshold": 85.0,
-          "hasBaseAmmoRack": false,
+          "rackArmor": 10.0,
+          "cookOffRisk": 30.0,
+          "blastBreachShare": 5.0,
+          "fireSealing": 30.0,
           "chanceToStartFire": 35.0,
-          "cookOffChanceMultiplier": 1.0,
           "destroyTurretOnCookOff": true
         },
         "accuracyOverride": null,
@@ -318,6 +319,7 @@
       "badges": [
         "Enclosed",
         "Suppression Immune",
+        "FCS Compatible",
         "Selectable Burst",
         "Preserve Ammo",
         "Mid-Burst Tracking",
@@ -330,7 +332,8 @@
         "steelCost": 250,
         "mass": 1.0,
         "bulk": 1.0,
-        "flammability": 0.7,
+        "flammability": 0.4,
+        "flameDamageMultiplier": 0.5,
         "beauty": -10.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
@@ -354,7 +357,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": false,
           "empVulnerable": false,
           "breakdownable": false
@@ -376,12 +379,11 @@
         "cookOff": {
           "maxExplosiveRadius": 5.5,
           "maxDamage": 160,
-          "minPenForCookOff": 12.0,
-          "highPenForCookOff": 40.0,
-          "hitPointsPercentThreshold": 85.0,
-          "hasBaseAmmoRack": false,
+          "rackArmor": 30.0,
+          "cookOffRisk": 30.0,
+          "blastBreachShare": 10.0,
+          "fireSealing": 85.0,
           "chanceToStartFire": 35.0,
-          "cookOffChanceMultiplier": 1.0,
           "destroyTurretOnCookOff": true
         },
         "accuracyOverride": null,
@@ -647,6 +649,7 @@
       "badges": [
         "Enclosed",
         "Suppression Immune",
+        "FCS Compatible",
         "Selectable Burst",
         "Multi-Barrel",
         "Mid-Burst Tracking",
@@ -659,14 +662,15 @@
         "steelCost": 340,
         "mass": 1.0,
         "bulk": 1.0,
-        "flammability": 0.7,
+        "flammability": 0.4,
+        "flameDamageMultiplier": 0.5,
         "beauty": -10.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
           3,
           3
         ],
-        "basePowerConsumption": 200.0,
+        "basePowerConsumption": 150.0,
         "constructionSkillPrerequisite": 6,
         "terrainAffordanceNeeded": "Heavy",
         "researchPrerequisites": [
@@ -683,7 +687,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": false,
           "empVulnerable": false,
           "breakdownable": false
@@ -705,12 +709,11 @@
         "cookOff": {
           "maxExplosiveRadius": 5.5,
           "maxDamage": 170,
-          "minPenForCookOff": 12.0,
-          "highPenForCookOff": 40.0,
-          "hitPointsPercentThreshold": 85.0,
-          "hasBaseAmmoRack": false,
+          "rackArmor": 30.0,
+          "cookOffRisk": 30.0,
+          "blastBreachShare": 10.0,
+          "fireSealing": 85.0,
           "chanceToStartFire": 35.0,
-          "cookOffChanceMultiplier": 1.0,
           "destroyTurretOnCookOff": true
         },
         "accuracyOverride": null,
@@ -980,6 +983,7 @@
       "badges": [
         "Enclosed",
         "Suppression Immune",
+        "FCS Compatible",
         "Selectable Burst",
         "Mid-Burst Tracking",
         "Elevated LoS",
@@ -991,14 +995,15 @@
         "steelCost": 300,
         "mass": 1.0,
         "bulk": 1.0,
-        "flammability": 0.7,
+        "flammability": 0.4,
+        "flameDamageMultiplier": 0.5,
         "beauty": -10.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
           4,
           4
         ],
-        "basePowerConsumption": 100.0,
+        "basePowerConsumption": 150.0,
         "constructionSkillPrerequisite": 5,
         "terrainAffordanceNeeded": "Heavy",
         "researchPrerequisites": [
@@ -1015,7 +1020,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": false,
           "empVulnerable": false,
           "breakdownable": false
@@ -1037,12 +1042,11 @@
         "cookOff": {
           "maxExplosiveRadius": 6.0,
           "maxDamage": 190,
-          "minPenForCookOff": 14.0,
-          "highPenForCookOff": 45.0,
-          "hitPointsPercentThreshold": 85.0,
-          "hasBaseAmmoRack": false,
+          "rackArmor": 30.0,
+          "cookOffRisk": 30.0,
+          "blastBreachShare": 10.0,
+          "fireSealing": 85.0,
           "chanceToStartFire": 35.0,
-          "cookOffChanceMultiplier": 1.0,
           "destroyTurretOnCookOff": true
         },
         "accuracyOverride": null,
@@ -1308,6 +1312,7 @@
       "badges": [
         "Enclosed",
         "Suppression Immune",
+        "FCS Compatible",
         "Selectable Burst",
         "Mid-Burst Tracking",
         "Elevated LoS",
@@ -1319,14 +1324,15 @@
         "steelCost": 350,
         "mass": 1.0,
         "bulk": 1.0,
-        "flammability": 0.7,
+        "flammability": 0.4,
+        "flameDamageMultiplier": 0.5,
         "beauty": -10.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
           4,
           4
         ],
-        "basePowerConsumption": 100.0,
+        "basePowerConsumption": 150.0,
         "constructionSkillPrerequisite": 4,
         "terrainAffordanceNeeded": "Heavy",
         "researchPrerequisites": [
@@ -1342,7 +1348,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": false,
           "empVulnerable": false,
           "breakdownable": false
@@ -1364,12 +1370,11 @@
         "cookOff": {
           "maxExplosiveRadius": 4.5,
           "maxDamage": 130,
-          "minPenForCookOff": 14.0,
-          "highPenForCookOff": 45.0,
-          "hitPointsPercentThreshold": 85.0,
-          "hasBaseAmmoRack": false,
+          "rackArmor": 30.0,
+          "cookOffRisk": 30.0,
+          "blastBreachShare": 10.0,
+          "fireSealing": 85.0,
           "chanceToStartFire": 35.0,
-          "cookOffChanceMultiplier": 1.0,
           "destroyTurretOnCookOff": true
         },
         "accuracyOverride": null,
@@ -1635,6 +1640,7 @@
       "badges": [
         "Enclosed",
         "Suppression Immune",
+        "FCS Compatible",
         "Selectable Burst",
         "Multi-Barrel",
         "Mid-Burst Tracking",
@@ -1647,14 +1653,15 @@
         "steelCost": 400,
         "mass": 1.0,
         "bulk": 1.0,
-        "flammability": 0.7,
+        "flammability": 0.4,
+        "flameDamageMultiplier": 0.5,
         "beauty": -10.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
           4,
           4
         ],
-        "basePowerConsumption": 100.0,
+        "basePowerConsumption": 150.0,
         "constructionSkillPrerequisite": 5,
         "terrainAffordanceNeeded": "Heavy",
         "researchPrerequisites": [
@@ -1671,7 +1678,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": false,
           "empVulnerable": false,
           "breakdownable": false
@@ -1693,12 +1700,11 @@
         "cookOff": {
           "maxExplosiveRadius": 5.0,
           "maxDamage": 150,
-          "minPenForCookOff": 14.0,
-          "highPenForCookOff": 45.0,
-          "hitPointsPercentThreshold": 85.0,
-          "hasBaseAmmoRack": false,
+          "rackArmor": 30.0,
+          "cookOffRisk": 30.0,
+          "blastBreachShare": 10.0,
+          "fireSealing": 85.0,
           "chanceToStartFire": 35.0,
-          "cookOffChanceMultiplier": 1.0,
           "destroyTurretOnCookOff": true
         },
         "accuracyOverride": null,
@@ -1964,6 +1970,7 @@
       "badges": [
         "Open-Top Shield",
         "Suppression Immune",
+        "FCS Compatible",
         "Selectable Burst",
         "Mid-Burst Tracking",
         "Elevated LoS",
@@ -1976,6 +1983,7 @@
         "mass": 1.0,
         "bulk": 1.0,
         "flammability": 0.7,
+        "flameDamageMultiplier": 1.0,
         "beauty": -10.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
@@ -1997,7 +2005,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": false,
           "empVulnerable": false,
           "breakdownable": false
@@ -2019,12 +2027,11 @@
         "cookOff": {
           "maxExplosiveRadius": 5.5,
           "maxDamage": 175,
-          "minPenForCookOff": 12.0,
-          "highPenForCookOff": 40.0,
-          "hitPointsPercentThreshold": 85.0,
-          "hasBaseAmmoRack": false,
+          "rackArmor": 10.0,
+          "cookOffRisk": 30.0,
+          "blastBreachShare": 5.0,
+          "fireSealing": 30.0,
           "chanceToStartFire": 35.0,
-          "cookOffChanceMultiplier": 1.0,
           "destroyTurretOnCookOff": true
         },
         "accuracyOverride": null,
@@ -2286,6 +2293,7 @@
       "badges": [
         "Open-Top Shield",
         "Suppression Immune",
+        "FCS Compatible",
         "Selectable Burst",
         "Mid-Burst Tracking",
         "Elevated LoS",
@@ -2298,6 +2306,7 @@
         "mass": 1.0,
         "bulk": 1.0,
         "flammability": 0.7,
+        "flameDamageMultiplier": 1.0,
         "beauty": -10.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
@@ -2319,7 +2328,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": false,
           "empVulnerable": false,
           "breakdownable": false
@@ -2341,12 +2350,11 @@
         "cookOff": {
           "maxExplosiveRadius": 4.8,
           "maxDamage": 145,
-          "minPenForCookOff": 14.0,
-          "highPenForCookOff": 45.0,
-          "hitPointsPercentThreshold": 85.0,
-          "hasBaseAmmoRack": false,
+          "rackArmor": 10.0,
+          "cookOffRisk": 30.0,
+          "blastBreachShare": 5.0,
+          "fireSealing": 30.0,
           "chanceToStartFire": 35.0,
-          "cookOffChanceMultiplier": 1.0,
           "destroyTurretOnCookOff": true
         },
         "accuracyOverride": null,
@@ -2608,6 +2616,7 @@
       "badges": [
         "Enclosed",
         "Suppression Immune",
+        "FCS Compatible",
         "Selectable Burst",
         "Multi-Barrel",
         "Mid-Burst Tracking",
@@ -2620,7 +2629,8 @@
         "steelCost": 500,
         "mass": 1.0,
         "bulk": 1.0,
-        "flammability": 0.7,
+        "flammability": 0.4,
+        "flameDamageMultiplier": 0.5,
         "beauty": -10.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
@@ -2644,7 +2654,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": false,
           "empVulnerable": false,
           "breakdownable": false
@@ -2666,12 +2676,11 @@
         "cookOff": {
           "maxExplosiveRadius": 6.5,
           "maxDamage": 210,
-          "minPenForCookOff": 15.0,
-          "highPenForCookOff": 50.0,
-          "hitPointsPercentThreshold": 85.0,
-          "hasBaseAmmoRack": false,
+          "rackArmor": 30.0,
+          "cookOffRisk": 30.0,
+          "blastBreachShare": 10.0,
+          "fireSealing": 85.0,
           "chanceToStartFire": 35.0,
-          "cookOffChanceMultiplier": 1.0,
           "destroyTurretOnCookOff": true
         },
         "accuracyOverride": null,
@@ -2937,6 +2946,7 @@
       "badges": [
         "Open-Top Shield",
         "Suppression Immune",
+        "FCS Compatible",
         "Mid-Burst Tracking",
         "Turret Clamping",
         "Stabilized Optics",
@@ -2951,6 +2961,7 @@
         "mass": 1.0,
         "bulk": 1.0,
         "flammability": 0.7,
+        "flameDamageMultiplier": 1.0,
         "beauty": -10.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
@@ -2972,7 +2983,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": false,
           "empVulnerable": false,
           "breakdownable": false
@@ -2994,12 +3005,11 @@
         "cookOff": {
           "maxExplosiveRadius": 5.0,
           "maxDamage": 160,
-          "minPenForCookOff": 14.0,
-          "highPenForCookOff": 45.0,
-          "hitPointsPercentThreshold": 85.0,
-          "hasBaseAmmoRack": false,
+          "rackArmor": 10.0,
+          "cookOffRisk": 30.0,
+          "blastBreachShare": 5.0,
+          "fireSealing": 30.0,
           "chanceToStartFire": 35.0,
-          "cookOffChanceMultiplier": 1.0,
           "destroyTurretOnCookOff": true
         },
         "accuracyOverride": {
@@ -3232,6 +3242,7 @@
       "badges": [
         "Open-Top Shield",
         "Suppression Immune",
+        "FCS Compatible",
         "Mid-Burst Tracking",
         "Turret Clamping",
         "Stabilized Optics",
@@ -3245,6 +3256,7 @@
         "mass": 1.0,
         "bulk": 1.0,
         "flammability": 0.7,
+        "flameDamageMultiplier": 1.0,
         "beauty": -10.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
@@ -3266,7 +3278,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": false,
           "empVulnerable": false,
           "breakdownable": false
@@ -3490,7 +3502,7 @@
                   "armorPenetrationBlunt": 14.4
                 }
               ],
-              "fragAngleRange": "-90~-10"
+              "fragAngleRange": "0~6"
             },
             "airburst": null,
             "guided": null,
@@ -3550,6 +3562,7 @@
       "badges": [
         "Open-Top Shield",
         "Suppression Immune",
+        "FCS Compatible",
         "Mid-Burst Tracking",
         "Turret Clamping",
         "Stabilized Optics",
@@ -3563,6 +3576,7 @@
         "mass": 1.0,
         "bulk": 1.0,
         "flammability": 0.7,
+        "flameDamageMultiplier": 1.0,
         "beauty": -10.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
@@ -3584,7 +3598,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": false,
           "empVulnerable": false,
           "breakdownable": false
@@ -3808,7 +3822,7 @@
                   "armorPenetrationBlunt": 14.4
                 }
               ],
-              "fragAngleRange": "-90~-10"
+              "fragAngleRange": "0~6"
             },
             "airburst": null,
             "guided": null,
@@ -3868,6 +3882,7 @@
       "badges": [
         "Enclosed",
         "Suppression Immune",
+        "FCS Compatible",
         "Mid-Burst Tracking",
         "Turret Clamping",
         "Stabilized Optics",
@@ -3881,7 +3896,8 @@
         "steelCost": 500,
         "mass": 1.0,
         "bulk": 1.0,
-        "flammability": 0.7,
+        "flammability": 0.2,
+        "flameDamageMultiplier": 0.3,
         "beauty": -10.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
@@ -3904,7 +3920,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": false,
           "empVulnerable": false,
           "breakdownable": false
@@ -3926,12 +3942,11 @@
         "cookOff": {
           "maxExplosiveRadius": 7.0,
           "maxDamage": 250,
-          "minPenForCookOff": 18.0,
-          "highPenForCookOff": 60.0,
-          "hitPointsPercentThreshold": 85.0,
-          "hasBaseAmmoRack": false,
+          "rackArmor": 100.0,
+          "cookOffRisk": 30.0,
+          "blastBreachShare": 15.0,
+          "fireSealing": 90.0,
           "chanceToStartFire": 35.0,
-          "cookOffChanceMultiplier": 1.0,
           "destroyTurretOnCookOff": true
         },
         "accuracyOverride": {
@@ -4138,7 +4153,7 @@
                   "armorPenetrationBlunt": 14.4
                 }
               ],
-              "fragAngleRange": "-90~-10"
+              "fragAngleRange": "0~6"
             },
             "airburst": null,
             "guided": null,
@@ -4162,24 +4177,24 @@
       "layers": {
         "direct": {
           "footprintSize": [
-            4.0,
-            4.0
+            3.0,
+            3.0
           ],
           "baseTex": "Things/Building/M100mmBS3",
           "baseDrawSize": [
-            10.0,
-            10.0
+            20.0,
+            20.0
           ],
           "topTex": "Things/Building/M100mmBS3_Top",
           "topDrawSize": [
-            14.0,
-            14.0
+            20.0,
+            20.0
           ],
           "barrelTex": "Things/Building/M100mmBS3_Barrel",
           "underBarrelTex": "Things/Building/M100mmBS3_UnderBarrel",
           "barrelDrawSize": [
-            14.0,
-            14.0
+            20.0,
+            20.0
           ],
           "barrelOffset": [
             0.0,
@@ -4198,6 +4213,7 @@
       "badges": [
         "Open-Top Shield",
         "Suppression Immune",
+        "FCS Compatible",
         "Mid-Burst Tracking",
         "Turret Clamping",
         "Fire Arc",
@@ -4212,11 +4228,12 @@
         "mass": 1.0,
         "bulk": 1.0,
         "flammability": 0.7,
+        "flameDamageMultiplier": 1.0,
         "beauty": -10.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
-          4,
-          4
+          3,
+          3
         ],
         "basePowerConsumption": 0.0,
         "constructionSkillPrerequisite": 5,
@@ -4233,7 +4250,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": false,
           "empVulnerable": false,
           "breakdownable": false
@@ -4461,7 +4478,7 @@
                   "armorPenetrationBlunt": 14.4
                 }
               ],
-              "fragAngleRange": "-90~-10"
+              "fragAngleRange": "0~6"
             },
             "airburst": null,
             "guided": null,
@@ -4521,6 +4538,7 @@
       "badges": [
         "Enclosed",
         "Suppression Immune",
+        "FCS Compatible",
         "Mid-Burst Tracking",
         "Turret Clamping",
         "Stabilized Optics",
@@ -4534,7 +4552,8 @@
         "steelCost": 560,
         "mass": 1.0,
         "bulk": 1.0,
-        "flammability": 0.7,
+        "flammability": 0.2,
+        "flameDamageMultiplier": 0.3,
         "beauty": -10.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
@@ -4557,7 +4576,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": false,
           "empVulnerable": false,
           "breakdownable": false
@@ -4579,12 +4598,11 @@
         "cookOff": {
           "maxExplosiveRadius": 7.0,
           "maxDamage": 260,
-          "minPenForCookOff": 20.0,
-          "highPenForCookOff": 65.0,
-          "hitPointsPercentThreshold": 85.0,
-          "hasBaseAmmoRack": false,
+          "rackArmor": 120.0,
+          "cookOffRisk": 30.0,
+          "blastBreachShare": 15.0,
+          "fireSealing": 90.0,
           "chanceToStartFire": 35.0,
-          "cookOffChanceMultiplier": 1.0,
           "destroyTurretOnCookOff": true
         },
         "accuracyOverride": {
@@ -4791,7 +4809,7 @@
                   "armorPenetrationBlunt": 14.4
                 }
               ],
-              "fragAngleRange": "-90~-10"
+              "fragAngleRange": "0~6"
             },
             "airburst": null,
             "guided": null,
@@ -4851,6 +4869,7 @@
       "badges": [
         "Enclosed",
         "Suppression Immune",
+        "FCS Compatible",
         "Mid-Burst Tracking",
         "Turret Clamping",
         "Stabilized Optics",
@@ -4864,7 +4883,8 @@
         "steelCost": 550,
         "mass": 1.0,
         "bulk": 1.0,
-        "flammability": 0.7,
+        "flammability": 0.2,
+        "flameDamageMultiplier": 0.3,
         "beauty": -10.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
@@ -4888,7 +4908,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": false,
           "empVulnerable": false,
           "breakdownable": false
@@ -4910,12 +4930,11 @@
         "cookOff": {
           "maxExplosiveRadius": 7.5,
           "maxDamage": 290,
-          "minPenForCookOff": 20.0,
-          "highPenForCookOff": 65.0,
-          "hitPointsPercentThreshold": 85.0,
-          "hasBaseAmmoRack": false,
+          "rackArmor": 70.0,
+          "cookOffRisk": 30.0,
+          "blastBreachShare": 15.0,
+          "fireSealing": 90.0,
           "chanceToStartFire": 35.0,
-          "cookOffChanceMultiplier": 1.0,
           "destroyTurretOnCookOff": true
         },
         "accuracyOverride": {
@@ -5118,7 +5137,7 @@
                   "armorPenetrationBlunt": 14.4
                 }
               ],
-              "fragAngleRange": "-90~-10"
+              "fragAngleRange": "0~6"
             },
             "airburst": null,
             "guided": null,
@@ -5178,6 +5197,7 @@
       "badges": [
         "Open-Top Shield",
         "Suppression Immune",
+        "FCS Compatible",
         "Multi-Barrel",
         "Mid-Burst Tracking",
         "Turret Clamping",
@@ -5192,6 +5212,7 @@
         "mass": 1.0,
         "bulk": 1.0,
         "flammability": 0.7,
+        "flameDamageMultiplier": 1.0,
         "beauty": -10.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
@@ -5213,7 +5234,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": false,
           "empVulnerable": false,
           "breakdownable": false
@@ -5235,12 +5256,11 @@
         "cookOff": {
           "maxExplosiveRadius": 4.8,
           "maxDamage": 175,
-          "minPenForCookOff": 10.0,
-          "highPenForCookOff": 35.0,
-          "hitPointsPercentThreshold": 85.0,
-          "hasBaseAmmoRack": false,
+          "rackArmor": 10.0,
+          "cookOffRisk": 30.0,
+          "blastBreachShare": 5.0,
+          "fireSealing": 30.0,
           "chanceToStartFire": 35.0,
-          "cookOffChanceMultiplier": 1.0,
           "destroyTurretOnCookOff": true
         },
         "accuracyOverride": null,
@@ -5401,7 +5421,7 @@
                   "armorPenetrationBlunt": 14.4
                 }
               ],
-              "fragAngleRange": "-90~-10"
+              "fragAngleRange": "0~6"
             },
             "airburst": null,
             "guided": null,
@@ -5461,6 +5481,7 @@
       "badges": [
         "Open-Top Shield",
         "Suppression Immune",
+        "FCS Compatible",
         "Mid-Burst Tracking",
         "Turret Clamping",
         "Stabilized Optics",
@@ -5474,6 +5495,7 @@
         "mass": 1.0,
         "bulk": 1.0,
         "flammability": 0.7,
+        "flameDamageMultiplier": 1.0,
         "beauty": -10.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
@@ -5496,7 +5518,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": false,
           "empVulnerable": false,
           "breakdownable": false
@@ -5720,7 +5742,7 @@
                   "armorPenetrationBlunt": 14.4
                 }
               ],
-              "fragAngleRange": "-90~-10"
+              "fragAngleRange": "0~6"
             },
             "airburst": null,
             "guided": null,
@@ -5810,6 +5832,7 @@
       "badges": [
         "Dual Mode",
         "Open-Top Shield",
+        "FCS Compatible",
         "Cross-Map Shelling",
         "Turret Clamping",
         "Elevated LoS"
@@ -5821,6 +5844,7 @@
         "mass": 1.0,
         "bulk": 1.0,
         "flammability": 0.7,
+        "flameDamageMultiplier": 1.0,
         "beauty": -10.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
@@ -5842,7 +5866,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": true,
           "empVulnerable": false,
           "breakdownable": false
@@ -6039,7 +6063,7 @@
                   "armorPenetrationBlunt": 14.4
                 }
               ],
-              "fragAngleRange": "-90~-10"
+              "fragAngleRange": "0~6"
             },
             "airburst": null,
             "guided": null,
@@ -6134,6 +6158,7 @@
         "Dual Mode",
         "Enclosed",
         "Suppression Immune",
+        "FCS Compatible",
         "Cross-Map Shelling",
         "Airburst / Flak",
         "Turret Clamping",
@@ -6147,7 +6172,8 @@
         "steelCost": 500,
         "mass": 1.0,
         "bulk": 1.0,
-        "flammability": 0.7,
+        "flammability": 0.4,
+        "flameDamageMultiplier": 0.5,
         "beauty": -10.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
@@ -6170,7 +6196,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": true,
           "empVulnerable": false,
           "breakdownable": false
@@ -6192,12 +6218,11 @@
         "cookOff": {
           "maxExplosiveRadius": 8.0,
           "maxDamage": 320,
-          "minPenForCookOff": 15.0,
-          "highPenForCookOff": 50.0,
-          "hitPointsPercentThreshold": 85.0,
-          "hasBaseAmmoRack": false,
+          "rackArmor": 20.0,
+          "cookOffRisk": 35.0,
+          "blastBreachShare": 10.0,
+          "fireSealing": 85.0,
           "chanceToStartFire": 35.0,
-          "cookOffChanceMultiplier": 1.0,
           "destroyTurretOnCookOff": true
         },
         "accuracyOverride": null,
@@ -6382,7 +6407,7 @@
                   "armorPenetrationBlunt": 14.4
                 }
               ],
-              "fragAngleRange": "-90~-10"
+              "fragAngleRange": "0~6"
             },
             "airburst": null,
             "guided": null,
@@ -6546,19 +6571,19 @@
           ],
           "baseTex": "Things/Building/M150mmSIG33",
           "baseDrawSize": [
-            11.0,
-            11.0
+            8.0,
+            8.0
           ],
           "topTex": "Things/Building/M150mmSIG33_Top",
           "topDrawSize": [
-            11.0,
-            11.0
+            9.0,
+            9.0
           ],
           "barrelTex": "Things/Building/M150mmSIG33_Barrel",
           "underBarrelTex": "Things/Building/M150mmSIG33_UnderBarrel",
           "barrelDrawSize": [
-            11.0,
-            11.0
+            9.0,
+            9.0
           ],
           "barrelOffset": [
             0.0,
@@ -6576,19 +6601,19 @@
           ],
           "baseTex": "Things/Building/M150mmSIG33",
           "baseDrawSize": [
-            11.0,
-            11.0
+            8.0,
+            8.0
           ],
           "topTex": "Things/Building/M150mmSIG33_Top_Indirect",
           "topDrawSize": [
-            11.0,
-            11.0
+            9.0,
+            9.0
           ],
           "barrelTex": "Things/Building/M150mmSIG33_Barrel_Indirect",
           "underBarrelTex": "Things/Building/M150mmSIG33_UnderBarrel_Indirect",
           "barrelDrawSize": [
-            11.0,
-            11.0
+            9.0,
+            9.0
           ],
           "barrelOffset": [
             0.0,
@@ -6608,6 +6633,7 @@
         "Dual Mode",
         "Open-Top Shield",
         "Suppression Immune",
+        "FCS Compatible",
         "Cross-Map Shelling",
         "Turret Clamping",
         "Elevated LoS"
@@ -6619,6 +6645,7 @@
         "mass": 1.0,
         "bulk": 1.0,
         "flammability": 0.7,
+        "flameDamageMultiplier": 1.0,
         "beauty": -10.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
@@ -6641,7 +6668,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": true,
           "empVulnerable": false,
           "breakdownable": false
@@ -6838,7 +6865,7 @@
                   "armorPenetrationBlunt": 14.4
                 }
               ],
-              "fragAngleRange": "-90~-10"
+              "fragAngleRange": "0~6"
             },
             "airburst": null,
             "guided": null,
@@ -6933,6 +6960,7 @@
         "Dual Mode",
         "Enclosed",
         "Suppression Immune",
+        "FCS Compatible",
         "Cross-Map Shelling",
         "Airburst / Flak",
         "Mid-Burst Tracking",
@@ -6947,7 +6975,8 @@
         "steelCost": 900,
         "mass": 1.0,
         "bulk": 1.0,
-        "flammability": 0.7,
+        "flammability": 0.4,
+        "flameDamageMultiplier": 0.5,
         "beauty": -10.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
@@ -6971,7 +7000,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": true,
           "empVulnerable": false,
           "breakdownable": false
@@ -6993,12 +7022,11 @@
         "cookOff": {
           "maxExplosiveRadius": 9.5,
           "maxDamage": 400,
-          "minPenForCookOff": 16.0,
-          "highPenForCookOff": 55.0,
-          "hitPointsPercentThreshold": 85.0,
-          "hasBaseAmmoRack": false,
+          "rackArmor": 20.0,
+          "cookOffRisk": 35.0,
+          "blastBreachShare": 10.0,
+          "fireSealing": 85.0,
           "chanceToStartFire": 35.0,
-          "cookOffChanceMultiplier": 1.0,
           "destroyTurretOnCookOff": true
         },
         "accuracyOverride": {
@@ -7191,7 +7219,7 @@
                   "armorPenetrationBlunt": 14.4
                 }
               ],
-              "fragAngleRange": "-90~-10"
+              "fragAngleRange": "0~6"
             },
             "airburst": null,
             "guided": null,
@@ -7367,6 +7395,7 @@
         "Dual Mode",
         "Enclosed",
         "Suppression Immune",
+        "FCS Compatible",
         "Cross-Map Shelling",
         "Mid-Burst Tracking",
         "Turret Clamping",
@@ -7380,7 +7409,8 @@
         "steelCost": 900,
         "mass": 1.0,
         "bulk": 1.0,
-        "flammability": 0.7,
+        "flammability": 0.4,
+        "flameDamageMultiplier": 0.5,
         "beauty": -10.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
@@ -7404,7 +7434,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": true,
           "empVulnerable": false,
           "breakdownable": false
@@ -7426,12 +7456,11 @@
         "cookOff": {
           "maxExplosiveRadius": 9.0,
           "maxDamage": 380,
-          "minPenForCookOff": 16.0,
-          "highPenForCookOff": 55.0,
-          "hitPointsPercentThreshold": 85.0,
-          "hasBaseAmmoRack": false,
+          "rackArmor": 20.0,
+          "cookOffRisk": 35.0,
+          "blastBreachShare": 10.0,
+          "fireSealing": 85.0,
           "chanceToStartFire": 35.0,
-          "cookOffChanceMultiplier": 1.0,
           "destroyTurretOnCookOff": true
         },
         "accuracyOverride": null,
@@ -7626,7 +7655,7 @@
                   "armorPenetrationBlunt": 14.4
                 }
               ],
-              "fragAngleRange": "-90~-10"
+              "fragAngleRange": "0~6"
             },
             "airburst": null,
             "guided": null,
@@ -7688,6 +7717,7 @@
         "Indirect"
       ],
       "badges": [
+        "FCS Compatible",
         "Cross-Map Shelling",
         "Nuclear",
         "Turret Clamping",
@@ -7700,6 +7730,7 @@
         "mass": 1.0,
         "bulk": 1.0,
         "flammability": 0.7,
+        "flameDamageMultiplier": 1.0,
         "beauty": -20.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
@@ -7723,7 +7754,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": false,
           "empVulnerable": false,
           "breakdownable": false
@@ -7955,6 +7986,7 @@
         "Indirect"
       ],
       "badges": [
+        "FCS Compatible",
         "Cross-Map Shelling",
         "Airburst / Flak",
         "Elevated LoS"
@@ -7966,6 +7998,7 @@
         "mass": 1.0,
         "bulk": 1.0,
         "flammability": 0.7,
+        "flameDamageMultiplier": 1.0,
         "beauty": -20.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
@@ -7988,7 +8021,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": false,
           "empVulnerable": false,
           "breakdownable": false
@@ -8140,7 +8173,7 @@
                   "armorPenetrationBlunt": 14.4
                 }
               ],
-              "fragAngleRange": "-90~-10"
+              "fragAngleRange": "0~6"
             },
             "airburst": null,
             "guided": null,
@@ -8285,7 +8318,7 @@
       "id": "Turret_76mmOtomelaraC",
       "defName": "Turret_76mmOtomelaraC_Base",
       "label": "OTO Melara 76/62C",
-      "description": "Manned dual-mode (Direct / Indirect) naval gun. Uses 76mm/62 ammo.\\nRange: 7\u2013160 (Indirect 25+, World 80 tiles) | Mag: 200 (86 RPM, burst 3/6) | Traverse: 24\u00b0/s\\nCrew: Exposed (suppression-immune) | Traits: Cook-off risk",
+      "description": "Manned dual-mode (Direct / Indirect) naval gun. Uses 76mm/62 ammo.\\nRange: 7\u2013160 (Indirect 25+, World 80 tiles) | Mag: 200 (86 RPM, burst 3/6) | Traverse: 60\u00b0/s\\nCrew: Exposed (suppression-immune) | Traits: Cook-off risk",
       "category": "Naval Guns",
       "caliber": "76mm",
       "caliberMm": 76.0,
@@ -8360,6 +8393,7 @@
       "badges": [
         "Dual Mode",
         "Suppression Immune",
+        "FCS Compatible",
         "Cross-Map Shelling",
         "Airburst / Flak",
         "Guided / VLS",
@@ -8377,7 +8411,8 @@
         "steelCost": 800,
         "mass": 30.0,
         "bulk": 200.0,
-        "flammability": 0.7,
+        "flammability": 0.1,
+        "flameDamageMultiplier": 0.2,
         "beauty": -10.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
@@ -8401,7 +8436,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": true,
           "empVulnerable": false,
           "breakdownable": false
@@ -8411,12 +8446,11 @@
         "cookOff": {
           "maxExplosiveRadius": 7.5,
           "maxDamage": 280,
-          "minPenForCookOff": 18.0,
-          "highPenForCookOff": 60.0,
-          "hitPointsPercentThreshold": 55.0,
-          "hasBaseAmmoRack": true,
+          "rackArmor": 120.0,
+          "cookOffRisk": 15.0,
+          "blastBreachShare": 20.0,
+          "fireSealing": 95.0,
           "chanceToStartFire": 35.0,
-          "cookOffChanceMultiplier": 1.0,
           "destroyTurretOnCookOff": true
         },
         "accuracyOverride": null,
@@ -8890,9 +8924,9 @@
             "airburst": null,
             "guided": {
               "guidanceOnDescending": true,
-              "homingTurnRate": 0.15,
-              "homingAcceleration": 0.0,
-              "retargetRadius": 20.0,
+              "homingTurnRate": 0.1,
+              "homingAcceleration": 0.01,
+              "retargetRadius": 25.0,
               "guidanceDelay": 1.0,
               "vlsLaunchAngle": 0.0,
               "trajectoryWorker": "AbsolutelyMoreCannons.VLSTrajectoryWorker"
@@ -8987,6 +9021,7 @@
       "badges": [
         "Dual Mode",
         "Suppression Immune",
+        "FCS Compatible",
         "Cross-Map Shelling",
         "Turret Clamping",
         "Low-Light Optics",
@@ -8999,14 +9034,15 @@
         "steelCost": 900,
         "mass": 1.0,
         "bulk": 1.0,
-        "flammability": 0.7,
+        "flammability": 0.1,
+        "flameDamageMultiplier": 0.2,
         "beauty": -10.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
           5,
           5
         ],
-        "basePowerConsumption": 800.0,
+        "basePowerConsumption": 500.0,
         "constructionSkillPrerequisite": 6,
         "terrainAffordanceNeeded": "Heavy",
         "researchPrerequisites": [
@@ -9023,7 +9059,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": true,
           "empVulnerable": false,
           "breakdownable": false
@@ -9033,12 +9069,11 @@
         "cookOff": {
           "maxExplosiveRadius": 8.5,
           "maxDamage": 330,
-          "minPenForCookOff": 20.0,
-          "highPenForCookOff": 65.0,
-          "hitPointsPercentThreshold": 55.0,
-          "hasBaseAmmoRack": true,
+          "rackArmor": 120.0,
+          "cookOffRisk": 15.0,
+          "blastBreachShare": 20.0,
+          "fireSealing": 95.0,
           "chanceToStartFire": 35.0,
-          "cookOffChanceMultiplier": 1.0,
           "destroyTurretOnCookOff": true
         },
         "accuracyOverride": null,
@@ -9248,7 +9283,7 @@
       "id": "Turret_120mmTAK120",
       "defName": "Turret_120mmTAK120_Base",
       "label": "12cm/46 TAK120",
-      "description": "Manned dual-mode (Direct / Indirect) naval gun. Uses 120mm/46 ammo.\\nRange: 8\u2013200 (Indirect 25+, World 46 tiles) | Mag: 52 (80 RPM, burst 3/6) | Traverse: 18\u00b0/s\\nCrew: Exposed (suppression-immune) | Traits: Cook-off risk",
+      "description": "Manned dual-mode (Direct / Indirect) naval gun. Uses 120mm/46 ammo.\\nRange: 8\u2013200 (Indirect 25+, World 46 tiles) | Mag: 52 (80 RPM, burst 3/6) | Traverse: 24\u00b0/s\\nCrew: Exposed (suppression-immune) | Traits: Cook-off risk",
       "category": "Naval Guns",
       "caliber": "120mm",
       "caliberMm": 120.0,
@@ -9323,6 +9358,7 @@
       "badges": [
         "Dual Mode",
         "Suppression Immune",
+        "FCS Compatible",
         "Cross-Map Shelling",
         "Selectable Burst",
         "Mid-Burst Tracking",
@@ -9337,14 +9373,15 @@
         "steelCost": 950,
         "mass": 30.0,
         "bulk": 200.0,
-        "flammability": 0.7,
+        "flammability": 0.1,
+        "flameDamageMultiplier": 0.2,
         "beauty": -10.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
           6,
           6
         ],
-        "basePowerConsumption": 800.0,
+        "basePowerConsumption": 700.0,
         "constructionSkillPrerequisite": 7,
         "terrainAffordanceNeeded": "Heavy",
         "researchPrerequisites": [
@@ -9361,7 +9398,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": true,
           "empVulnerable": false,
           "breakdownable": false
@@ -9371,12 +9408,11 @@
         "cookOff": {
           "maxExplosiveRadius": 8.5,
           "maxDamage": 340,
-          "minPenForCookOff": 22.0,
-          "highPenForCookOff": 70.0,
-          "hitPointsPercentThreshold": 55.0,
-          "hasBaseAmmoRack": true,
+          "rackArmor": 120.0,
+          "cookOffRisk": 15.0,
+          "blastBreachShare": 20.0,
+          "fireSealing": 95.0,
           "chanceToStartFire": 35.0,
-          "cookOffChanceMultiplier": 1.0,
           "destroyTurretOnCookOff": true
         },
         "accuracyOverride": null,
@@ -9654,7 +9690,7 @@
       "id": "Turret_127mmTypeC",
       "defName": "Turret_127mmTypeC_Base",
       "label": "12.7cm 3rd Year Type C",
-      "description": "Manned dual-mode (Direct / Indirect) naval gun. Uses 127mm/50 ammo.\\nRange: 7\u2013200 (Indirect 25+, World 46 tiles) | Mag: 80 (2-rd burst, 180 RPM) | Traverse: 21\u00b0/s\\nCrew: Enclosed (100% bullet, 100% blast, suppression-immune) | Traits: Twin-barrel, Cook-off risk",
+      "description": "Manned dual-mode (Direct / Indirect) naval gun. Uses 127mm/50 ammo.\\nRange: 7\u2013200 (Indirect 25+, World 46 tiles) | Mag: 80 (2-rd burst, 180 RPM) | Traverse: 21\u00b0/s\\nCrew: Enclosed (100% bullet, 80% blast, suppression-immune) | Traits: Twin-barrel, Cook-off risk",
       "category": "Naval Guns",
       "caliber": "127mm",
       "caliberMm": 127.0,
@@ -9730,6 +9766,7 @@
         "Dual Mode",
         "Enclosed",
         "Suppression Immune",
+        "FCS Compatible",
         "Cross-Map Shelling",
         "Multi-Barrel",
         "Preserve Ammo",
@@ -9746,14 +9783,15 @@
         "steelCost": 1200,
         "mass": 1.0,
         "bulk": 1.0,
-        "flammability": 0.7,
+        "flammability": 0.1,
+        "flameDamageMultiplier": 0.2,
         "beauty": -10.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
           9,
           9
         ],
-        "basePowerConsumption": 700.0,
+        "basePowerConsumption": 600.0,
         "constructionSkillPrerequisite": 6,
         "terrainAffordanceNeeded": "Heavy",
         "researchPrerequisites": [
@@ -9770,7 +9808,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": true,
           "empVulnerable": false,
           "breakdownable": false
@@ -9792,12 +9830,11 @@
         "cookOff": {
           "maxExplosiveRadius": 11.5,
           "maxDamage": 490,
-          "minPenForCookOff": 22.0,
-          "highPenForCookOff": 70.0,
-          "hitPointsPercentThreshold": 55.0,
-          "hasBaseAmmoRack": true,
+          "rackArmor": 120.0,
+          "cookOffRisk": 15.0,
+          "blastBreachShare": 20.0,
+          "fireSealing": 95.0,
           "chanceToStartFire": 35.0,
-          "cookOffChanceMultiplier": 1.0,
           "destroyTurretOnCookOff": true
         },
         "accuracyOverride": {
@@ -10013,7 +10050,7 @@
       "id": "Turret_127mmSKC34",
       "defName": "Turret_127mmSKC34_Base",
       "label": "12.7cm SK C/34",
-      "description": "Manned direct-fire naval gun. Uses 127mm/45 ammo.\\nRange: 7\u2013190 | Single-shot (7s reload) | Traverse: 24\u00b0/s\\nCrew: Open-top shield (140\u00b0, 20mm RHA, suppression-immune)",
+      "description": "Manned direct-fire naval gun. Uses 127mm/45 ammo.\\nRange: 7\u2013190 | Single-shot (7s reload) | Traverse: 21\u00b0/s\\nCrew: Open-top shield (140\u00b0, 20mm RHA, suppression-immune)",
       "category": "Naval Guns",
       "caliber": "127mm",
       "caliberMm": 127.0,
@@ -10058,6 +10095,7 @@
       "badges": [
         "Open-Top Shield",
         "Suppression Immune",
+        "FCS Compatible",
         "Turret Clamping",
         "Stabilized Optics",
         "Low-Light Optics",
@@ -10070,6 +10108,7 @@
         "mass": 1.0,
         "bulk": 1.0,
         "flammability": 0.7,
+        "flameDamageMultiplier": 1.0,
         "beauty": -10.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
@@ -10093,7 +10132,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": false,
           "empVulnerable": false,
           "breakdownable": false
@@ -10278,7 +10317,7 @@
       "id": "Turret_127mmMark16",
       "defName": "Turret_127mmMark16_Base",
       "label": "5\"/54 (12.7 cm) Mark 16",
-      "description": "Manned dual-mode (Direct / Indirect) naval gun. Uses 127mm/54 ammo.\\nRange: 8\u2013210 (Indirect 25+, World 56 tiles) | Mag: 50 (3.5s cooldown) | Traverse: 18\u00b0/s\\nCrew: Exposed (suppression-immune) | Traits: Cook-off risk",
+      "description": "Manned dual-mode (Direct / Indirect) naval gun. Uses 127mm/54 ammo.\\nRange: 8\u2013210 (Indirect 25+, World 56 tiles) | Mag: 50 (3.5s cooldown) | Traverse: 24\u00b0/s\\nCrew: Exposed (suppression-immune) | Traits: Cook-off risk",
       "category": "Naval Guns",
       "caliber": "127mm",
       "caliberMm": 127.0,
@@ -10353,6 +10392,7 @@
       "badges": [
         "Dual Mode",
         "Suppression Immune",
+        "FCS Compatible",
         "Cross-Map Shelling",
         "Turret Clamping",
         "Stabilized Optics",
@@ -10366,7 +10406,8 @@
         "steelCost": 900,
         "mass": 1.0,
         "bulk": 1.0,
-        "flammability": 0.7,
+        "flammability": 0.1,
+        "flameDamageMultiplier": 0.2,
         "beauty": -10.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
@@ -10390,7 +10431,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": true,
           "empVulnerable": false,
           "breakdownable": false
@@ -10400,12 +10441,11 @@
         "cookOff": {
           "maxExplosiveRadius": 9.0,
           "maxDamage": 360,
-          "minPenForCookOff": 22.0,
-          "highPenForCookOff": 70.0,
-          "hitPointsPercentThreshold": 55.0,
-          "hasBaseAmmoRack": true,
+          "rackArmor": 120.0,
+          "cookOffRisk": 15.0,
+          "blastBreachShare": 20.0,
+          "fireSealing": 95.0,
           "chanceToStartFire": 35.0,
-          "cookOffChanceMultiplier": 1.0,
           "destroyTurretOnCookOff": true
         },
         "accuracyOverride": {
@@ -10673,7 +10713,7 @@
       "id": "Turret_127mmOtobredaC",
       "defName": "Turret_127mmOtobredaC_Base",
       "label": "Otobreda 127/54C",
-      "description": "Manned dual-mode (Direct / Indirect) naval gun. Uses 127mm/54 ammo.\\nRange: 7\u2013220 (Indirect 25+, World 56 tiles) | Mag: 85 (90 RPM, burst 3/6) | Traverse: 30\u00b0/s\\nCrew: Exposed (suppression-immune) | Traits: Cook-off risk",
+      "description": "Manned dual-mode (Direct / Indirect) naval gun. Uses 127mm/54 ammo.\\nRange: 7\u2013220 (Indirect 25+, World 56 tiles) | Mag: 85 (90 RPM, burst 3/6) | Traverse: 24\u00b0/s\\nCrew: Exposed (suppression-immune) | Traits: Cook-off risk",
       "category": "Naval Guns",
       "caliber": "127mm",
       "caliberMm": 127.0,
@@ -10748,6 +10788,7 @@
       "badges": [
         "Dual Mode",
         "Suppression Immune",
+        "FCS Compatible",
         "Cross-Map Shelling",
         "Selectable Burst",
         "Preserve Ammo",
@@ -10764,14 +10805,15 @@
         "steelCost": 950,
         "mass": 1.0,
         "bulk": 1.0,
-        "flammability": 0.7,
+        "flammability": 0.1,
+        "flameDamageMultiplier": 0.2,
         "beauty": -10.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
           6,
           6
         ],
-        "basePowerConsumption": 700.0,
+        "basePowerConsumption": 600.0,
         "constructionSkillPrerequisite": 6,
         "terrainAffordanceNeeded": "Heavy",
         "researchPrerequisites": [
@@ -10788,7 +10830,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": true,
           "empVulnerable": false,
           "breakdownable": false
@@ -10798,12 +10840,11 @@
         "cookOff": {
           "maxExplosiveRadius": 9.5,
           "maxDamage": 400,
-          "minPenForCookOff": 22.0,
-          "highPenForCookOff": 70.0,
-          "hitPointsPercentThreshold": 55.0,
-          "hasBaseAmmoRack": true,
+          "rackArmor": 120.0,
+          "cookOffRisk": 15.0,
+          "blastBreachShare": 20.0,
+          "fireSealing": 95.0,
           "chanceToStartFire": 35.0,
-          "cookOffChanceMultiplier": 1.0,
           "destroyTurretOnCookOff": true
         },
         "accuracyOverride": {
@@ -11085,7 +11126,7 @@
       "id": "Turret_150mmKC36",
       "defName": "Turret_150mmKC36_Base",
       "label": "15cm Tbts KC/36",
-      "description": "Manned direct-fire naval gun. Uses 150mm/48 ammo.\\nRange: 8\u2013220 | Single-shot (10s reload) | Traverse: 24\u00b0/s\\nCrew: Open-top shield (100\u00b0, 30mm RHA, suppression-immune)",
+      "description": "Manned direct-fire naval gun. Uses 150mm/48 ammo.\\nRange: 8\u2013220 | Single-shot (10s reload) | Traverse: 21\u00b0/s\\nCrew: Open-top shield (100\u00b0, 30mm RHA, suppression-immune)",
       "category": "Naval Guns",
       "caliber": "150mm",
       "caliberMm": 150.0,
@@ -11130,6 +11171,7 @@
       "badges": [
         "Open-Top Shield",
         "Suppression Immune",
+        "FCS Compatible",
         "Turret Clamping",
         "Stabilized Optics",
         "Low-Light Optics",
@@ -11142,6 +11184,7 @@
         "mass": 1.0,
         "bulk": 1.0,
         "flammability": 0.7,
+        "flameDamageMultiplier": 1.0,
         "beauty": -10.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
@@ -11165,7 +11208,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": false,
           "empVulnerable": false,
           "breakdownable": false
@@ -11335,7 +11378,7 @@
                   "armorPenetrationBlunt": 14.4
                 }
               ],
-              "fragAngleRange": "0~10"
+              "fragAngleRange": "0~6"
             },
             "airburst": null,
             "guided": null,
@@ -11446,6 +11489,7 @@
       "badges": [
         "Enclosed",
         "Suppression Immune",
+        "FCS Compatible",
         "Multi-Barrel",
         "Preserve Ammo",
         "Mid-Burst Tracking",
@@ -11461,13 +11505,14 @@
         "mass": 1.0,
         "bulk": 1.0,
         "flammability": 0.7,
+        "flameDamageMultiplier": 1.0,
         "beauty": -10.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
           9,
           9
         ],
-        "basePowerConsumption": 500.0,
+        "basePowerConsumption": 700.0,
         "constructionSkillPrerequisite": 7,
         "terrainAffordanceNeeded": "Heavy",
         "researchPrerequisites": [
@@ -11484,7 +11529,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": false,
           "empVulnerable": false,
           "breakdownable": false
@@ -11662,7 +11707,7 @@
                   "armorPenetrationBlunt": 14.4
                 }
               ],
-              "fragAngleRange": "0~10"
+              "fragAngleRange": "0~6"
             },
             "airburst": null,
             "guided": null,
@@ -11773,6 +11818,7 @@
       "badges": [
         "Enclosed",
         "Suppression Immune",
+        "FCS Compatible",
         "Airburst / Flak",
         "Multi-Barrel",
         "Preserve Ammo",
@@ -11789,7 +11835,8 @@
         "steelCost": 1500,
         "mass": 1.0,
         "bulk": 1.0,
-        "flammability": 0.7,
+        "flammability": 0.1,
+        "flameDamageMultiplier": 0.2,
         "beauty": -10.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
@@ -11813,7 +11860,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": false,
           "empVulnerable": false,
           "breakdownable": false
@@ -11835,12 +11882,11 @@
         "cookOff": {
           "maxExplosiveRadius": 11.5,
           "maxDamage": 520,
-          "minPenForCookOff": 30.0,
-          "highPenForCookOff": 90.0,
-          "hitPointsPercentThreshold": 50.0,
-          "hasBaseAmmoRack": true,
+          "rackArmor": 200.0,
+          "cookOffRisk": 10.0,
+          "blastBreachShare": 25.0,
+          "fireSealing": 95.0,
           "chanceToStartFire": 35.0,
-          "cookOffChanceMultiplier": 1.0,
           "destroyTurretOnCookOff": true
         },
         "accuracyOverride": {
@@ -12144,7 +12190,7 @@
       "id": "Turret_20mmM61Vulcan",
       "defName": "Turret_20mmM61Vulcan_Base",
       "label": "M61 Vulcan",
-      "description": "Manned direct-fire rotary cannon. Uses 20x102mm NATO (Vulcan) ammo.\\nRange: 4\u201375 | Mag: 1500 (1500\u20133000 RPM, burst 20/50/100) | Traverse: 120\u00b0/s\\nCrew: Open-top shield (360\u00b0, 10mm RHA, suppression-immune) | Traits: CIWS (75 tiles), Cook-off risk",
+      "description": "Manned direct-fire rotary cannon. Uses 20x102mm NATO (Vulcan) ammo.\\nRange: 4\u2013300 | Mag: 1500 (1500\u20133000 RPM, burst 20/50/100) | Traverse: 120\u00b0/s\\nCrew: Open-top shield (360\u00b0, 10mm RHA, suppression-immune) | Traits: CIWS (300 tiles), Cook-off risk",
       "category": "Rotary Cannons",
       "caliber": "20mm",
       "caliberMm": 20.0,
@@ -12189,6 +12235,7 @@
       "badges": [
         "Open-Top Shield",
         "Suppression Immune",
+        "FCS Compatible",
         "CIWS",
         "Variable RPM",
         "Selectable Burst",
@@ -12207,6 +12254,7 @@
         "mass": 1.0,
         "bulk": 1.0,
         "flammability": 0.7,
+        "flameDamageMultiplier": 1.0,
         "beauty": -10.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
@@ -12230,7 +12278,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": false,
           "empVulnerable": false,
           "breakdownable": false
@@ -12252,12 +12300,11 @@
         "cookOff": {
           "maxExplosiveRadius": 6.5,
           "maxDamage": 200,
-          "minPenForCookOff": 12.0,
-          "highPenForCookOff": 40.0,
-          "hitPointsPercentThreshold": 85.0,
-          "hasBaseAmmoRack": false,
+          "rackArmor": 10.0,
+          "cookOffRisk": 30.0,
+          "blastBreachShare": 5.0,
+          "fireSealing": 30.0,
           "chanceToStartFire": 35.0,
-          "cookOffChanceMultiplier": 1.0,
           "destroyTurretOnCookOff": true
         },
         "accuracyOverride": null,
@@ -12286,7 +12333,7 @@
         },
         "barrelPhysics": {
           "barrelHeight": 2.0,
-          "actuatorStrength": 7.0,
+          "actuatorStrength": 15.0,
           "turretHeadWeight": 5.0,
           "controlMode": "MachineActuated"
         },
@@ -12341,7 +12388,7 @@
         },
         "ciws": {
           "isCIWS": true,
-          "interceptionRange": 300.0,
+          "interceptionRange": 400.0,
           "burstCount": 16,
           "ticksBetweenShots": 24,
           "targets": [
@@ -12379,7 +12426,7 @@
           },
           "ciws": {
             "isCIWS": true,
-            "interceptionRange": 300.0,
+            "interceptionRange": 400.0,
             "burstCount": 16,
             "ticksBetweenShots": 24,
             "targets": [
@@ -12593,7 +12640,7 @@
       "id": "Turret_30mmGAU8Avenger",
       "defName": "Turret_30mmGAU8Avenger_Base",
       "label": "GAU-8 Avenger",
-      "description": "Manned direct-fire rotary cannon. Uses 30x173mm ammo.\\nRange: 5\u2013110 | Mag: 1500 (1200\u20133900 RPM, burst 20/50/100) | Traverse: 120\u00b0/s\\nCrew: Exposed (suppression-immune) | Traits: CIWS (110 tiles), Cook-off risk",
+      "description": "Manned direct-fire rotary cannon. Uses 30x173mm ammo.\\nRange: 5\u2013300 | Mag: 1500 (1200\u20133900 RPM, burst 20/50/100) | Traverse: 120\u00b0/s\\nCrew: Exposed (suppression-immune) | Traits: CIWS (300 tiles), Cook-off risk",
       "category": "Rotary Cannons",
       "caliber": "30mm",
       "caliberMm": 30.0,
@@ -12637,6 +12684,7 @@
       ],
       "badges": [
         "Suppression Immune",
+        "FCS Compatible",
         "CIWS",
         "Variable RPM",
         "Selectable Burst",
@@ -12655,6 +12703,7 @@
         "mass": 1.0,
         "bulk": 1.0,
         "flammability": 0.7,
+        "flameDamageMultiplier": 1.0,
         "beauty": -10.0,
         "shootingAccuracyTurret": 0.0,
         "size": [
@@ -12678,7 +12727,7 @@
         "operation": {
           "isManned": true,
           "isAuto": false,
-          "hasFcs": false,
+          "hasFcs": true,
           "hasModeSwap": false,
           "empVulnerable": false,
           "breakdownable": false
@@ -12688,12 +12737,11 @@
         "cookOff": {
           "maxExplosiveRadius": 7.5,
           "maxDamage": 260,
-          "minPenForCookOff": 15.0,
-          "highPenForCookOff": 50.0,
-          "hitPointsPercentThreshold": 85.0,
-          "hasBaseAmmoRack": false,
+          "rackArmor": 10.0,
+          "cookOffRisk": 30.0,
+          "blastBreachShare": 5.0,
+          "fireSealing": 30.0,
           "chanceToStartFire": 35.0,
-          "cookOffChanceMultiplier": 1.0,
           "destroyTurretOnCookOff": true
         },
         "accuracyOverride": null,
@@ -12722,7 +12770,7 @@
         },
         "barrelPhysics": {
           "barrelHeight": 3.0,
-          "actuatorStrength": 7.0,
+          "actuatorStrength": 15.0,
           "turretHeadWeight": 8.0,
           "controlMode": "MachineActuated"
         },
@@ -13090,6 +13138,7 @@
         "mass": 1.0,
         "bulk": 1.0,
         "flammability": 0.7,
+        "flameDamageMultiplier": 1.0,
         "beauty": -10.0,
         "shootingAccuracyTurret": 2.2,
         "size": [
@@ -13123,12 +13172,11 @@
         "cookOff": {
           "maxExplosiveRadius": 4.5,
           "maxDamage": 130,
-          "minPenForCookOff": 10.0,
-          "highPenForCookOff": 35.0,
-          "hitPointsPercentThreshold": 85.0,
-          "hasBaseAmmoRack": false,
+          "rackArmor": 10.0,
+          "cookOffRisk": 30.0,
+          "blastBreachShare": 5.0,
+          "fireSealing": 30.0,
           "chanceToStartFire": 35.0,
-          "cookOffChanceMultiplier": 1.0,
           "destroyTurretOnCookOff": true
         },
         "accuracyOverride": null,
@@ -13345,7 +13393,8 @@
         "steelCost": 300,
         "mass": 1.0,
         "bulk": 1.0,
-        "flammability": 0.7,
+        "flammability": 0.4,
+        "flameDamageMultiplier": 0.5,
         "beauty": -10.0,
         "shootingAccuracyTurret": 2.8,
         "size": [
@@ -13379,12 +13428,11 @@
         "cookOff": {
           "maxExplosiveRadius": 5.5,
           "maxDamage": 160,
-          "minPenForCookOff": 12.0,
-          "highPenForCookOff": 40.0,
-          "hitPointsPercentThreshold": 85.0,
-          "hasBaseAmmoRack": false,
+          "rackArmor": 30.0,
+          "cookOffRisk": 30.0,
+          "blastBreachShare": 10.0,
+          "fireSealing": 85.0,
           "chanceToStartFire": 35.0,
-          "cookOffChanceMultiplier": 1.0,
           "destroyTurretOnCookOff": true
         },
         "accuracyOverride": null,
@@ -13668,6 +13716,7 @@
         "mass": 1.0,
         "bulk": 1.0,
         "flammability": 0.7,
+        "flameDamageMultiplier": 1.0,
         "beauty": -10.0,
         "shootingAccuracyTurret": 2.6,
         "size": [
@@ -13701,12 +13750,11 @@
         "cookOff": {
           "maxExplosiveRadius": 5.5,
           "maxDamage": 165,
-          "minPenForCookOff": 14.0,
-          "highPenForCookOff": 45.0,
-          "hitPointsPercentThreshold": 85.0,
-          "hasBaseAmmoRack": false,
+          "rackArmor": 10.0,
+          "cookOffRisk": 30.0,
+          "blastBreachShare": 5.0,
+          "fireSealing": 30.0,
           "chanceToStartFire": 35.0,
-          "cookOffChanceMultiplier": 1.0,
           "destroyTurretOnCookOff": true
         },
         "accuracyOverride": null,
@@ -13986,6 +14034,7 @@
         "mass": 1.0,
         "bulk": 1.0,
         "flammability": 0.7,
+        "flameDamageMultiplier": 1.0,
         "beauty": -10.0,
         "shootingAccuracyTurret": 2.2,
         "size": [
@@ -14019,12 +14068,11 @@
         "cookOff": {
           "maxExplosiveRadius": 6.0,
           "maxDamage": 190,
-          "minPenForCookOff": 14.0,
-          "highPenForCookOff": 45.0,
-          "hitPointsPercentThreshold": 85.0,
-          "hasBaseAmmoRack": false,
+          "rackArmor": 10.0,
+          "cookOffRisk": 30.0,
+          "blastBreachShare": 5.0,
+          "fireSealing": 30.0,
           "chanceToStartFire": 35.0,
-          "cookOffChanceMultiplier": 1.0,
           "destroyTurretOnCookOff": true
         },
         "accuracyOverride": {
@@ -14301,7 +14349,8 @@
         "steelCost": 1100,
         "mass": 1.0,
         "bulk": 1.0,
-        "flammability": 0.7,
+        "flammability": 0.1,
+        "flameDamageMultiplier": 0.2,
         "beauty": -10.0,
         "shootingAccuracyTurret": 2.8,
         "size": [
@@ -14335,12 +14384,11 @@
         "cookOff": {
           "maxExplosiveRadius": 9.0,
           "maxDamage": 360,
-          "minPenForCookOff": 22.0,
-          "highPenForCookOff": 70.0,
-          "hitPointsPercentThreshold": 55.0,
-          "hasBaseAmmoRack": true,
+          "rackArmor": 120.0,
+          "cookOffRisk": 15.0,
+          "blastBreachShare": 20.0,
+          "fireSealing": 95.0,
           "chanceToStartFire": 35.0,
-          "cookOffChanceMultiplier": 1.0,
           "destroyTurretOnCookOff": true
         },
         "accuracyOverride": {
@@ -14698,7 +14746,8 @@
         "steelCost": 1000,
         "mass": 1.0,
         "bulk": 1.0,
-        "flammability": 0.7,
+        "flammability": 0.4,
+        "flameDamageMultiplier": 0.5,
         "beauty": -10.0,
         "shootingAccuracyTurret": 2.5,
         "size": [
@@ -14732,12 +14781,11 @@
         "cookOff": {
           "maxExplosiveRadius": 10.0,
           "maxDamage": 440,
-          "minPenForCookOff": 16.0,
-          "highPenForCookOff": 55.0,
-          "hitPointsPercentThreshold": 85.0,
-          "hasBaseAmmoRack": false,
+          "rackArmor": 20.0,
+          "cookOffRisk": 35.0,
+          "blastBreachShare": 10.0,
+          "fireSealing": 85.0,
           "chanceToStartFire": 35.0,
-          "cookOffChanceMultiplier": 1.0,
           "destroyTurretOnCookOff": true
         },
         "accuracyOverride": {
@@ -14930,7 +14978,7 @@
                   "armorPenetrationBlunt": 14.4
                 }
               ],
-              "fragAngleRange": "-90~-10"
+              "fragAngleRange": "0~6"
             },
             "airburst": null,
             "guided": null,

@@ -27,7 +27,14 @@
 			<WorkToBuild>44000</WorkToBuild>
 			<Mass>1</Mass>
 			<Bulk>1</Bulk>
+			<Flammability>0.1</Flammability>
 		</statBases>
+		<damageMultipliers>
+			<li>
+				<damageDef>Flame</damageDef>
+				<multiplier>0.2</multiplier>
+			</li>
+		</damageMultipliers>
 		<costList>
 			<Steel>900</Steel>
 			<ComponentIndustrial>12</ComponentIndustrial>
@@ -103,10 +110,10 @@
 			<li Class="AbsolutelyMoreCannons.CompProperties_TurretAmmoCookOff">
 				<maxExplosiveRadius>9.0</maxExplosiveRadius>
 				<maxDamage>360</maxDamage>
-				<minPenForCookOff>22</minPenForCookOff>
-				<highPenForCookOff>70</highPenForCookOff>
-				<hasBaseAmmoRack>true</hasBaseAmmoRack>
-				<hitPointsPercentThreshold>0.55</hitPointsPercentThreshold>
+				<rackArmor>120</rackArmor>
+				<cookOffRisk>0.15</cookOffRisk>
+				<blastBreachShare>0.20</blastBreachShare>
+				<fireSealing>0.95</fireSealing>
 			</li>
 		</comps>
 		<placeWorkers>
@@ -259,7 +266,14 @@
 			<Mass>1</Mass>
 			<Bulk>1</Bulk>
 			<Beauty>-10</Beauty>
+			<Flammability>0.1</Flammability>
 		</statBases>
+		<damageMultipliers>
+			<li>
+				<damageDef>Flame</damageDef>
+				<multiplier>0.2</multiplier>
+			</li>
+		</damageMultipliers>
 		<costList>
 				<Steel>900</Steel>
 				<ComponentIndustrial>12</ComponentIndustrial>
@@ -337,10 +351,10 @@
 			<li Class="AbsolutelyMoreCannons.CompProperties_TurretAmmoCookOff">
 				<maxExplosiveRadius>9.0</maxExplosiveRadius>
 				<maxDamage>360</maxDamage>
-				<minPenForCookOff>22</minPenForCookOff>
-				<highPenForCookOff>70</highPenForCookOff>
-				<hasBaseAmmoRack>true</hasBaseAmmoRack>
-				<hitPointsPercentThreshold>0.55</hitPointsPercentThreshold>
+				<rackArmor>120</rackArmor>
+				<cookOffRisk>0.15</cookOffRisk>
+				<blastBreachShare>0.20</blastBreachShare>
+				<fireSealing>0.95</fireSealing>
 			</li>
 		</comps>
 		<size>(6,6)</size>

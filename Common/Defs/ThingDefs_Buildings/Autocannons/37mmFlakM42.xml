@@ -22,7 +22,14 @@
 			<WorkToBuild>6000</WorkToBuild>
 			<Mass>1</Mass>
 			<Bulk>1</Bulk>
+			<Flammability>0.7</Flammability>
 		</statBases>
+		<damageMultipliers>
+			<li>
+				<damageDef>Flame</damageDef>
+				<multiplier>1</multiplier>
+			</li>
+		</damageMultipliers>
 		<costList>
 			<Steel>220</Steel>
       <ComponentIndustrial>3</ComponentIndustrial>
@@ -91,8 +98,10 @@
 			<li Class="AbsolutelyMoreCannons.CompProperties_TurretAmmoCookOff">
 				<maxExplosiveRadius>5.5</maxExplosiveRadius>
 				<maxDamage>175</maxDamage>
-				<minPenForCookOff>12</minPenForCookOff>
-				<highPenForCookOff>40</highPenForCookOff>
+				<rackArmor>10</rackArmor>
+				<cookOffRisk>0.30</cookOffRisk>
+				<blastBreachShare>0.05</blastBreachShare>
+				<fireSealing>0.30</fireSealing>
 			</li>
 		</comps>
 		<placeWorkers>

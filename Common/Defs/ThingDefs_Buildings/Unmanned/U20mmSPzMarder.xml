@@ -24,7 +24,14 @@
 			<Bulk>1</Bulk>
       <AimingAccuracy>1.05</AimingAccuracy>
       <ShootingAccuracyTurret>2.8</ShootingAccuracyTurret>
+			<Flammability>0.4</Flammability>
 		</statBases>
+		<damageMultipliers>
+			<li>
+				<damageDef>Flame</damageDef>
+				<multiplier>0.5</multiplier>
+			</li>
+		</damageMultipliers>
 		<costList>
       <Steel>300</Steel>
       <ComponentIndustrial>8</ComponentIndustrial>
@@ -83,8 +90,10 @@
 			<li Class="AbsolutelyMoreCannons.CompProperties_TurretAmmoCookOff">
 				<maxExplosiveRadius>5.5</maxExplosiveRadius>
 				<maxDamage>160</maxDamage>
-				<minPenForCookOff>12</minPenForCookOff>
-				<highPenForCookOff>40</highPenForCookOff>
+				<rackArmor>30</rackArmor>
+				<cookOffRisk>0.30</cookOffRisk>
+				<blastBreachShare>0.10</blastBreachShare>
+				<fireSealing>0.85</fireSealing>
 			</li>
 		</comps>
 		<placeWorkers>

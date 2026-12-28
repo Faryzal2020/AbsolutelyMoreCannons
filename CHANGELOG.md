@@ -1,9 +1,12 @@
 # Changelog
 
-Released: 2.0.5
-Unreleased: 2.0.6
+Released: 2.0.6
+Unreleased: 2.0.7
 
-## 2.0.6 - Unreleased
+## 2.0.6 - 2026-12-28
+- Improved mechanics of turret ammo cook-off, added armor values for each armored enclosed turrets and several adjustment to the cook-off chances, overall improving survivability of the turrets against flame damage and chance of ammo cook-off.
+- CIWS turrets now pick incoming drop pods at random instead of all firing at the pod closest to landing, so several turrets spread over a large drop.
+- Fixed drop pods shot down by a CIWS turret sometimes still landing their raider when playing without Combat Extended.
 
 ## 2.0.5 - 2026-12-27
 - Changed turrets that has no internal magazine to get some internal ammunition storage when upgraded to automated turret; BS-3, Flak 41, etc.

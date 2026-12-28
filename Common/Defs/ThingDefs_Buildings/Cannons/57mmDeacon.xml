@@ -22,7 +22,14 @@
 			<WorkToBuild>9000</WorkToBuild>
 			<Mass>1</Mass>
 			<Bulk>1</Bulk>
+			<Flammability>0.7</Flammability>
 		</statBases>
+		<damageMultipliers>
+			<li>
+				<damageDef>Flame</damageDef>
+				<multiplier>1</multiplier>
+			</li>
+		</damageMultipliers>
 		<costList>
 			<Steel>300</Steel>
       		<ComponentIndustrial>2</ComponentIndustrial>
@@ -34,10 +41,10 @@
 		</building>
 		<comps>
 			<li Class="AbsolutelyMoreCannons.CompProperties_EnclosedTurret">
-				<explosiveProtection>0.2</explosiveProtection>   <!-- blast damage reduction (fragments go through the shield check instead) -->
-				<flameProtection>0</flameProtection>             <!-- open top: no fire protection -->
-				<meleeProtection>0</meleeProtection>             <!-- open top: no melee protection -->
-				<generalProtection>0</generalProtection>           <!-- open top: no protection from unclassified damage -->
+				<explosiveProtection>0.5</explosiveProtection>   <!-- blast damage reduction (fragments go through the shield check instead) -->
+				<flameProtection>0.5</flameProtection>             <!-- open top: no fire protection -->
+				<meleeProtection>1.0</meleeProtection>             <!-- open top: no melee protection -->
+				<generalProtection>0.5</generalProtection>           <!-- open top: no protection from unclassified damage -->
 				<temperatureProtection>0</temperatureProtection> <!-- open top: no climate protection -->
 				<hidePawnGraphics>false</hidePawnGraphics>
 				<!-- Open-top seat & gun shield (placeholder values, tune in game) -->
@@ -95,8 +102,10 @@
 			<li Class="AbsolutelyMoreCannons.CompProperties_TurretAmmoCookOff">
 				<maxExplosiveRadius>5.0</maxExplosiveRadius>
 				<maxDamage>160</maxDamage>
-				<minPenForCookOff>14</minPenForCookOff>
-				<highPenForCookOff>45</highPenForCookOff>
+				<rackArmor>10</rackArmor>
+				<cookOffRisk>0.30</cookOffRisk>
+				<blastBreachShare>0.05</blastBreachShare>
+				<fireSealing>0.30</fireSealing>
 			</li>
 		</comps>
 		<placeWorkers>

@@ -44,10 +44,6 @@
         <multiplier>0.7</multiplier>  <!-- 70% damage from explosives -->
       </li>
       <li>
-        <damageDef>Flame</damageDef>
-        <multiplier>1</multiplier>  <!-- 100% damage from flames -->
-      </li>
-      <li>
         <damageDef>Blunt</damageDef>
         <multiplier>0.1</multiplier>  <!-- 10% damage from melee/blunt -->
       </li>

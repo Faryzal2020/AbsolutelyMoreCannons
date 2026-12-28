@@ -200,6 +200,7 @@ function renderOverviewTab() {
                 ${row('Footprint', `${c.size[0]} &times; ${c.size[1]} cells`, STAT_TIPS.SIZE)}
                 ${row('Power Draw', c.basePowerConsumption > 0 ? `${c.basePowerConsumption} W` : 'Unpowered', STAT_TIPS.PWR)}
                 ${row('Flammability', `${Math.round((c.flammability ?? 0.7) * 100)}%`)}
+                ${row('Fire Damage Taken', `${Math.round((c.flameDamageMultiplier ?? 1) * 100)}%`)}
                 ${row('Construction Skill', c.constructionSkillPrerequisite > 0 ? `Lv ${c.constructionSkillPrerequisite}` : 'None')}
                 ${row('Terrain', escapeHtml(c.terrainAffordanceNeeded || 'Heavy'))}
                 ${op.isAuto ? row('EMP / Breakdown', `${op.empVulnerable ? 'EMP Stunnable' : 'EMP Immune'} / ${op.breakdownable ? 'Yes' : 'No'}`, STAT_TIPS.EMP) : ''}
@@ -341,9 +342,10 @@ function renderSpecializedTab() {
         const co = spec.cookOff;
         const rows = [
             row('Max Blast', `${co.maxDamage} dmg / ${co.maxExplosiveRadius}c radius`, FEATURE_TIPS['Ammo Cook-Off']),
-            row('Penetration Window', `${co.minPenForCookOff}–${co.highPenForCookOff} mm RHA`),
-            row('HP Trigger / Fire', `&le;${co.hitPointsPercentThreshold}% HP / ${co.chanceToStartFire}% ignite`),
-            row('Base Ammo Rack', co.hasBaseAmmoRack ? 'Yes (-65% risk, +50% pen req)' : 'No (Turret Ready Rack)', STAT_TIPS.BASE_RACK),
+            row('Rack Armour', `${co.rackArmor} mm RHA`, STAT_TIPS.RACK_ARMOUR),
+            row('Cook-off Risk', `${co.cookOffRisk}%`, STAT_TIPS.COOKOFF_RISK),
+            row('Blast Share / Fire Sealing', `${co.blastBreachShare}% of max HP / ${co.fireSealing}%`, STAT_TIPS.BLAST_FIRE),
+            row('Fire On Explosion', `${co.chanceToStartFire}% ignite`),
             row('Destroys Turret', co.destroyTurretOnCookOff ? 'Yes' : 'No'),
         ];
         panels.push(makePanel('AMMO COOK-OFF RISK', rows.join('')));

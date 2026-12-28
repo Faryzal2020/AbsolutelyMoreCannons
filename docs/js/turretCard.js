@@ -382,8 +382,8 @@ function buildSystemTags(turret) {
         add('NO-SUPP', FEATURE_TIPS['Suppression Immune']);
     }
     if (spec.cookOff) {
-        const rack = spec.cookOff.hasBaseAmmoRack ? ' [Deep Base Rack: -65% risk]' : '';
-        add('COOK-OFF', `Ammo cook-off risk at ≤${spec.cookOff.hitPointsPercentThreshold}% HP (≥${spec.cookOff.minPenForCookOff}mm pen): up to ${spec.cookOff.maxDamage} dmg / ${spec.cookOff.maxExplosiveRadius}c radius.${rack}`);
+        const co = spec.cookOff;
+        add('COOK-OFF', `Ammo cook-off: rack armour ${co.rackArmor} mm, risk ${co.cookOffRisk}%; up to ${co.maxDamage} dmg / ${co.maxExplosiveRadius}c radius.`);
     }
     if (spec.accuracyOverride) {
         const a = spec.accuracyOverride;

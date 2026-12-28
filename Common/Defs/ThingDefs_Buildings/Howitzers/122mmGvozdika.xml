@@ -27,7 +27,14 @@
 			<WorkToBuild>27500</WorkToBuild>
 			<Mass>1</Mass>
 			<Bulk>1</Bulk>
+			<Flammability>0.4</Flammability>
 		</statBases>
+		<damageMultipliers>
+			<li>
+				<damageDef>Flame</damageDef>
+				<multiplier>0.5</multiplier>
+			</li>
+		</damageMultipliers>
 		<costList>
 			<Steel>500</Steel>
       <ComponentIndustrial>5</ComponentIndustrial>
@@ -102,8 +109,10 @@
 			<li Class="AbsolutelyMoreCannons.CompProperties_TurretAmmoCookOff">
 				<maxExplosiveRadius>8.0</maxExplosiveRadius>
 				<maxDamage>320</maxDamage>
-				<minPenForCookOff>15</minPenForCookOff>
-				<highPenForCookOff>50</highPenForCookOff>
+				<rackArmor>20</rackArmor>
+				<cookOffRisk>0.35</cookOffRisk>
+				<blastBreachShare>0.10</blastBreachShare>
+				<fireSealing>0.85</fireSealing>
 			</li>
 		</comps>
 		<placeWorkers>
@@ -237,7 +246,14 @@
 			<Mass>1</Mass>
 			<Bulk>1</Bulk>
 			<Beauty>-10</Beauty>
+			<Flammability>0.4</Flammability>
 		</statBases>
+		<damageMultipliers>
+			<li>
+				<damageDef>Flame</damageDef>
+				<multiplier>0.5</multiplier>
+			</li>
+		</damageMultipliers>
 		<costList>
 			<Steel>500</Steel>
       <ComponentIndustrial>5</ComponentIndustrial>
@@ -255,7 +271,7 @@
 			<li Class="AbsolutelyMoreCannons.CompProperties_TurretBarrel" />
 			<li Class="AbsolutelyMoreCannons.CompProperties_EnclosedTurret">
 				<bulletProtection>1.0</bulletProtection>     <!-- 100% immunity to bullets -->
-				<explosiveProtection>0.8</explosiveProtection>  <!-- 80% reduced explosive/bomb damage -->
+				<explosiveProtection>1.0</explosiveProtection>  <!-- 80% reduced explosive/bomb damage -->
 				<temperatureProtection>0.5</temperatureProtection> <!-- Safe even inside burning/freezing rooms -->
 				<hidePawnGraphics>true</hidePawnGraphics>
 			</li>
@@ -314,8 +330,10 @@
 			<li Class="AbsolutelyMoreCannons.CompProperties_TurretAmmoCookOff">
 				<maxExplosiveRadius>8.0</maxExplosiveRadius>
 				<maxDamage>320</maxDamage>
-				<minPenForCookOff>15</minPenForCookOff>
-				<highPenForCookOff>50</highPenForCookOff>
+				<rackArmor>20</rackArmor>
+				<cookOffRisk>0.35</cookOffRisk>
+				<blastBreachShare>0.10</blastBreachShare>
+				<fireSealing>0.85</fireSealing>
 			</li>
 		</comps>
     	<size>(5,5)</size>

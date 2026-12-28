@@ -237,6 +237,16 @@
   <!-- Magazine cook-off (both modes) -->
   <AMC_CookOff_Mote>Ammo Cook-Off! ({0}%)</AMC_CookOff_Mote>
   <AMC_CookOff_Message>{0} suffered an internal magazine cook-off ({1}/{2} rounds, {3}m radius)!</AMC_CookOff_Message>
+  <!-- The roll's four numbers on the turret's information card -->
+  <AMC_CookOff_Stat_Mm>{0} mm</AMC_CookOff_Stat_Mm>
+  <AMC_CookOff_Stat_RackArmor>Ammo rack armour</AMC_CookOff_Stat_RackArmor>
+  <AMC_CookOff_Stat_RackArmor_Desc>A bullet or shell needs at least this much penetration to reach the ammunition. Anything weaker can never set the magazine off.</AMC_CookOff_Stat_RackArmor_Desc>
+  <AMC_CookOff_Stat_Risk>Cook-off risk</AMC_CookOff_Stat_Risk>
+  <AMC_CookOff_Stat_Risk_Desc>The chance the magazine cooks off if the turret is destroyed entirely by hits that reach the ammunition, with a full magazine. Each such hit carries the share of this risk that matches the share of the turret's health it removes. A partly empty magazine lowers it.</AMC_CookOff_Stat_Risk_Desc>
+  <AMC_CookOff_Stat_BlastNeeded>Blast damage to reach ammo</AMC_CookOff_Stat_BlastNeeded>
+  <AMC_CookOff_Stat_BlastNeeded_Desc>A single explosion must deal at least this much damage to the turret to reach the ammunition.</AMC_CookOff_Stat_BlastNeeded_Desc>
+  <AMC_CookOff_Stat_FireSealing>Fire sealing</AMC_CookOff_Stat_FireSealing>
+  <AMC_CookOff_Stat_FireSealing_Desc>How well the turret keeps fire away from the ammunition at full health. It weakens as the turret is damaged: the lower its health, the more of the cook-off risk a fire carries.</AMC_CookOff_Stat_FireSealing_Desc>
 
   <!-- Accuracy override inspect lines (both modes) -->
   <AMC_AccuracyOverride_Header>AMC Accuracy Overrides:</AMC_AccuracyOverride_Header>

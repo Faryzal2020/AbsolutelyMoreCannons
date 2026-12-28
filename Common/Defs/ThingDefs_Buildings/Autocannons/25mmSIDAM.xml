@@ -22,7 +22,14 @@
 			<WorkToBuild>9000</WorkToBuild>
 			<Mass>1</Mass>
 			<Bulk>1</Bulk>
+			<Flammability>0.4</Flammability>
 		</statBases>
+		<damageMultipliers>
+			<li>
+				<damageDef>Flame</damageDef>
+				<multiplier>0.5</multiplier>
+			</li>
+		</damageMultipliers>
 		<costList>
 			<Steel>340</Steel>
 			<Plasteel>5</Plasteel>
@@ -41,7 +48,7 @@
 			</li>
 			<li Class="AbsolutelyMoreCannons.CompProperties_EnclosedTurret">
 				<bulletProtection>1.0</bulletProtection>     <!-- 100% immunity to bullets -->
-				<explosiveProtection>0.8</explosiveProtection>  <!-- 80% reduced explosive/bomb damage -->
+				<explosiveProtection>0.9</explosiveProtection>  <!-- 80% reduced explosive/bomb damage -->
 				<temperatureProtection>0.5</temperatureProtection> <!-- Safe even inside burning/freezing rooms -->
 				<hidePawnGraphics>true</hidePawnGraphics>
 			</li>
@@ -82,8 +89,10 @@
 			<li Class="AbsolutelyMoreCannons.CompProperties_TurretAmmoCookOff">
 				<maxExplosiveRadius>5.5</maxExplosiveRadius>
 				<maxDamage>170</maxDamage>
-				<minPenForCookOff>12</minPenForCookOff>
-				<highPenForCookOff>40</highPenForCookOff>
+				<rackArmor>30</rackArmor>
+				<cookOffRisk>0.30</cookOffRisk>
+				<blastBreachShare>0.10</blastBreachShare>
+				<fireSealing>0.85</fireSealing>
 			</li>
 		</comps>
 		<placeWorkers>

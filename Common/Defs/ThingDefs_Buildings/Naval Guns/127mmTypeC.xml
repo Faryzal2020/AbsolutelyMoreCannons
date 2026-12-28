@@ -27,7 +27,14 @@
 			<WorkToBuild>41500</WorkToBuild>
 			<Mass>1</Mass>
 			<Bulk>1</Bulk>
+			<Flammability>0.1</Flammability>
 		</statBases>
+		<damageMultipliers>
+			<li>
+				<damageDef>Flame</damageDef>
+				<multiplier>0.2</multiplier>
+			</li>
+		</damageMultipliers>
 		<costList>
 			<Steel>1200</Steel>
 			<ComponentIndustrial>20</ComponentIndustrial>
@@ -45,7 +52,7 @@
 		<comps>
 			<li Class="AbsolutelyMoreCannons.CompProperties_EnclosedTurret">
 				<bulletProtection>1.0</bulletProtection>
-				<explosiveProtection>0.8</explosiveProtection>
+				<explosiveProtection>1.0</explosiveProtection>
 				<temperatureProtection>0.5</temperatureProtection>
 				<hidePawnGraphics>true</hidePawnGraphics>
 			</li>
@@ -109,10 +116,10 @@
 			<li Class="AbsolutelyMoreCannons.CompProperties_TurretAmmoCookOff">
 				<maxExplosiveRadius>11.5</maxExplosiveRadius>
 				<maxDamage>490</maxDamage>
-				<minPenForCookOff>22</minPenForCookOff>
-				<highPenForCookOff>70</highPenForCookOff>
-				<hasBaseAmmoRack>true</hasBaseAmmoRack>
-				<hitPointsPercentThreshold>0.55</hitPointsPercentThreshold>
+				<rackArmor>120</rackArmor>
+				<cookOffRisk>0.15</cookOffRisk>
+				<blastBreachShare>0.20</blastBreachShare>
+				<fireSealing>0.95</fireSealing>
 			</li>
 		</comps>
 		<placeWorkers>
@@ -261,7 +268,14 @@
 			<Mass>1</Mass>
 			<Bulk>1</Bulk>
 			<Beauty>-10</Beauty>
+			<Flammability>0.1</Flammability>
 		</statBases>
+		<damageMultipliers>
+			<li>
+				<damageDef>Flame</damageDef>
+				<multiplier>0.2</multiplier>
+			</li>
+		</damageMultipliers>
 		<costList>
 			<Steel>1200</Steel>
 			<ComponentIndustrial>20</ComponentIndustrial>
@@ -349,10 +363,10 @@
 			<li Class="AbsolutelyMoreCannons.CompProperties_TurretAmmoCookOff">
 				<maxExplosiveRadius>11.5</maxExplosiveRadius>
 				<maxDamage>490</maxDamage>
-				<minPenForCookOff>22</minPenForCookOff>
-				<highPenForCookOff>70</highPenForCookOff>
-				<hasBaseAmmoRack>true</hasBaseAmmoRack>
-				<hitPointsPercentThreshold>0.55</hitPointsPercentThreshold>
+				<rackArmor>120</rackArmor>
+				<cookOffRisk>0.15</cookOffRisk>
+				<blastBreachShare>0.20</blastBreachShare>
+				<fireSealing>0.95</fireSealing>
 			</li>
 		</comps>
 		<size>(9,9)</size>
