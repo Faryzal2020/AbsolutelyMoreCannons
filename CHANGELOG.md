@@ -1,7 +1,16 @@
 # Changelog
 
-Released: 2.0.6
-Unreleased: 2.0.7
+Released: 2.0.7
+Unreleased: 2.0.8
+
+## 2.0.8 - Unreleased
+
+## 2.0.7 - 2026-12-29
+- Added Save Our Ship 2 anti-ship combat support for long-range naval guns and heavy howitzers when unmanned or upgraded with turret automation, consuming real AMC ammunition and varying ship-combat warheads by shell type.
+- (SOS2) Disabled indirect fire mode in space; turrets in indirect mode now automatically switch to direct fire when in space.
+- Added True Levels multi-level compatibility; Turrets on upper levels now gain some bonuses, with an increased minimum-range per level.
+- (True Levels) Without Combat Extended, shots fired from upper levels now follow a downward ballistic slope that clears low cover and reduces partial cover interception.
+- (True Levels) Heavy artillery turrets (5x5 and larger) now require a reinforced constructed floor such as concrete, paved, metal, or stone tile when built on upper levels.
 
 ## 2.0.6 - 2026-12-28
 - Improved mechanics of turret ammo cook-off, added armor values for each armored enclosed turrets and several adjustment to the cook-off chances, overall improving survivability of the turrets against flame damage and chance of ammo cook-off.

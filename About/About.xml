@@ -11,7 +11,7 @@
 	Absolutely More Cannons 2 for RimWorld 1.7, compatible with 1.6. Works without CE too!
 	</description>
   <packageId>Faryzal2020.AMC2</packageId>
-	<modVersion>2.0.6</modVersion>
+	<modVersion>2.0.7</modVersion>
   <modDependencies>
     <li>
       <packageId>brrainz.harmony</packageId>
@@ -32,6 +32,7 @@
     <li>IssacZhuang.MuzzleFlash_copy</li>
     <li>IssacZhuang.MuzzleFlash</li>
     <li>ferny.BetterArchitect</li>
+    <li>kentington.saveourship2</li>
   </loadAfter>
   <forceLoadAfter>
     <li>IssacZhuang.MuzzleFlash</li>

@@ -118,6 +118,7 @@
 		<placeWorkers>
 			<li>PlaceWorker_TurretTop</li>
 			<li>PlaceWorker_ShowTurretRadius</li>
+			<li>AbsolutelyMoreCannons.PlaceWorker_HeavyArtilleryFloor</li>
 		</placeWorkers>
     <size>(5,5)</size>
 		<terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>

@@ -5,11 +5,13 @@
     <li>Common</li>
     <li>1.6</li>
     <li IfModNotActive="CETeam.CombatExtended">Standalone</li>
+    <li IfModActive="kentington.saveourship2">Compat/SOS2</li>
   </v1.6>
   <v1.7>
     <li>/</li>
     <li>Common</li>
     <li>1.7</li>
     <li IfModNotActive="CETeam.CombatExtended">Standalone</li>
+    <li IfModActive="kentington.saveourship2">Compat/SOS2</li>
   </v1.7>
 </loadFolders>

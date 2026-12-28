@@ -538,4 +538,29 @@
   <AMC_Cruiser_EngageLabel>Engage cruiser</AMC_Cruiser_EngageLabel>
   <AMC_Cruiser_EngageDesc>Order this turret to fire at the Mechanoid Cruiser overhead.</AMC_Cruiser_EngageDesc>
   <AMC_Cruiser_DisabledRoofed>Cannot engage the cruiser under a roof.</AMC_Cruiser_DisabledRoofed>
+
+  <!-- Space mode-swap guard and Save Our Ship 2 anti-ship turret integration -->
+  <AMC_ModeSwap_DisabledSpace>Indirect fire mode is not available in space.</AMC_ModeSwap_DisabledSpace>
+  <AMC_ModeSwap_AutoSwitchedSpace>{0} automatically switched to direct fire mode in space.</AMC_ModeSwap_AutoSwitchedSpace>
+  <AMC_SOS2_TargetShipLabel>Target enemy ship</AMC_SOS2_TargetShipLabel>
+  <AMC_SOS2_TargetShipDesc>Select a target on the enemy starship to engage in orbital ship combat using this turret's loaded ammunition.</AMC_SOS2_TargetShipDesc>
+  <AMC_SOS2_StopTargetLabel>Stop targeting ship</AMC_SOS2_StopTargetLabel>
+  <AMC_SOS2_StopTargetDesc>Clear the current enemy starship target.</AMC_SOS2_StopTargetDesc>
+  <AMC_SOS2_HoldFireLabel>Ship hold fire</AMC_SOS2_HoldFireLabel>
+  <AMC_SOS2_HoldFireDesc>Prevent this turret from firing at enemy starships.</AMC_SOS2_HoldFireDesc>
+  <AMC_SOS2_DisabledNeedsAutomation>Requires turret automation upgrade to operate in ship combat.</AMC_SOS2_DisabledNeedsAutomation>
+  <AMC_SOS2_DisabledNeedsFCS>Requires an installed FCS module for unmanned ship combat.</AMC_SOS2_DisabledNeedsFCS>
+  <AMC_SOS2_DisabledNoPower>Requires power to operate in ship combat.</AMC_SOS2_DisabledNoPower>
+  <AMC_SOS2_DisabledNoAmmo>Magazine is empty.</AMC_SOS2_DisabledNoAmmo>
+  <AMC_SOS2_DisabledNonCombatAmmo>Loaded ammunition cannot damage starships.</AMC_SOS2_DisabledNonCombatAmmo>
+  <AMC_SOS2_CannotFireNoAmmo>{0} cannot fire at enemy ship: magazine is empty.</AMC_SOS2_CannotFireNoAmmo>
+  <AMC_SOS2_CannotFireNonCombatAmmo>{0} cannot fire at enemy ship: loaded shell is non-combat.</AMC_SOS2_CannotFireNonCombatAmmo>
+  <AMC_SOS2_InspectBlocked>Ship combat: {0}</AMC_SOS2_InspectBlocked>
+  <AMC_SOS2_InspectNonCombatAmmo>Ship combat: loaded shell cannot damage starships</AMC_SOS2_InspectNonCombatAmmo>
+  <AMC_SOS2_InspectWarhead>Ship combat warhead: {0}</AMC_SOS2_InspectWarhead>
+  <AMC_SOS2_InspectCooldown>Ship salvo ready in: {0}</AMC_SOS2_InspectCooldown>
+
+  <!-- True Levels elevation & reinforced floor requirements -->
+  <AMC_RequiresReinforcedFloor>Heavy artillery on upper levels requires a reinforced floor (concrete, paved, metal, or stone tile).</AMC_RequiresReinforcedFloor>
+  <AMC_ModeSwap_DisabledReinforcedFloor>Heavy artillery mode on upper levels requires a reinforced floor (concrete, paved, metal, or stone tile).</AMC_ModeSwap_DisabledReinforcedFloor>
 </LanguageData>
