@@ -102,6 +102,12 @@
   <AMC_Standalone_CIWS_Skyfallers>Intercept Drop Pods</AMC_Standalone_CIWS_Skyfallers>
   <AMC_Standalone_CIWSRaidReport>CIWS air defense: {0} incoming drop pods detected, {1} shot down.</AMC_Standalone_CIWSRaidReport>
 
+  <!-- CIWS target priority command (both modes) -->
+  <AMC_CIWSPriority_LabelAir>CIWS Priority: Air</AMC_CIWSPriority_LabelAir>
+  <AMC_CIWSPriority_DescAir>Prioritizing incoming drop pods and projectiles over ground targets. Falls back to ground targets when no air threats are in range.\n\nClick to prioritize ground targets instead.</AMC_CIWSPriority_DescAir>
+  <AMC_CIWSPriority_LabelGround>CIWS Priority: Ground</AMC_CIWSPriority_LabelGround>
+  <AMC_CIWSPriority_DescGround>Prioritizing ground targets over incoming drop pods and projectiles. Falls back to intercepting drop pods and projectiles when no ground targets are in range.\n\nClick to prioritize drop pods and projectiles instead.</AMC_CIWSPriority_DescGround>
+
   <!-- Debug action "load the selected turrets", AMC Standalone mode -->
   <AMC_Standalone_DevNoStack>{0}: no stack of {1} on the map</AMC_Standalone_DevNoStack>
   <AMC_Standalone_DevNoStackAmmo>ammo</AMC_Standalone_DevNoStackAmmo>

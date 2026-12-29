@@ -1,9 +1,18 @@
 # Changelog
 
-Released: 2.0.7
-Unreleased: 2.0.8
+Released: 2.0.8
+Unreleased: 2.0.9
 
-## 2.0.8 - Unreleased
+## 2.0.9 - Unreleased
+
+## 2.0.8 - 2026-12-30
+- Fixed 20x102mm NATO and 30x173mm NATO ammunition crafting recipes were not in AMC CNC Machine when playing with Combat Extended, and removed duplicate FCS module bills from the CNC Machine.
+- CIWS turrets now can be toggled between prioritizing CIWS duty or ground target.
+- Automated CIWS turrets now scale CIWS performance with the installed FCS module.
+- Fixed missing texture for 3900 RPM gizmo. Thanks Gniarf-IC for the bug report.
+- (Without CE) Fixed turrets in full-auto mode not stopping on a forced ground target when clicking Stop forced attack, Hold fire, or assigning a new target. Thanks Gniarf-IC for the bug report.
+- (Without CE) Fixed direct-fire turrets LOS issues against edge of walls. Thanks Gniarf-IC for the bug report.
+- Fixed automated leIG 18 and sIG 33 howitzers losing their upgraded 10-shell magazine capacity and loaded shells when switching to indirect fire mode, and mode swaps now drop excess shells instead of deleting them. Thanks Gniarf-IC for the bug report.
 
 ## 2.0.7 - 2026-12-29
 - Added Save Our Ship 2 anti-ship combat support for long-range naval guns and heavy howitzers when unmanned or upgraded with turret automation, consuming real AMC ammunition and varying ship-combat warheads by shell type.

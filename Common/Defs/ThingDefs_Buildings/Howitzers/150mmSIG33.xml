@@ -222,7 +222,7 @@
 		<comps>
 			<li Class="CombatExtended.CompProperties_AmmoUser">
 				<magazineSize>1</magazineSize>
-				<reloadTime>14</reloadTime>
+				<reloadTime>4</reloadTime>
 				<reloadOneAtATime>true</reloadOneAtATime>
 				<ammoSet>AmmoSet_150mmSIG33_Shells</ammoSet>
 			</li>
@@ -386,6 +386,15 @@
     		<preferedAngleRange>15</preferedAngleRange>
     		<minAngleWeight>0.1</minAngleWeight>
     	</li>
+		<li Class="AbsolutelyMoreCannons.TurretAutomationExtension">
+			<topOverlay>
+				<texPath>Things/Building/Overlays/M75mmPak40</texPath>
+				<offset>(0, 0, 0)</offset>
+				<altitudeOffset>0.03</altitudeOffset>
+				<drawOnTop>true</drawOnTop>
+			</topOverlay>
+			<upgradedMagazineSize>10</upgradedMagazineSize>
+		</li>
     </modExtensions>
     <fillPercent>0.7</fillPercent>
 	</ThingDef>

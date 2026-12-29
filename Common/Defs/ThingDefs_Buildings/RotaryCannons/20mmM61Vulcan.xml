@@ -104,6 +104,7 @@
 			</li>
 			<li Class="AbsolutelyMoreCannons.CompProperties_TurretPreserveAmmo" />
 			<li Class="AbsolutelyMoreCannons.CompProperties_TurretSprayDiscipline" />
+			<li Class="AbsolutelyMoreCannons.CompProperties_TurretCIWS" />
 			<li Class="AbsolutelyMoreCannons.CompProperties_TurretAmmoCookOff">
 				<maxExplosiveRadius>6.5</maxExplosiveRadius>
 				<maxDamage>200</maxDamage>

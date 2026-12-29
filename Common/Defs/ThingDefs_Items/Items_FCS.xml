@@ -51,6 +51,10 @@
              automation upgrade): the same on every module; the multipliers above are where the modules differ. -->
         <fallbackAimingAccuracy>0.85</fallbackAimingAccuracy>
         <fallbackShootingAccuracyTurret>1.8</fallbackShootingAccuracyTurret>
+        <!-- Hidden autonomous CIWS tuning (Basic = default 1.0 performance) -->
+        <ciwsInterceptMultiplier>1.00</ciwsInterceptMultiplier>
+        <ciwsSlewSpeedMultiplier>1.00</ciwsSlewSpeedMultiplier>
+        <ciwsWarmupMultiplier>1.00</ciwsWarmupMultiplier>
       </li>
     </modExtensions>
   </ThingDef>
@@ -131,6 +135,10 @@
              automation upgrade): the same on every module; the multipliers above are where the modules differ. -->
         <fallbackAimingAccuracy>0.85</fallbackAimingAccuracy>
         <fallbackShootingAccuracyTurret>1.8</fallbackShootingAccuracyTurret>
+        <!-- Hidden autonomous CIWS tuning -->
+        <ciwsInterceptMultiplier>1.35</ciwsInterceptMultiplier>
+        <ciwsSlewSpeedMultiplier>1.25</ciwsSlewSpeedMultiplier>
+        <ciwsWarmupMultiplier>0.70</ciwsWarmupMultiplier>
       </li>
     </modExtensions>
   </ThingDef>
@@ -228,6 +236,10 @@
              automation upgrade): the same on every module; the multipliers above are where the modules differ. -->
         <fallbackAimingAccuracy>0.85</fallbackAimingAccuracy>
         <fallbackShootingAccuracyTurret>1.8</fallbackShootingAccuracyTurret>
+        <!-- Hidden autonomous CIWS tuning -->
+        <ciwsInterceptMultiplier>1.75</ciwsInterceptMultiplier>
+        <ciwsSlewSpeedMultiplier>1.50</ciwsSlewSpeedMultiplier>
+        <ciwsWarmupMultiplier>0.40</ciwsWarmupMultiplier>
       </li>
     </modExtensions>
   </ThingDef>

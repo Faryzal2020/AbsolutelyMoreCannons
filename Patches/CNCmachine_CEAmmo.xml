@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!--
+    In Combat Extended mode, AMC's M61 Vulcan (AmmoSet_20x102mmVulcan) and GAU-8 Avenger (AmmoSet_30x173mmNATO)
+    use Combat Extended's own 20x102mm NATO and 30x173mm NATO cartridges. CE only tags their abstract bases with
+    CE_AutoEnableCrafting (CE's AmmoBench), leaving them absent from AMC's CNC Machine. Add
+    CE_AutoEnableCrafting_CNCmachine so CE's AmmoInjector exposes all 8 recipes on CNCmachine too (and still
+    respects CE's EnableAmmoSystem setting). In Standalone mode neither CE base exists, so both conditionals skip.
+  -->
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[@Name="Ammo20x102mmNATOBase"]/tradeTags</xpath>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThingDef[@Name="Ammo20x102mmNATOBase"]/tradeTags/li[.="CE_AutoEnableCrafting_CNCmachine"]</xpath>
+      <nomatch Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[@Name="Ammo20x102mmNATOBase"]/tradeTags</xpath>
+        <value>
+          <li>CE_AutoEnableCrafting_CNCmachine</li>
+        </value>
+      </nomatch>
+    </match>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[@Name="Ammo30x173mmNATOBase"]/tradeTags</xpath>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/ThingDef[@Name="Ammo30x173mmNATOBase"]/tradeTags/li[.="CE_AutoEnableCrafting_CNCmachine"]</xpath>
+      <nomatch Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[@Name="Ammo30x173mmNATOBase"]/tradeTags</xpath>
+        <value>
+          <li>CE_AutoEnableCrafting_CNCmachine</li>
+        </value>
+      </nomatch>
+    </match>
+  </Operation>
+</Patch>
