@@ -1,12 +1,13 @@
 # Changelog
 
-Released: 2.0.8
-Unreleased: 2.0.9
+Released: 2.0.9
+Unreleased: 2.0.10
 
-## 2.0.9 - Unreleased
+## 2.0.9 - 2026-12-31
+- (Without CE) Fixed performance issues related to turret LOS. Thanks Gniarf-IC for the bug report.
 
 ## 2.0.8 - 2026-12-30
-- Fixed 20x102mm NATO and 30x173mm NATO ammunition crafting recipes were not in AMC CNC Machine when playing with Combat Extended, and removed duplicate FCS module bills from the CNC Machine.
+- (CE) Fixed 20x102mm NATO and 30x173mm NATO ammunition crafting recipes were not in AMC CNC Machine, and removed duplicate FCS module bills from the CNC Machine.
 - CIWS turrets now can be toggled between prioritizing CIWS duty or ground target.
 - Automated CIWS turrets now scale CIWS performance with the installed FCS module.
 - Fixed missing texture for 3900 RPM gizmo. Thanks Gniarf-IC for the bug report.
